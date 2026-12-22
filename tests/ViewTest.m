@@ -176,7 +176,11 @@ classdef ViewTest < matlab.unittest.TestCase
                 'component.addEventListener("breakPage", () => setTimeout(() => { throw new Error("broken"); }, 0));' ...
                 'setup(component); }; }</script></head>'])
             map.Component.HTMLSource = page;
-            testCase.assertTrue(waitUntil(@() pages == 1, 180), 'the page with the error did not come')
+            testCase.assertTrue(waitUntil(@isThere, 180), 'the page with the error did not come')
+            % An anonymous function would keep the value that pages has when it is made.
+            function is = isThere
+                is = pages == 1;
+            end
             sendEventToHTMLSource(map.Component, 'breakPage', '')
             % Audiom has to answer all the while.
             replaced = waitUntil(@asked, 60);

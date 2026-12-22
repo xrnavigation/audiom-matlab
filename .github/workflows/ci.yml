@@ -36,8 +36,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The newest Ubuntu that MathWorks lists dependencies of R2023b for.
-          - { release: R2023b, os: ubuntu-24.04, products: Mapping_Toolbox }
+          # The newest Ubuntu that MathWorks lists dependencies of R2023b for. With openbox,
+          # metacity and mutter the figures of R2023b, with Audiom or without, lose the X
+          # focus to a window of GTK, and keys do not reach their page.
+          - { release: R2023b, os: ubuntu-24.04, products: Mapping_Toolbox, manager: xfwm4 }
           - { release: R2023b, os: windows-latest }
           - { release: latest, os: ubuntu-latest, products: Mapping_Toolbox }
           - { release: latest, os: windows-latest, products: Mapping_Toolbox }
@@ -46,7 +48,7 @@ jobs:
 
       - name: Start a display
         if: runner.os == 'Linux'
-        run: bash scripts/display.sh
+        run: bash scripts/display.sh ${{ matrix.manager }}
 
       - uses: matlab-actions/setup-matlab@v3
         with:
@@ -109,21 +111,16 @@ jobs:
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
 
-  # Looks for what R2023b needs on Linux before its figures take keys. An experiment: the
-  # tests that must pass are those of the job above. Read the lines that begin with KEYS.
+  # Looks for what gives the figures of R2023b the keys on Linux. Read the lines that begin
+  # with KEYS; the tests that must pass are in the job above.
   keys:
-    name: Where keys go in ${{ matrix.release }} with ${{ matrix.manager }}
+    name: Where keys go in R2023b with ${{ matrix.manager }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { release: R2023b, manager: openbox }
-          - { release: R2023b, manager: metacity }
-          - { release: R2023b, manager: mutter }
-          - { release: R2023b, manager: xfwm4 }
-          - { release: latest, manager: openbox }
+        manager: [openbox, metacity, mutter, xfwm4]
     steps:
       - uses: actions/checkout@v4
 
@@ -131,20 +128,12 @@ jobs:
 
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: ${{ matrix.release }}
+          release: R2023b
 
-      - name: Where the keys go in a figure without Audiom
-        timeout-minutes: 10
+      - timeout-minutes: 15
         uses: matlab-actions/run-command@v3
         with:
           command: addpath("toolbox", "tests"); whereKeysGo()
-
-      - name: Real key presses
-        timeout-minutes: 15
-        continue-on-error: true
-        uses: matlab-actions/run-command@v3
-        with:
-          command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
 
   package:
     name: Build Audiom.mltbx

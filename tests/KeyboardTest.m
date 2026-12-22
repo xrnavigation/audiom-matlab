@@ -24,8 +24,11 @@ classdef KeyboardTest < matlab.unittest.TestCase
             testCase.verifyTrue(selected, 'V did not select the row')
             testCase.verifyEqual(chosen, 2)
             pressKey("up")
-            testCase.verifyTrue(waitUntil(@() map.AvatarPosition(1) > opened(1), 30), ...
-                'the arrow key did not move the avatar')
+            moved = waitUntil(@() map.AvatarPosition(1) > opened(1), 30);
+            if ~moved
+                windowFacts('when the arrow key did not move the avatar')
+            end
+            testCase.verifyTrue(moved, 'the arrow key did not move the avatar')
         end
 
         function tabGoesIntoAudiomAndOut(testCase)
