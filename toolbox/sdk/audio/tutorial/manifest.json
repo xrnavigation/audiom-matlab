@@ -1,0 +1,580 @@
+{
+	"files": [
+		{
+			"path": "38/de/manifest.json",
+			"size": 821,
+			"lastModified": 1751053592704.816
+		},
+		{
+			"path": "38/de/v01.mp3",
+			"size": 474010,
+			"lastModified": 1751053592705.816
+		},
+		{
+			"path": "38/de/v02.mp3",
+			"size": 231594,
+			"lastModified": 1751053592707.935
+		},
+		{
+			"path": "38/de/v03.mp3",
+			"size": 199829,
+			"lastModified": 1751053592708.934
+		},
+		{
+			"path": "38/de/v04.mp3",
+			"size": 173080,
+			"lastModified": 1751053592709.9338
+		},
+		{
+			"path": "38/de/v05.mp3",
+			"size": 166392,
+			"lastModified": 1751053592710.9338
+		},
+		{
+			"path": "38/de/v06.mp3",
+			"size": 228668,
+			"lastModified": 1751053592711.9363
+		},
+		{
+			"path": "38/de/v07.mp3",
+			"size": 168482,
+			"lastModified": 1751053592712.936
+		},
+		{
+			"path": "38/de/v08.mp3",
+			"size": 209442,
+			"lastModified": 1751053592713.9358
+		},
+		{
+			"path": "38/de/v09.mp3",
+			"size": 111222,
+			"lastModified": 1751053592713.9358
+		},
+		{
+			"path": "38/en/manifest.json",
+			"size": 821,
+			"lastModified": 1751053592714.936
+		},
+		{
+			"path": "38/en/v01.mp3",
+			"size": 374954,
+			"lastModified": 1751053592716.4436
+		},
+		{
+			"path": "38/en/v02.mp3",
+			"size": 166392,
+			"lastModified": 1751053592717.4475
+		},
+		{
+			"path": "38/en/v03.mp3",
+			"size": 136717,
+			"lastModified": 1751053592718.4453
+		},
+		{
+			"path": "38/en/v04.mp3",
+			"size": 135881,
+			"lastModified": 1751053592719.4448
+		},
+		{
+			"path": "38/en/v05.mp3",
+			"size": 130030,
+			"lastModified": 1751053592720.4446
+		},
+		{
+			"path": "38/en/v06.mp3",
+			"size": 150092,
+			"lastModified": 1751053592720.4446
+		},
+		{
+			"path": "38/en/v07.mp3",
+			"size": 108296,
+			"lastModified": 1751053592721.445
+		},
+		{
+			"path": "38/en/v08.mp3",
+			"size": 144240,
+			"lastModified": 1751053592722.4453
+		},
+		{
+			"path": "38/en/v09.mp3",
+			"size": 82382,
+			"lastModified": 1751053592723.4446
+		},
+		{
+			"path": "38/es/manifest.json",
+			"size": 824,
+			"lastModified": 1751053592723.4446
+		},
+		{
+			"path": "38/es/v01.mp3",
+			"size": 401703,
+			"lastModified": 1751053592724.4453
+		},
+		{
+			"path": "38/es/v02.mp3",
+			"size": 182693,
+			"lastModified": 1751053592725.9487
+		},
+		{
+			"path": "38/es/v03.mp3",
+			"size": 158869,
+			"lastModified": 1751053592726.9536
+		},
+		{
+			"path": "38/es/v04.mp3",
+			"size": 207770,
+			"lastModified": 1751053592727.9531
+		},
+		{
+			"path": "38/es/v05.mp3",
+			"size": 178931,
+			"lastModified": 1751053592728.954
+		},
+		{
+			"path": "38/es/v06.mp3",
+			"size": 177677,
+			"lastModified": 1751053592729.955
+		},
+		{
+			"path": "38/es/v07.mp3",
+			"size": 163467,
+			"lastModified": 1751053592730.954
+		},
+		{
+			"path": "38/es/v08.mp3",
+			"size": 169318,
+			"lastModified": 1751053592731.9536
+		},
+		{
+			"path": "38/es/v09.mp3",
+			"size": 105370,
+			"lastModified": 1751053592732.9534
+		},
+		{
+			"path": "38/fr/manifest.json",
+			"size": 824,
+			"lastModified": 1751053592732.9534
+		},
+		{
+			"path": "38/fr/v01.mp3",
+			"size": 409227,
+			"lastModified": 1751053592734.954
+		},
+		{
+			"path": "38/fr/v02.mp3",
+			"size": 223653,
+			"lastModified": 1751053592735.9546
+		},
+		{
+			"path": "38/fr/v03.mp3",
+			"size": 205680,
+			"lastModified": 1751053592737.3513
+		},
+		{
+			"path": "38/fr/v04.mp3",
+			"size": 194396,
+			"lastModified": 1751053592738.351
+		},
+		{
+			"path": "38/fr/v05.mp3",
+			"size": 172244,
+			"lastModified": 1751053592739.3508
+		},
+		{
+			"path": "38/fr/v06.mp3",
+			"size": 163467,
+			"lastModified": 1751053592740.3506
+		},
+		{
+			"path": "38/fr/v07.mp3",
+			"size": 142569,
+			"lastModified": 1751053592741.3508
+		},
+		{
+			"path": "38/fr/v08.mp3",
+			"size": 201083,
+			"lastModified": 1751053592742.3506
+		},
+		{
+			"path": "38/fr/v09.mp3",
+			"size": 113729,
+			"lastModified": 1751053592742.3506
+		},
+		{
+			"path": "38/hi/v01.mp3",
+			"size": 443499,
+			"lastModified": 1751053592744.3516
+		},
+		{
+			"path": "38/hi/v02.mp3",
+			"size": 277987,
+			"lastModified": 1751053592745.855
+		},
+		{
+			"path": "38/hi/v03.mp3",
+			"size": 170990,
+			"lastModified": 1751053592746.8599
+		},
+		{
+			"path": "38/hi/v04.mp3",
+			"size": 212368,
+			"lastModified": 1751053592747.8596
+		},
+		{
+			"path": "38/hi/v05.mp3",
+			"size": 176005,
+			"lastModified": 1751053592748.8633
+		},
+		{
+			"path": "38/hi/v06.mp3",
+			"size": 170990,
+			"lastModified": 1751053592749.8643
+		},
+		{
+			"path": "38/hi/v07.mp3",
+			"size": 132120,
+			"lastModified": 1751053592750.864
+		},
+		{
+			"path": "38/hi/v08.mp3",
+			"size": 161795,
+			"lastModified": 1751053592751.8635
+		},
+		{
+			"path": "38/hi/v09.mp3",
+			"size": 153854,
+			"lastModified": 1751053592752.8638
+		},
+		{
+			"path": "38/it/v01.mp3",
+			"size": 361161,
+			"lastModified": 1751053592754.863
+		},
+		{
+			"path": "38/it/v02.mp3",
+			"size": 205680,
+			"lastModified": 1751053592755.864
+		},
+		{
+			"path": "38/it/v03.mp3",
+			"size": 167228,
+			"lastModified": 1751053592755.864
+		},
+		{
+			"path": "38/it/v04.mp3",
+			"size": 182693,
+			"lastModified": 1751053592757.0525
+		},
+		{
+			"path": "38/it/v05.mp3",
+			"size": 154271,
+			"lastModified": 1751053592758.0498
+		},
+		{
+			"path": "38/it/v06.mp3",
+			"size": 161795,
+			"lastModified": 1751053592759.0498
+		},
+		{
+			"path": "38/it/v07.mp3",
+			"size": 144658,
+			"lastModified": 1751053592760.0503
+		},
+		{
+			"path": "38/it/v08.mp3",
+			"size": 170990,
+			"lastModified": 1751053592761.05
+		},
+		{
+			"path": "38/it/v09.mp3",
+			"size": 114147,
+			"lastModified": 1751053592762.0503
+		},
+		{
+			"path": "38/ko/v01.mp3",
+			"size": 404211,
+			"lastModified": 1751053592764.0493
+		},
+		{
+			"path": "38/ko/v02.mp3",
+			"size": 215294,
+			"lastModified": 1751053592765.0503
+		},
+		{
+			"path": "38/ko/v03.mp3",
+			"size": 164720,
+			"lastModified": 1751053592766.051
+		},
+		{
+			"path": "38/ko/v04.mp3",
+			"size": 192306,
+			"lastModified": 1751053592766.051
+		},
+		{
+			"path": "38/ko/v05.mp3",
+			"size": 159705,
+			"lastModified": 1751053592767.4077
+		},
+		{
+			"path": "38/ko/v06.mp3",
+			"size": 152182,
+			"lastModified": 1751053592768.4077
+		},
+		{
+			"path": "38/ko/v07.mp3",
+			"size": 150928,
+			"lastModified": 1751053592769.4075
+		},
+		{
+			"path": "38/ko/v08.mp3",
+			"size": 164720,
+			"lastModified": 1751053592770.4067
+		},
+		{
+			"path": "38/ko/v09.mp3",
+			"size": 132956,
+			"lastModified": 1751053592771.407
+		},
+		{
+			"path": "38/manifest.json",
+			"size": 1702,
+			"lastModified": 1751053592771.407
+		},
+		{
+			"path": "38/nl/manifest.json",
+			"size": 822,
+			"lastModified": 1751053592771.407
+		},
+		{
+			"path": "38/nl/v01.mp3",
+			"size": 366177,
+			"lastModified": 1751053592773.9153
+		},
+		{
+			"path": "38/nl/v02.mp3",
+			"size": 177677,
+			"lastModified": 1751053592774.9153
+		},
+		{
+			"path": "38/nl/v03.mp3",
+			"size": 154271,
+			"lastModified": 1751053592775.9155
+		},
+		{
+			"path": "38/nl/v04.mp3",
+			"size": 150928,
+			"lastModified": 1751053592776.4202
+		},
+		{
+			"path": "38/nl/v05.mp3",
+			"size": 150928,
+			"lastModified": 1751053592777.4224
+		},
+		{
+			"path": "38/nl/v06.mp3",
+			"size": 132956,
+			"lastModified": 1751053592778.4224
+		},
+		{
+			"path": "38/nl/v07.mp3",
+			"size": 118745,
+			"lastModified": 1751053592779.4226
+		},
+		{
+			"path": "38/nl/v08.mp3",
+			"size": 156779,
+			"lastModified": 1751053592780.423
+		},
+		{
+			"path": "38/nl/v09.mp3",
+			"size": 87398,
+			"lastModified": 1751053592780.9966
+		},
+		{
+			"path": "38/pt-BR/manifest.json",
+			"size": 823,
+			"lastModified": 1751053592780.9966
+		},
+		{
+			"path": "38/pt-BR/v01.mp3",
+			"size": 501596,
+			"lastModified": 1751053592783.001
+		},
+		{
+			"path": "38/pt-BR/v02.mp3",
+			"size": 184782,
+			"lastModified": 1751053592784.0005
+		},
+		{
+			"path": "38/pt-BR/v03.mp3",
+			"size": 160959,
+			"lastModified": 1751053592785.0024
+		},
+		{
+			"path": "38/pt-BR/v04.mp3",
+			"size": 169318,
+			"lastModified": 1751053592786.0007
+		},
+		{
+			"path": "38/pt-BR/v05.mp3",
+			"size": 181021,
+			"lastModified": 1751053592787.1282
+		},
+		{
+			"path": "38/pt-BR/v06.mp3",
+			"size": 184365,
+			"lastModified": 1751053592788.1262
+		},
+		{
+			"path": "38/pt-BR/v07.mp3",
+			"size": 160541,
+			"lastModified": 1751053592789.6304
+		},
+		{
+			"path": "38/pt-BR/v08.mp3",
+			"size": 181857,
+			"lastModified": 1751053592790.6357
+		},
+		{
+			"path": "38/pt-BR/v09.mp3",
+			"size": 114983,
+			"lastModified": 1751053592790.6357
+		},
+		{
+			"path": "38/ru/v01.mp3",
+			"size": 373700,
+			"lastModified": 1751053592792.635
+		},
+		{
+			"path": "38/ru/v02.mp3",
+			"size": 206516,
+			"lastModified": 1751053592793.6348
+		},
+		{
+			"path": "38/ru/v03.mp3",
+			"size": 153018,
+			"lastModified": 1751053592794.6345
+		},
+		{
+			"path": "38/ru/v04.mp3",
+			"size": 144240,
+			"lastModified": 1751053592795.635
+		},
+		{
+			"path": "38/ru/v05.mp3",
+			"size": 190216,
+			"lastModified": 1751053592796.7932
+		},
+		{
+			"path": "38/ru/v06.mp3",
+			"size": 172244,
+			"lastModified": 1751053592797.7944
+		},
+		{
+			"path": "38/ru/v07.mp3",
+			"size": 140897,
+			"lastModified": 1751053592798.7927
+		},
+		{
+			"path": "38/ru/v08.mp3",
+			"size": 202755,
+			"lastModified": 1751053592799.7932
+		},
+		{
+			"path": "38/ru/v09.mp3",
+			"size": 100773,
+			"lastModified": 1751053592800.7932
+		},
+		{
+			"path": "38/tut1.mp3",
+			"size": 23730,
+			"lastModified": 1751053592800.7932
+		},
+		{
+			"path": "38/tut2.mp3",
+			"size": 89559,
+			"lastModified": 1751053592801.7927
+		},
+		{
+			"path": "38/tut3.mp3",
+			"size": 33761,
+			"lastModified": 1751053592802.794
+		},
+		{
+			"path": "38/tut4.mp3",
+			"size": 30627,
+			"lastModified": 1751053592802.794
+		},
+		{
+			"path": "38/tut5.mp3",
+			"size": 37523,
+			"lastModified": 1751053592802.794
+		},
+		{
+			"path": "38/tut6.mp3",
+			"size": 43165,
+			"lastModified": 1751053592803.7947
+		},
+		{
+			"path": "38/tut7.mp3",
+			"size": 38777,
+			"lastModified": 1751053592803.7947
+		},
+		{
+			"path": "38/tut8.mp3",
+			"size": 43165,
+			"lastModified": 1751053592804.793
+		},
+		{
+			"path": "38/tut9.mp3",
+			"size": 49435,
+			"lastModified": 1751053592804.793
+		},
+		{
+			"path": "38/v01.mp3",
+			"size": 288809,
+			"lastModified": 1751053592806.8174
+		},
+		{
+			"path": "38/v02.mp3",
+			"size": 151301,
+			"lastModified": 1751053592807.816
+		},
+		{
+			"path": "38/v03.mp3",
+			"size": 129149,
+			"lastModified": 1751053592807.816
+		},
+		{
+			"path": "38/v04.mp3",
+			"size": 143360,
+			"lastModified": 1751053592808.8157
+		},
+		{
+			"path": "38/v05.mp3",
+			"size": 141688,
+			"lastModified": 1751053592809.816
+		},
+		{
+			"path": "38/v06.mp3",
+			"size": 144195,
+			"lastModified": 1751053592810.816
+		},
+		{
+			"path": "38/v07.mp3",
+			"size": 107415,
+			"lastModified": 1751053592811.8157
+		},
+		{
+			"path": "38/v08.mp3",
+			"size": 153809,
+			"lastModified": 1751053592811.8157
+		},
+		{
+			"path": "38/v09.mp3",
+			"size": 89025,
+			"lastModified": 1751053592812.816
+		}
+	],
+	"version": 1
+}

@@ -1,0 +1,1483 @@
+{
+	"lazyLayers": {
+		"loading": "Загрузка {{name}}.",
+		"loaded": "{{name}} загружен.",
+		"failed": "Не удалось загрузить {{name}}. Повторите попытку.",
+		"status": {
+			"not-loaded": "Не загружен",
+			"loading": "Загрузка",
+			"loaded": "Загружен",
+			"failed": "Ошибка"
+		},
+		"retry": "Повторить попытку"
+	},
+	"audio": {
+		"synthesizerLoadError": "Не удалось загрузить синтезатор. Повторите попытку."
+	},
+	"avatar": {
+		"emptySpace": "Пустое пространство",
+		"nothingAround": "Вокруг ничего нет",
+		"errors": {
+			"turningDisabled": "Поворот в данный момент отключен. {{reason}}",
+			"movementDisabled": "Перемещение в данный момент отключено. {{reason}}",
+			"unprojectableMove": "Этот ход нельзя выполнить, потому что эта позиция находится вне области, которую карта может спроецировать. Вы не были перемещены."
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "Выбрано: {{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "Активные фильтры",
+			"uncategorizedLabel": "без категории",
+			"searchLabel": "Поиск типов объектов",
+			"searchPrompt": "Введите для поиска типов объектов...",
+			"noResults": "Результаты не найдены."
+		}
+	},
+	"instructions": {
+		"configurePrompt": "Впервые в Audiom? Настройте его под то, как вы читаете и ориентируетесь.",
+		"buttonLabel": "Инструкции",
+		"disclosureAriaLabel": "Инструкции",
+		"step1": {
+			"reviewCommands": "Просмотрите список команд. Вы можете получить доступ к списку команд, когда аудиокарта активна, нажав клавишу \"h\".",
+			"commandsButton": "Команды"
+		},
+		"step2": {
+			"checkHeadphones": "Убедитесь, что ваши наушники подключены правильно, воспроизведя этот короткий аудиоклип."
+		},
+		"step3": {
+			"useAudioMap": "Чтобы команды работали, аудиокарта должна быть в фокусе. Щелчок за пределами карты, например по журналу речи, переместит фокус с аудиокарты. Если это произошло, снова нажмите кнопку \"Включить звуки и перейти к карте\". Если вы используете экранный диктор, нажмите обратную косую черту, чтобы использовать собственный экранный диктор. Для перемещения нажимайте клавиши со стрелками. Если верхние функциональные клавиши (например F2) не работают, нажмите \"Открыть меню команд\" под картой и выберите команду.",
+			"touchInstructions": "Карту можно использовать с сенсорными устройствами, нажимая кнопки на экране. Активируйте и удерживайте любую кнопку со стрелкой, чтобы непрерывно двигаться в одном направлении. Нажмите \"Меню\" для полного списка команд и \"Ввести команду\" для ввода текста для ввода определенной команды.",
+			"jumpButton": "Перейти к аудиокарте"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "Получить Координаты",
+			"openCoordinateDialog": "Перейти к Диалогу",
+			"announceExternalCoordinates": "Получить Широту и Долготу",
+			"activateFirstPersonView": "Вид от Первого Лица",
+			"activateGridView": "Вид Сетки",
+			"largerStep": "Больший Шаг",
+			"smallerStep": "Меньший Шаг",
+			"increaseStepSpeed": "Увеличить Скорость Шага",
+			"decreaseStepSpeed": "Уменьшить Скорость Шага",
+			"snapTurnLeft": "Резкий Поворот Налево",
+			"snapTurnRight": "Резкий Поворот Направо",
+			"turnLeft": "Повернуть Налево",
+			"turnRight": "Повернуть Направо",
+			"strafeLeft": "Шаг в Сторону Влево",
+			"strafeRight": "Шаг в Сторону Вправо",
+			"encounterVolumeUp": "Увеличить Громкость Столкновения",
+			"encounterVolumeDown": "Уменьшить Громкость Столкновения",
+			"announceOrientation": "Получить Направление",
+			"openOrientationDialog": "Задать ориентацию",
+			"recall": "Вспомнить",
+			"rotate180": "Повернуть на 180 Градусов",
+			"nextForward": "Следующий Вперед",
+			"nextRight": "Следующий Справа",
+			"nextLeft": "Следующий Слева",
+			"nextBackward": "Следующий Назад",
+			"tierUp": "Следующий уровень движения",
+			"tierDown": "Предыдущий уровень движения",
+			"toggleUnits": "Сменить единицы измерения",
+			"bumpedInto": "Столкнулся с {{name}}",
+			"blockedByBorder": "Заблокировано границей",
+			"recalling": "Вспоминаю...",
+			"gridMovementNotSupported": "Перемещение по сетке в настоящее время не поддерживается при следовании по дорогам. Сначала отключите следование по дорогам.",
+			"gridModeActive": "Режим сетки",
+			"firstPersonModeActive": "Режим от первого лица",
+			"stepSizeSet": "{{distance}} каждый шаг",
+			"openingStepMoved": "Открытие с шагом {{distance}}; на этой карте ничего не слышно при шаге {{authored}}.",
+			"layerHiddenBelow": "Слой {{name}} доступен при шаге {{max}} или меньше.",
+			"layerHiddenAbove": "Слой {{name}} доступен при шаге {{min}} или больше.",
+			"layerHiddenBetween": "Слой {{name}} доступен при шаге от {{min}} до {{max}}.",
+			"layerBack": "Слой {{name}} снова доступен.",
+			"smallestStepReached": "Достигнут наименьший шаг. Каждый шаг составляет {{distance}}. Нажмите Ctrl+minus, чтобы перейти к меньшему уровню.",
+			"largestStepReached": "Достигнут наибольший шаг. Каждый шаг составляет {{distance}}. Нажмите Ctrl+plus, чтобы перейти к большему уровню.",
+			"cannotGoFaster": "Невозможно двигаться быстрее.",
+			"stepSpeedSet": "{{speed}} секунд на шаг.",
+			"cannotGoSlower": "Невозможно двигаться медленнее.",
+			"encounterVolumeSet": "Громкость столкновения установлена на {{volume}} процентов",
+			"noObjectInDirection": "В этом направлении нет объектов",
+			"locationWithCoords": "{{location}}: {{x}}, {{y}}",
+			"enteringFeatures": "Вход в {{features}}. ",
+			"leavingFeatures": "Выход из {{features}}. ",
+			"coordinatesReport": "{{x}}, {{y}}",
+			"noLatLonAssociated": "С этим местоположением не связаны широта и долгота",
+			"latLonReport": "{{lat}}, {{long}}",
+			"orientationReport": "{{direction}}: {{degrees}} градусов",
+			"jumped": "Прыгнул на {{distance}} {{direction}} в сторону {{destination}}",
+			"tierChanged": "{{tier}} уровень: {{distance}} за шаг",
+			"largestTierReached": "Достигнут максимальный уровень движения",
+			"smallestTierReached": "Достигнут минимальный уровень движения",
+			"unitsChanged": "Единицы изменены на {{units}}: {{distance}} за шаг",
+			"units": {
+				"inch_one": "{{value}} дюйм",
+				"inch_few": "{{value}} дюйма",
+				"inch_many": "{{value}} дюймов",
+				"inch_other": "{{value}} дюймов",
+				"foot_one": "{{value}} фут",
+				"foot_few": "{{value}} фута",
+				"foot_many": "{{value}} футов",
+				"foot_other": "{{value}} футов",
+				"mile_one": "{{value}} миля",
+				"mile_few": "{{value}} мили",
+				"mile_many": "{{value}} миль",
+				"mile_other": "{{value}} миль",
+				"centimeter_one": "{{value}} сантиметр",
+				"centimeter_few": "{{value}} сантиметра",
+				"centimeter_many": "{{value}} сантиметров",
+				"centimeter_other": "{{value}} сантиметров",
+				"meter_one": "{{value}} метр",
+				"meter_few": "{{value}} метра",
+				"meter_many": "{{value}} метров",
+				"meter_other": "{{value}} метров",
+				"kilometer_one": "{{value}} километр",
+				"kilometer_few": "{{value}} километра",
+				"kilometer_many": "{{value}} километров",
+				"kilometer_other": "{{value}} километров"
+			},
+			"unitSystem": {
+				"metric": "метрическая",
+				"imperial": "имперская"
+			}
+		},
+		"data": {
+			"openDataGrid": "Открыть Сетку Данных",
+			"reportSort": "Получить Сортировку",
+			"playContextCue": "Воспроизвести Звуковой Сигнал Контекста",
+			"speakContextCue": "Произнести Сигнал Контекста",
+			"noDataToDisplay": "Нет данных для отображения",
+			"openingDataView": "Открытие представления данных",
+			"closingDataView": "Закрытие представления данных",
+			"tableFilterActive": "Фильтр таблицы остаётся активным. Совпадающих строк: {{count}}.",
+			"viewingByStatistic": "В настоящее время просмотр по {{statistic}}. {{description}}",
+			"inFirstPersonView": "в режиме от первого лица",
+			"inGridView": "в режиме сетки",
+			"reportSortComplete": "{{message}} ({{interaction}})",
+			"contextCueReport": "минимум: {{min}}, текущее: {{current}}, максимум: {{max}}",
+			"instrumentChanged": "Инструмент изменен на {{instrument}}"
+		},
+		"sonar": {
+			"toggleSonar": "Переключить Сонар",
+			"sonarScanDistanceUp": "Увеличить Дальность Сонара",
+			"sonarScanDistanceDown": "Уменьшить Дальность Сонара",
+			"sonarEnabled": "Сонар включен",
+			"sonarDisabled": "Сонар отключен",
+			"scanDistanceSet": "Дальность сонара: {{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "Перейти к Местоположению GPS",
+			"enableGeolocation": "Включить Геолокацию",
+			"outsideMapBounds": "Вы находитесь за пределами этой карты.",
+			"permissionDenied": "Разрешение не предоставлено, невозможно добавить ваше текущее положение на карту.",
+			"unavailable": "Геолокация в настоящее время недоступна, попробуйте позже.",
+			"genericError": "Не удалось получить геолокацию.",
+			"compassPermissionDenied": "Доступ к компасу не предоставлен. GPS-отслеживание продолжается, но направление вашего взгляда не будет следовать за устройством.",
+			"compassUnavailable": "Компас недоступен. GPS-отслеживание продолжается, но направление вашего взгляда не будет следовать за устройством."
+		},
+		"command": {
+			"openFeaturePicker": "Меню Объектов",
+			"openNearbyFeaturePicker": "Ближайшие Объекты",
+			"toggleBeacon": "Переключить Маяк",
+			"reviewRoute": "Просмотреть Маршрут",
+			"focusNextRouteFeature": "Перейти к следующему шагу маршрута",
+			"onFinalRouteStep": "Вы на последнем шаге маршрута.",
+			"toggleSpeech": "Переключить Скринридер/TTS",
+			"stopSpeech": "Остановить речь",
+			"openSettings": "Настройки",
+			"openFeatureCard": "Открыть Карточку Объекта",
+			"selectForHost": "Выбрать в Хост-приложении",
+			"selectForHostNoHost": "Нет хост-приложения для выбора",
+			"selectForHostNothing": "Здесь нечего выбирать в хост-приложении",
+			"selectForHostFailed": "Хост-приложение не ответило на выбор",
+			"noFeaturesAvailable": "Нет доступных объектов.",
+			"noDestinationSet": "Пункт назначения не задан.",
+			"beaconEnabled": "Маяк включен, отслеживание {{name}}",
+			"beaconDisabled": "Маяк отключен",
+			"arrivedAtDestination": "Вы прибыли в пункт назначения.",
+			"notOnRoute": "Вы не на маршруте.",
+			"toggleFullscreen": "Переключить полноэкранный режим всей страницы",
+			"fullscreenEntered": "Полноэкранный режим включен",
+			"fullscreenExited": "Полноэкранный режим выключен",
+			"fullscreenNotAvailable": "Полноэкранный режим недоступен"
+		},
+		"help": {
+			"keyboardHelp": "Помощь по Клавиатуре",
+			"speakerTest": "Тест Динамиков",
+			"openingKeyboardHelp": "Руководство и помощь по клавиатуре"
+		},
+		"navigation": {
+			"nearbyScan": "Сканировать",
+			"orientFeatureSelection": "Ориентироваться на Объект",
+			"announceLineDirectionality": "Сообщить направление линии",
+			"followRoad": "Следовать по Дороге",
+			"followRoadLeft": "Следовать по Дороге Налево",
+			"followRoadRight": "Следовать по Дороге Направо",
+			"followRoadAhead": "Следовать по Дороге Прямо",
+			"aroundMe": "Объявить Окружение",
+			"announceDirections": "Объявить Направления",
+			"changeBuildingLevel": "Изменить Уровень Здания",
+			"showLayerSelector": "Показать Селектор Слоев",
+			"toggleBorderMode": "Режим Границы",
+			"filtersUpdated": "Фильтры обновлены",
+			"destinationFilteredOut": "Направления больше недоступны, так как пункт назначения был отфильтрован.",
+			"landmarkNotFound": "Ориентир {{landmark}} не найден",
+			"landmarkSet": "Ориентир {{landmark}} установлен в {{position}}",
+			"mapHasOneLevel": "Карта имеет только один уровень.",
+			"mapHasOneSource": "Карта имеет только один источник данных.",
+			"jumpToLandmarkLabel": "Перейти к ориентиру {{index}}",
+			"setLandmarkLabel": "Установить ориентир {{index}}",
+			"turningLeftOnto": "Поворот налево на {{name}}",
+			"turningRightOnto": "Поворот направо на {{name}}",
+			"continuingStraightOnto": "Продолжение движения прямо по {{name}}",
+			"orientToFeatureTitle": "Ориентироваться на объект",
+			"noSurroundingFeatures": "Нет окружающих объектов.",
+			"noLineFeatures": "В вашем текущем местоположении нет линейных объектов.",
+			"selectLineForDirectionality": "Выберите линию, чтобы узнать направление.",
+			"cannotOrientToPoint": "Невозможно сориентироваться на {{name}}, так как это точка.",
+			"orientingToDirection": "Ориентация на {{direction}}",
+			"borderModeOff": "Режим границы выключен",
+			"borderModeOn": "Режим границы включен для {{name}}",
+			"selectBorderModeObjectTitle": "Выбрать объект режима границы",
+			"noSurroundingObjects": "Нет окружающих объектов.",
+			"noDirectionsSet": "Направления не заданы, пожалуйста, сначала получите направления к элементу из меню."
+		},
+		"shapeCreation": {
+			"dropPoint": "Поставить Точку",
+			"deleteUserObject": "Удалить Объект",
+			"onCompoundMenu": "Составное Меню",
+			"switchView": "Переключить Вид",
+			"saveCustomLayer": "Сохранить Пользовательский Слой",
+			"onBuildShape": "Начать Построение Фигуры",
+			"saveMapWithAnnouncement": "Сохранить Карту",
+			"compoundMenuNotAvailable": "Составное меню недоступно. Пожалуйста, создайте составную фигуру из меню построения.",
+			"nowCreatingShape": "Создание фигуры. Нажмите Shift+D, чтобы поставить точки",
+			"creatingCompoundShape": "Создание составной фигуры. Создайте новые фигуры, затем выберите сохранить составную фигуру для сохранения.",
+			"noPointsAdded": "Точки не добавлены",
+			"doneCreatingShape": "Создание фигуры завершено.",
+			"enterShapeDetails": "Введите детали фигуры для нового {{shapeType}}.",
+			"shapeCreated": "Фигура создана.",
+			"notCreatingShape": "Вы в данный момент не создаете фигуру.",
+			"stillCreatingShape": "Сохранение отменено. Продолжаем создавать форму.",
+			"compoundShapeNeedsPolygons": "Каждая фигура в соединении должна иметь не менее 3 точек.",
+			"pointAlreadyExists": "Там уже есть точка",
+			"pointAdded": "Точка добавлена.",
+			"pointRemoved": "Точка {{point}} удалена.",
+			"switchedToView": "Переключено на вид {{view}}",
+			"statusNotBuilding": "Фигура не строится",
+			"noObjectsInLayer": "В этом слое нет объектов.",
+			"enterLayerDetails": "Введите детали слоя",
+			"nothingToDelete": "Нечего удалять.",
+			"savingMap": "Сохранение карты...",
+			"mapSaved": "Карта сохранена!",
+			"mapSaveFailed": "Не удалось сохранить карту. Ваши изменения не были сохранены.",
+			"layerCreated": "Слой создан",
+			"nothingToEdit": "Здесь нет фигуры для редактирования.",
+			"nowEditingShape": "Теперь редактируем {{name}}. Переместите точки и сохранитесь, когда закончите.",
+			"cannotEditShape": "Эту фигуру нельзя редактировать."
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "Переключить Фоновые Звуки",
+			"ambientVolumeUp": "Увеличить Громкость Фона",
+			"ambientVolumeDown": "Уменьшить Громкость Фона",
+			"playingAmbientSounds": "Воспроизведение фоновых звуков",
+			"stoppingAmbientSounds": "Остановка фоновых звуков"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "Полигон",
+		"LineString": "Линия",
+		"Point": "Точка",
+		"Compound": "Составной"
+	},
+	"distance": {
+		"meters_one": "{{count}} метр",
+		"meters_few": "{{count}} метра",
+		"meters_many": "{{count}} метров",
+		"meters_other": "{{count}} метра",
+		"unknown": "неизвестное расстояние",
+		"description": {
+			"nearBy": "Рядом",
+			"farOff": "Далеко",
+			"veryFarOff": "очень далеко"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}.",
+		"mapHeadingTyped": "{{type}}.",
+		"mapType": {
+			"standard": "Маршрутная карта",
+			"indoor": "Карта помещения",
+			"heatmap": "Тепловая карта"
+		},
+		"meters_one": "{{count}} метр",
+		"meters_few": "{{count}} метра",
+		"meters_many": "{{count}} метров",
+		"meters_other": "{{count}} метров",
+		"dimensions": "Примерно {{eastWest}} с востока на запад и {{northSouth}} с севера на юг.",
+		"positionWithContext": "Вы находитесь у {{context}}, лицом в направлении {{direction}}.",
+		"facingOnly": "Вы смотрите в направлении {{direction}}.",
+		"featureCountLoaded_one": "Загружен {{count}} объект",
+		"featureCountLoaded_few": "Загружено {{count}} объекта",
+		"featureCountLoaded_many": "Загружено {{count}} объектов",
+		"featureCountLoaded_other": "Загружено {{count}} объектов",
+		"featureCountWithStepSize": "{{features}}, {{distance}} на шаг.",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} {{type}}",
+		"censusItem_few": "{{count}} {{type}}",
+		"censusItem_many": "{{count}} {{type}}",
+		"censusItem_other": "{{count}} {{type}}",
+		"censusOther_one": "{{count}} другой тип",
+		"censusOther_few": "{{count}} других типа",
+		"censusOther_many": "{{count}} других типов",
+		"censusOther_other": "{{count}} других типов",
+		"pointsOfInterest": "Интересные места: {{list}}.",
+		"backgroundSummary": "В основном {{list}}.",
+		"levels_one": "{{count}} уровень.",
+		"levels_few": "{{count}} уровня.",
+		"levels_many": "{{count}} уровней.",
+		"levels_other": "{{count}} уровней.",
+		"currentLevel": "Текущий уровень: {{level}}.",
+		"heatmapContext_one": "Показатель {{statistic}} для {{count}} региона.",
+		"heatmapContext_few": "Показатель {{statistic}} для {{count}} регионов.",
+		"heatmapContext_many": "Показатель {{statistic}} для {{count}} регионов.",
+		"heatmapContext_other": "Показатель {{statistic}} для {{count}} регионов.",
+		"landmarkBearing": "{{name}} в направлении {{direction}}.",
+		"landmarkBearingGrouped": "{{name}} в направлениях {{list}}."
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "прямо впереди",
+			"aheadRight": "впереди и справа",
+			"directlyRight": "прямо справа",
+			"behindRight": "сзади и справа",
+			"directlyBehind": "прямо сзади",
+			"behindLeft": "сзади и слева",
+			"directlyLeft": "прямо слева",
+			"aheadLeft": "впереди и слева",
+			"unknown": "в неизвестном направлении"
+		},
+		"angles": {
+			"errorProcessing": "Ошибка обработки направлений",
+			"short": {
+				"here": "{{name}} (здесь)",
+				"distanceAngle": "{{name}} ({{distance}} {{angle}})"
+			},
+			"long": {
+				"here": "{{name}} прямо здесь",
+				"distanceAnglePoint": "{{name}} находится на расстоянии {{distance}} {{angle}}. Ближайший край находится в: {{point}}"
+			}
+		},
+		"cardinal": {
+			"north": "Север",
+			"northeast": "Северо-восток",
+			"east": "Восток",
+			"southeast": "Юго-восток",
+			"south": "Юг",
+			"southwest": "Юго-запад",
+			"west": "Запад",
+			"northwest": "Северо-запад"
+		},
+		"sonar": {
+			"ahead": "впереди",
+			"right": "справа",
+			"behind": "сзади",
+			"left": "слева",
+			"unknown": "неизвестное направление"
+		},
+		"steps": {
+			"rightHere": "{{name}} прямо здесь.",
+			"prefix": "{{name}} находится ",
+			"connector": "в ",
+			"and": " и ",
+			"lateral_one": "{{count}} шаг",
+			"lateral_few": "{{count}} шага",
+			"lateral_many": "{{count}} шагов",
+			"lateral_other": "{{count}} шага",
+			"forwardBackward_one": "{{count}} шаг",
+			"forwardBackward_few": "{{count}} шага",
+			"forwardBackward_many": "{{count}} шагов",
+			"forwardBackward_other": "{{count}} шага",
+			"right": "направо",
+			"left": "налево",
+			"up": "вперед",
+			"down": "назад",
+			"unreachable": " Недостижимо с текущим размером шага.",
+			"directionsReminder": " Нажмите D, чтобы получить обновлённые указания."
+		}
+	},
+	"feature": {
+		"unnamed": "Без названия",
+		"selection": {
+			"notInMap": "{{name}}, выбрано, нет на аудиокарте",
+			"accepted": "Выбор изменён",
+			"rejected": "Выбор не изменён"
+		}
+	},
+	"level": {
+		"ground": "Первый этаж",
+		"underground_one": "{{count}}-й этаж под землей",
+		"underground_few": "{{count}}-й этаж под землей",
+		"underground_many": "{{count}}-й этаж под землей",
+		"underground_other": "{{count}}-й этаж под землей",
+		"aboveGround": "{{floor}}-й этаж"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "Точка уже существует",
+			"pointDoesNotExist": "Точка не существует"
+		},
+		"pointLabel": "Точка {{index}}",
+		"pointAdded": "Точка добавлена.",
+		"rectangleCreated": "Прямоугольник создан.",
+		"rectangleComplete": "Прямоугольник готов. Сохраните или отмените его из меню сборки.",
+		"surfaceLabel": "Поверхность",
+		"compound": {
+			"noShapeAdded": "Фигура не добавлена. Пожалуйста, добавьте фигуру из меню построения."
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "Выбрать объект",
+		"noFeatures": "Нет окружающих объектов.",
+		"selected": "Выбрано {{name}}"
+	},
+	"processLayers": {
+		"boundaryName": "Граница карты",
+		"boundaryDescription": "Граница карты"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "Перекресток: выберите ветвь с помощью клавиш Alt + стрелки.",
+			"sharpTurn": "Обнаружен резкий поворот. Пожалуйста, выберите ветвь с помощью клавиш Alt + стрелки.",
+			"followingActive": "Чтобы снова включить, отключите следование по дороге."
+		},
+		"intersectionFound": "Найден перекресток. Пожалуйста, выберите ветвь с помощью Alt + стрелка влево/вправо.",
+		"nextPointAt": "Следующая точка в: {{x}}, {{y}}",
+		"sharpTurnDetected": "Обнаружен резкий поворот. Пожалуйста, выберите ветвь с помощью клавиш Alt + стрелки.",
+		"walkedOffLine": "Сошел с линии. Выход.",
+		"routeConcluded": "Маршрут пройден до конца. Выход из режима следования.",
+		"endOfRoad": "Достигнут конец дороги. Следование остановлено.",
+		"followingOff": "Следование по дороге выключено.",
+		"noFollowableRoad": "Следование по дороге невозможно. На текущей позиции не найдено дорог для следования.",
+		"switchedFollowing": "Переключено на следование по {{name}}",
+		"nowFollowing": "Следование по {{name}}",
+		"noValidDirection": "Не найдено допустимое направление для следования по дороге. Выход.",
+		"noValidTrackingPoint": "Не удалось определить допустимую точку отслеживания. Выход.",
+		"initialTrackingPoint": "Начальная точка отслеживания: {{x}}, {{y}}",
+		"turningOnto": "Поворот на {{name}}",
+		"noLeftBranch": "Нет доступной левой ветви.",
+		"noRightBranch": "Нет доступной правой ветви.",
+		"alignedToPath": "Выровнено по пути. Движение включено.",
+		"leftRoadsFound": "Найдены дороги слева",
+		"noLeftRoads": "Дорог слева не найдено",
+		"rightRoadsFound": "Найдены дороги справа",
+		"noRightRoads": "Дорог справа не найдено",
+		"continuingAhead": "Продолжение движения прямо по текущей дороге.",
+		"roadsAheadFound": "Найдены дороги впереди",
+		"noRoadsAhead": "Дорог впереди не найдено",
+		"chooseLineTitle": "Выберите линию, по которой идти",
+		"sharpTurnPrompt": "Дорога поворачивает {{direction}}. Нажмите {{key}}, чтобы продолжить.",
+		"intersectionPrompt": "{{name}}. Нажмите {{left}} или {{right}}, чтобы повернуть, или {{ahead}}, чтобы продолжить.",
+		"noOtherRoadsHere": "Других дорог здесь нет. Продолжаю по {{name}}.",
+		"notEnabled": "Следование по дороге не включено.",
+		"noTurnPending": "Поворот не нужен. Продолжайте идти по {{name}}."
+	},
+	"sidebar": {
+		"backTo": "Назад: {{screen}}",
+		"ariaLabel": "Боковая панель",
+		"toggleButtonHide": "Скрыть меню",
+		"toggleButtonShow": "Показать меню",
+		"filters": {
+			"modeScan": "Только меню и сканирование",
+			"modeGlobal": "Вся карта",
+			"modeTactile": "Только тактильный дисплей",
+			"filterModeLabel": "Режим фильтра",
+			"applyButton": "Применить",
+			"cancelButton": "Отмена",
+			"dialogTitle": "Фильтровать объекты",
+			"selectAllLabel": "Выбрать все фильтры",
+			"dataSelectionAll": "Все значения {{column}}",
+			"dataSelectionTitle": "Выбор данных",
+			"dataSelectionHelp": "Выберите, какие строки таблицы учитывать. Карта заново суммирует выбранные строки для всей карты, поэтому значения, цвета, звуки и таблица данных меняются вместе. Места без выбранных строк показывают 0, а точки без выбранных строк исчезают с карты.",
+			"dataSelectionNone": "Выберите хотя бы одно значение {{column}}.",
+			"dataSelectionApplying": "Суммирование выбранных строк.",
+			"dataSelectionApplied": "Выбор данных применён.",
+			"dataSelectionFailed": "Не удалось применить выбор данных."
+		},
+		"featureCards": {
+			"ariaLabel": "Карточки объектов",
+			"showMore": "Показать ещё {{count}} объектов ({{remaining}} не показано)"
+		},
+		"featureCard": {
+			"ariaLabel": "Карточка функции",
+			"nameLabel": "Имя:",
+			"otherProperties": "Другие свойства",
+			"noProperties": "Нет свойств для отображения.",
+			"showFullValue": "Показать полностью",
+			"collapseValue": "Свернуть значение",
+			"errorDisplayingValue": "Ошибка отображения значения"
+		},
+		"settings": {
+			"audioSettingsTitle": "Настройки аудио",
+			"visualSettingsTitle": "Визуальные настройки",
+			"soundVolumesLegend": "Громкость звуков",
+			"volumeGlobal": "Общая",
+			"volumeTTS": "Текст в речь",
+			"volumeUI": "Интерфейс пользователя",
+			"volumeAmbient": "Фон",
+			"volumeEncounter": "Столкновение",
+			"voiceChanged": "Голос изменен на {{voiceName}}",
+			"chooseVoice": "Выберите голос",
+			"voiceSelectHint": "При использовании программы экранного доступа нажмите Alt+Стрелка вниз, чтобы просмотреть варианты",
+			"sonarSettingsLegend": "Настройки сонара",
+			"sonarScanDistanceLabel": "Дальность сонара (шаги)",
+			"lineWidthLabel": "Ширина линии",
+			"borderWidthLabel": "Ширина границы",
+			"fillOpacityLabel": "Непрозрачность заливки",
+			"pixelsValue_one": "{{count}} пиксель",
+			"pixelsValue_few": "{{count}} пикселя",
+			"pixelsValue_many": "{{count}} пикселей",
+			"pixelsValue_other": "{{count}} пикселя",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "Выделять отфильтрованные объекты на карте"
+		},
+		"demo": {
+			"findLaserHarp": "Вам нужно найти лазерную арфу, нажав L, а затем Enter. Это не тот предмет.",
+			"findNewOrleansMarriott": "Вам нужно найти New Orleans Marriott, нажав N, а затем Enter. Это не тот элемент."
+		},
+		"screens": {
+			"mainMenu": "Главное меню",
+			"object": "Объект",
+			"route": "Маршрут",
+			"settings": "Настройки"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "Включить звуки и перейти к карте",
+		"skip": "Перейти к карте"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "Как вы перемещаетесь",
+			"grid": "Сетка: после каждого шага сообщение с описанием вашего местоположения",
+			"firstPerson": "От первого лица: звуки при движении и сообщения при входе в объект и выходе из него"
+		},
+		"other": "другое",
+		"heatmap": {
+			"title": "Легенда",
+			"showLayer": "Показать {{layer}}",
+			"openDataTable": "Открыть таблицу данных",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": ", ",
+			"altTerminator": ".",
+			"continuousColors": "Непрерывная цветовая шкала",
+			"continuousRange": "Непрерывная цветовая шкала для «{{statistic}}»: от {{minimum}} до {{maximum}}.",
+			"colorScale": "Цветовая шкала",
+			"rangesMode": "Диапазоны",
+			"continuousMode": "Плавная",
+			"patternRanges": "Диапазоны узоров"
+		},
+		"travel": {
+			"levelsTitle": "Уровни",
+			"sourcesTitle": "Источники данных",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}, выбрано",
+			"layerVisibleSpeech": "{{name}}, видимо",
+			"layerHiddenSpeech": "{{name}}, скрыто",
+			"unboundSource": "{{name}}, нет на аудиокарте"
+		},
+		"vectorStyle": {
+			"showIllustrated": "Показать иллюстрированное",
+			"showPatterns": "Показать узоры",
+			"showColors": "Показать цвета",
+			"viewAll": "Показать всю легенду",
+			"fullTitle": "Легенда",
+			"fullDescription": "Полный список типов правил с их текущими цветовыми и узорными стилями.",
+			"back": "Назад к компактной легенде",
+			"modeTogglesAria": "Переключатели режима стиля",
+			"modeTogglesDialogAria": "Диалог переключателей режима стиля",
+			"colors": {
+				"black": "черный",
+				"white": "белый",
+				"gray": "серый",
+				"red": "красный",
+				"orange": "оранжевый",
+				"yellow": "желтый",
+				"green": "зеленый",
+				"cyan": "голубой",
+				"blue": "синий",
+				"purple": "фиолетовый",
+				"pink": "розовый",
+				"brown": "коричневый"
+			},
+			"patterns": {
+				"dots": "точечный узор",
+				"squares": "квадратный узор",
+				"grid": "сетчатый узор",
+				"diagonal": "диагональный полосатый узор",
+				"cross": "перекрестная штриховка",
+				"chevron": "узор шеврон",
+				"caret": "узор каретки",
+				"horizontal": "горизонтальный полосатый узор",
+				"vertical": "вертикальный полосатый узор",
+				"ring": "кольцевой узор"
+			},
+			"items": {
+				"water": {
+					"label": "Вода",
+					"description": "Озера, реки и связанные с водой объекты"
+				},
+				"map_units": {
+					"label": "Картографические единицы",
+					"description": "Геологические картографические единицы и формации"
+				},
+				"counties_territories": {
+					"label": "Округа/территории",
+					"description": "Административные и договорные границы"
+				},
+				"contacts_boundaries": {
+					"label": "Контакты/границы",
+					"description": "Линии границ и контактов"
+				},
+				"walkways": {
+					"label": "Проходы",
+					"description": "Коридоры, проходы и зоны перемещения"
+				},
+				"doors_openings": {
+					"label": "Двери/проемы",
+					"description": "Двери, входы и выходы"
+				},
+				"rooms_office": {
+					"label": "Комнаты/офисы",
+					"description": "Комнаты, офисы и закрытые помещения"
+				},
+				"amenities": {
+					"label": "Удобства",
+					"description": "Туалеты, лифты, киоски и объекты"
+				},
+				"green_areas": {
+					"label": "Зеленые зоны",
+					"description": "Парки, газоны, леса и зоны отдыха"
+				},
+				"road_network": {
+					"label": "Дорожная сеть",
+					"description": "Дороги, тротуары, пути и бордюры"
+				},
+				"buildings_poi": {
+					"label": "Здания/точки интереса",
+					"description": "Здания, станции, места и объекты"
+				}
+			}
+		},
+		"displayType": {
+			"title": "Тип отображения",
+			"popup": "Всплывающее окно",
+			"tooltip": "Подсказка"
+		},
+		"soundSetting": {
+			"mute": "Отключить звуки ({{label}})",
+			"enable": "Включить звуки ({{label}})"
+		},
+		"speechMode": {
+			"title": "Режим речи",
+			"screenReader": "Скринридер",
+			"tts": "Текст в речь"
+		},
+		"unitSystem": {
+			"title": "Система измерений",
+			"metric": "Метрическая (метры, километры)",
+			"imperial": "Имперская (футы, мили)"
+		},
+		"turnAngle": {
+			"label": "Угол поворота",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "Увеличить межтекстовый интервал"
+		},
+		"borderWidth": {
+			"label": "Ширина границы",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "Статистика"
+		},
+		"fillOpacity": {
+			"label": "Непрозрачность заливки",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "Руководство и помощь по клавиатуре",
+		"tutorialLink": "Прочитать руководство (ссылка откроется в новом окне)",
+		"stepSize": "Текущий размер шага составляет {{distance}}"
+	},
+	"tactileInput": {
+		"dots": "точки {{dots}}",
+		"allSix": "все шесть точек",
+		"then": " затем ",
+		"hint": "На DOT Pad нажмите {{keys}}.",
+		"menuHint": "На DOT Pad точка 5 движется вниз по списку, точка 2 движется вверх, точка 6 открывает элемент, а буква переходит к следующему элементу, начинающемуся с этой буквы.",
+		"movementHint": "На DOT Pad точка 2 это вверх, точка 5 это вниз, точка 3 это влево, и точка 6 это вправо. Точки 1-4 прыгают вперед к следующему объекту, точки 1-3 влево и точки 4-6 вправо.",
+		"welcome": "DOT Pad подключен. Это сообщение написано на площадке штифтов. Точка 5 переходит на следующую страницу, точка 2 на предыдущую страницу, а точка 3 закрывает её. На карте точка 2 движется вперед, точка 5 назад, точка 3 влево, и точка 6 вправо. Нажмите и держите клавишу, чтобы продолжить движение. Буквы шрифта Брайля выполняют команды: s сканирует, m перечисляет объекты, o смотрит на текущий объект. Нажмите все шесть точек для меню команд. Точки 4-5-6 показывают следующую часть любого сообщения на текстовой строке, а точки 4-5 показывают предыдущую часть. Нажмите букву h, точки 1-2-5, для полного списка клавиш.",
+		"helpTitle": "Клавиши DOT Pad",
+		"dotsColumn": "Точки",
+		"actions": {
+			"panLeft": "Перемещает тактильный дисплей влево",
+			"panRight": "Перемещает тактильный дисплей вправо",
+			"commandMenu": "Открывает меню команд или закрывает все меню, когда одно открыто",
+			"nextChunk": "Показывает следующую часть сообщения на текстовой строке",
+			"previousChunk": "Показывает предыдущую часть сообщения на текстовой строке",
+			"numberSign": "Знак числа. Нажмите букву от а до ж рядом, чтобы перейти к закладке 1-0",
+			"menuPrevious": "В меню перемещается к предыдущему элементу",
+			"menuNext": "В меню переходит к следующему элементу",
+			"menuActivate": "В меню открывает выбранный элемент",
+			"menuBack": "В меню возвращается на один уровень назад",
+			"menuCloseAll": "В меню закрывает все меню"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "Клавиша",
+		"descriptionColumn": "Описание",
+		"jumpBookmark": "Перейти к закладке 1-0",
+		"setBookmark": "Установить закладку 1-0",
+		"keys": {
+			"Backslash": "Обратная косая черта",
+			"Space": "Пробел"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Control",
+			"Meta": "Command",
+			"Shift": "Shift"
+		},
+		"states": {
+			"pressed": "нажата",
+			"released": "отпущена"
+		}
+	},
+	"onboarding": {
+		"closeButton": "Закрыть",
+		"welcomeTitle": "Добро пожаловать в Audiom!",
+		"descriptionNotDemo": "В Audiom вы можете просматривать карту как любую другую карту, нажимая на интересующие точки для получения дополнительной информации. Вы также можете использовать функцию поиска для поиска конкретных мест.",
+		"descriptionDemo": "Нажмите кнопку \"Включить звуки и перейти к карте\" и нажмите любую клавишу или команду, чтобы начать! После нажатия любой клавиши внимательно слушайте звуковые подсказки и инструкции.",
+		"keyboardPrompt": "Попробуйте активировать аудиокарту и нажать клавиши со стрелками, чтобы начать!",
+		"touchPrompt": "Попробуйте нажать на клавиши со стрелками, чтобы начать!",
+		"tutorialButton": "Просмотреть интерактивное руководство",
+		"newWindowHint": "(Откроется в новом окне)",
+		"openMainMenuButton": "Открыть главное меню",
+		"openCommandMenuButton": "Открыть меню команд"
+	},
+	"loading": {
+		"text": "Загрузка Audiom...",
+		"resources": "Загрузка звуков и компонентов…",
+		"map": "Подготовка данных карты…",
+		"controls": "Настройка управления картой…",
+		"stage": "Этап {{current}} из {{total}}"
+	},
+	"globalSoundToggle": {
+		"mute": "Отключить глобальные звуки",
+		"enable": "Включить глобальные звуки"
+	},
+	"themeToggle": {
+		"switchToLight": "Переключиться в светлый режим",
+		"switchToDark": "Переключиться в темный режим"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "Завершить демо-режим",
+			"openCommandMenu": "Открыть меню команд",
+			"openMainMenu": "Открыть главное меню",
+			"openMapsMenu": "Открыть меню карт",
+			"speechHistoryPreviousMessage": "Предыдущее речевое сообщение",
+			"speechHistoryNextMessage": "Следующее речевое сообщение",
+			"speechHistoryFirstMessage": "Первое речевое сообщение",
+			"speechHistoryLastMessage": "Последнее речевое сообщение",
+			"toggleDebugDialog": "Переключить диалог отладки функций",
+			"replayOrientationBriefing": "Повторить описание ориентации"
+		},
+		"commandMenuTitle": "Меню команд",
+		"mapHeading": "Аудиокарта",
+		"skipToVisualMap": "Перейти к визуальной карте",
+		"enterMapFullscreen": "Показать карту на весь экран",
+		"exitMapFullscreen": "Выйти из полноэкранного режима карты",
+		"poweredBy": "При поддержке",
+		"opensInNewWindow": "(откроется в новом окне)",
+		"featureCountLoadedSingular": "Загружен {{count}} объект",
+		"featureCountLoadedPlural": "Загружено {{count}} объектов",
+		"featureCountWithStepSize": "{{features}}, {{distance}} за шаг",
+		"assetError": {
+			"baselayer": "Не удалось загрузить визуальный базовый слой. Аудиофункции карты продолжают работать.",
+			"soundpack": "Не удалось загрузить выбранный набор звуков. По возможности используются звуки по умолчанию.",
+			"audio": "Не удалось загрузить звуки карты, поэтому карта беззвучна. Озвучивание речью по-прежнему работает. Чтобы повторить попытку, выключите звук и снова включите его.",
+			"basemapStyle": "Не удалось загрузить стиль карты Esri, поэтому показан стиль по умолчанию. Звуковые функции карты по-прежнему работают.",
+			"renderer": "Не удалось загрузить элементы управления картой. Повторите попытку. Если проблема сохраняется, обновите страницу."
+		},
+		"invalidNavigationFrame": "Недопустимая система отсчёта навигации. Используйте map или cameraBearing.",
+		"cameraBearingNeedsVisualMap": "Навигация относительно камеры требует визуальной карты. Эта карта использует направления относительно самой карты."
+	},
+	"createObject": {
+		"dialogTitle": "Создать объект",
+		"nameLabel": "Название объекта",
+		"descriptionLabel": "Описание",
+		"passableLabel": "Проходимый",
+		"detectedShapeType": "Тип формы:{{type}}",
+		"propertiesLabel": "Редактируемые свойства",
+		"saveButton": "Сохранить новый объект",
+		"validation": {
+			"nameRequired": "Название объекта обязательно."
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "Все объекты",
+		"noFeaturesAvailable": "Нет доступных объектов",
+		"showingOnGoogleMaps": "Показ на Google Картах",
+		"downloadMap": "Скачать карту",
+		"showOnGoogleMaps": "Показать на Google Картах (откроется в новой вкладке)",
+		"openInMapsApp": "Навигация в приложении карт",
+		"openingInMapsApp": "Открытие в приложении карт",
+		"layers": "Слои",
+		"levels": "Уровни",
+		"displayOptions": {
+			"title": "Параметры отображения карты",
+			"layoutGroup": "Макет экрана",
+			"responsiveLayout": "Автоматический макет",
+			"desktopLayout": "Макет для компьютера",
+			"mobileLayout": "Мобильный макет",
+			"graphicGroup": "Графическое отображение карты",
+			"mapDisplayGroup": "Отображение карты",
+			"stylingGroup": "Визуальное оформление",
+			"mapStyleLabel": "Стиль цветов",
+			"elementsGroup": "Элементы карты",
+			"hideGraphicMap": "Скрыть отображение карты",
+			"showGraphicMap": "Показать отображение карты",
+			"outdoorStyle": "Улица",
+			"indoorStyle": "Indoor",
+			"illustrationLayer": "Иллюстрационный слой",
+			"patterns": "Паттерны",
+			"colors": "Цвета",
+			"pointMarkers": "Маркеры точек",
+			"objectLabels": "Подписи объектов",
+			"tactilePinView": "Отладочный вид тактильных штифтов",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "Подключить DOT Pad по USB",
+				"connectBle": "Подключить DOT Pad по Bluetooth",
+				"disconnect": "Отключить DOT Pad",
+				"cancel": "Отменить подключение DOT Pad",
+				"disconnected": "DOT Pad отключён.",
+				"connectingUsb": "Подключение к DOT Pad по USB.",
+				"connectingBle": "Подключение к DOT Pad по Bluetooth.",
+				"connectedX": "Подключено к DOT Pad X. Время обновления: {{refreshTime}} мс.",
+				"connectedGen1": "Подключено к DOT Pad первого поколения. Время обновления: {{refreshTime}} мс.",
+				"error": "Ошибка DOT Pad: {{message}}",
+				"genOneUpdate": "Уберите руки на время обновления DOT Pad.",
+				"zoomIn": "Увеличить тактильный вид",
+				"zoomOut": "Уменьшить тактильный вид",
+				"tactileScale": "Тактильный масштаб: {{distance}} на штифт"
+			},
+			"tactileLegend": {
+				"avatar": "Аватар",
+				"heading": "Направление",
+				"blockedBoundary": "Заблокированная граница",
+				"destination": "Место назначения",
+				"route": "Маршрут"
+			},
+			"unavailable": "Недоступно",
+			"mapDisplayRequired": "Включите отображение карты, чтобы использовать этот элемент.",
+			"mapDisplayControlledByUrl": "Отображение карты управляется этой ссылкой и не может быть включено здесь.",
+			"illustrationBlocksStyles": "Скройте иллюстрационный слой, чтобы изменить векторное оформление.",
+			"colorsRequired": "Включите цвета, чтобы выбрать Indoor или Outdoor.",
+			"visualStyleRequired": "Выберите Indoor или Outdoor, чтобы показать подписи объектов.",
+			"illustrationMissing": "У этой карты нет иллюстрационного слоя.",
+			"pointsMissing": "На этой карте нет точечных объектов.",
+			"labelsBlockedByIllustration": "Скройте иллюстрационный слой, чтобы показать подписи объектов."
+		},
+		"learnSounds": "Изучить звуки",
+		"language": "Язык"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "Этот звук недоступен",
+		"categories": {
+			"uiSounds": "Звуки интерфейса",
+			"navigationSounds": "Звуки навигации",
+			"featureSounds": "Звуки объектов"
+		},
+		"ui": {
+			"menuOpen": "Открытие меню",
+			"menuClose": "Закрытие меню",
+			"menuSelect": "Выбор в меню",
+			"subMenuOpen": "Открытие подменю",
+			"subMenuClose": "Закрытие подменю",
+			"dialogOpen": "Открытие диалога",
+			"dialogClose": "Закрытие диалога",
+			"success": "Успех",
+			"error": "Ошибка",
+			"loading": "Загрузка",
+			"loadingDone": "Загрузка завершена",
+			"emptyGrid": "Пустая сетка",
+			"boundaryHit": "Достигнута граница",
+			"volumeCue": "Сигнал громкости",
+			"routeProgress": "Прогресс маршрута",
+			"recall": "Вызов",
+			"miscDown": "Разное - вниз",
+			"miscUp": "Разное - вверх"
+		},
+		"navigation": {
+			"radar": "Пинг радара",
+			"radarDoor": "Обнаружение двери радаром",
+			"radarWall": "Обнаружение стены радаром",
+			"followingStart": "Начало следования",
+			"followingNext": "Следование - следующий шаг",
+			"followingStop": "Остановка следования",
+			"directionsProgress": "Прогресс направлений"
+		},
+		"features": {
+			"noFeatureSounds": "На этой карте нет звуков объектов",
+			"playingShort": "Воспроизведение короткого звука: {{name}}",
+			"playingAmbient": "Воспроизведение фонового звука: {{name}}"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "Поиск адреса",
+		"covidHeatmap": "COVID-19 Heatmap",
+		"closingMenu": "Закрытие меню"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "Переход к конкретным объектам отключен в демо-режиме. Пожалуйста, выберите направления вместо этого.",
+		"goDisabledBorder": "Пожалуйста, сначала отключите режим границы.",
+		"descriptionDisabledDemo": "Описания отключены в демо-режиме. Пожалуйста, выберите направления вместо этого.",
+		"listenDisabledDemo": "Прослушивание отключено в демо-режиме. Пожалуйста, выберите направления вместо этого.",
+		"objectCardDisabledDemo": "Карточка объекта отключена в демо-режиме. Пожалуйста, выберите направления вместо этого.",
+		"noAssociatedSound": "У {{name}} нет связанного звука",
+		"directions": "Направления",
+		"stoppedTracking": "Отслеживание {{name}} остановлено",
+		"tracking": "Отслеживание {{name}}",
+		"arrivedAtDestination": "Вы прибыли в {{name}}",
+		"routeDisabledDemo": "Маршрутизация отключена в демо-режиме. Пожалуйста, выберите направления вместо этого.",
+		"calculatingRoute": "Расчет маршрута...",
+		"routeCalculationFailed": "Ошибка расчета маршрута",
+		"go": "Перейти",
+		"description": "Описание",
+		"objectCard": "Карточка объекта",
+		"listen": "Слушать",
+		"untrack": "Отменить отслеживание",
+		"track": "Отслеживать",
+		"routeTo": "Маршрут к"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "История сообщений"
+	},
+	"orientationDialog": {
+		"title": "Задать ориентацию",
+		"label": "Ориентация (градусы)",
+		"helperText": "Введите число от 0 до 360 (допустимы десятичные дроби). 0 = север, 90 = восток, 180 = юг, 270 = запад.",
+		"submitButton": "Задать ориентацию",
+		"validation": {
+			"required": "Ориентация обязательна.",
+			"invalidFormat": "Ориентация должна быть корректным числом.",
+			"outOfRange": "Ориентация должна быть между 0 и 360."
+		}
+	},
+	"coordinateDialog": {
+		"title": "Перейти к",
+		"actionToolbar": {
+			"go": "Перейти",
+			"listen": "Слушать",
+			"description": "Описание",
+			"directions": "Направления",
+			"noSound": "У {{name}} нет связанного звука.",
+			"noDescription": "Для {{name}} нет доступного описания."
+		},
+		"searchTab": {
+			"tabName": "Поиск",
+			"comboboxLabel": "Объект",
+			"comboboxDescription": "На этой карте более 100 объектов, ищите по названию объекта, чтобы сузить результаты.",
+			"unnamedObject": "Без названия",
+			"noResults": "Результаты не найдены."
+		},
+		"coordinateTab": {
+			"tabName": "Координата",
+			"coordinatesLabel": "Координаты (x, y)",
+			"coordinatesHelperText": "Введите координаты в формате x,y.",
+			"coordinateSystemLabel": "Система координат",
+			"coordinateSystemInternal": "Внутренняя",
+			"coordinateSystemExternal": "Внешняя",
+			"submitButton": "Отправить",
+			"validation": {
+				"invalidOrOutOfBounds": "Координаты недействительны или выходят за пределы.",
+				"required": "Координаты обязательны.",
+				"invalidFormat": "Координаты должны быть двумя числами в формате 'x, y'."
+			}
+		},
+		"addressTab": {
+			"tabName": "Адрес",
+			"comboboxLabel": "Адрес",
+			"prompt": "Введите адрес.",
+			"searching": "Поиск…",
+			"noResults": "Адреса не найдены.",
+			"unavailable": "Поиск адреса недоступен.",
+			"go": "Перейти",
+			"poweredBy": "При поддержке Esri",
+			"outOfBounds": "{{address}} находится за пределами этой карты.",
+			"loading": "Загрузка: {{address}}…",
+			"stillLoading": "{{address}} всё ещё загружается."
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "Запустить аудиокарту",
+		"audioMapOn": "Аудиокарта включена",
+		"keyboardInstruction": "Используйте клавиатуру для перемещения, когда аватар активирован!",
+		"tutorialReady": "Обучение готово. Нажмите любую клавишу, чтобы начать."
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "Название",
+			"totalCases": "Всего случаев",
+			"casesPerOneMillion": "Случаев на миллион",
+			"casesToday": "Случаев сегодня",
+			"totalDeaths": "Всего смертей",
+			"deathsToday": "Смертей сегодня",
+			"deathsPerOneMillion": "Смертей на миллион",
+			"totalTests": "Всего тестов",
+			"testsPerOneMillion": "Тестов на миллион"
+		},
+		"messages": {
+			"exportingData": "Экспорт данных в csv",
+			"switchToNonTextColumn": "Пожалуйста, переключитесь на нетекстовый столбец для аудиосигнала",
+			"rangeInfo": "минимум: {{min}}, максимум: {{max}}",
+			"instrumentInfo": "Играет с {{instrument}}"
+		},
+		"speech": {
+			"columnHeader": "{{value}} заголовок столбца строка 1 столбец {{column}}",
+			"rowHeader": "{{value}} заголовок строки строка {{row}} {{columnTitle}} столбец 1",
+			"dataCell": "{{value}} {{rowTitle}} строка {{row}} {{columnTitle}} столбец {{column}}",
+			"noData": "нет данных",
+			"unknownRow": "неизвестно"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "Использование вашего скринридера",
+			"usingWebTTS": "Использование веб-синтеза речи",
+			"ttsVolumeSet": "Громкость синтеза речи установлена на {{volume}} процентов."
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "В обучении это отключено",
+		"creationMenu": {
+			"freehand": "От руки",
+			"rectangleCreator": "Создатель прямоугольников",
+			"compoundShape": "Составная фигура",
+			"editExisting": "Редактировать эту фигуру",
+			"alreadyBuildingCompound": "Уже создается составная фигура."
+		},
+		"editMenu": {
+			"addRing": "Добавить кольцо (точки от руки)",
+			"editBoundary": "Редактировать границу",
+			"viewMode": "Вид: {{mode}}",
+			"save": "Сохранить",
+			"cancel": "Отмена",
+			"noShapeCreated": "Фигура не создана.",
+			"buildingCancelled": "Создание отменено."
+		},
+		"deleteMenu": {
+			"deletedObject": "Удален объект {{name}}"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "Выбрать объект",
+			"defaultEmptyMessage": "Нет окружающих объектов."
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "Фильтрация объектов отключена в демо-режиме.",
+			"filterObjects": "Фильтровать объекты",
+			"objectTypes": "Типы объектов"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "Без категории",
+			"noTypes": "Нет доступных типов объектов"
+		},
+		"routeFeatureMenu": {
+			"go": "Перейти",
+			"directions": "Направления"
+		},
+		"routeMenu": {
+			"completed": "Завершено",
+			"noRouteFound": "Маршрут не найден.",
+			"calculatingRoute": "Расчет маршрута..."
+		},
+		"compoundMenu": {
+			"title": "Параметры составной фигуры",
+			"shapeWithIndex": "Фигура {{index}}",
+			"saveCompoundShape": "Сохранить составную фигуру",
+			"cancel": "Отмена"
+		},
+		"commandCategories": {
+			"explore": "Исследование",
+			"navigation": "Навигация",
+			"movement": "Повороты и движение",
+			"adjustments": "Настройки",
+			"audio": "Аудио",
+			"bookmarks": "Закладки",
+			"building": "Создание карты",
+			"menus": "Меню и справка"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "Закрыть"
+	},
+	"dataDialog": {
+		"defaultTitle": "Обзор данных",
+		"csvExported": "CSV экспортирован"
+	},
+	"debug": {
+		"title": "Отладочная сетка функций",
+		"csvExported": "Данные функций экспортированы в CSV"
+	},
+	"toast": {
+		"actionAvailable": ". Доступное действие: {{label}}."
+	},
+	"layerForm": {
+		"createLayer": "Создать слой",
+		"name": "Имя",
+		"nameRequired": "Имя обязательно.",
+		"description": "Описание",
+		"descriptionRequired": "Описание обязательно.",
+		"submit": "Отправить"
+	},
+	"speechLog": {
+		"pauseSubtitles": "Приостановить субтитры",
+		"subtitles": "Субтитры карты",
+		"title": "История сообщений",
+		"empty": "Сообщений пока нет.",
+		"messageLog": "История сообщений",
+		"activateHint": "Активируйте аудиокарту, чтобы увидеть записанные сообщения."
+	},
+	"keyValueCell": {
+		"noResults": "Результатов нет.",
+		"edit": "Редактировать",
+		"key": "Ключ",
+		"value": "Значение",
+		"addProperty": "Добавить свойство"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "Максимальная громкость интерфейса.",
+			"maximumEncounterVolume": "Максимальная громкость звуков окружения."
+		},
+		"tagSearch": {
+			"label": "Найти пользователей или организации",
+			"placeholder": "Пользователь или организация",
+			"user": "Пользователь",
+			"organization": "Организация"
+		},
+		"mapDebug": {
+			"noFeatures": "Нет объектов карты для отладки.",
+			"opening": "Открывается отладочная таблица с объектами: {{count}}.",
+			"closing": "Отладочная таблица закрывается.",
+			"navigatingTo": "Переход к объекту {{name}}."
+		},
+		"whereOperators": {
+			"equals": "равно (=)",
+			"notEquals": "не равно (≠)",
+			"greaterThan": "больше (>)",
+			"lessThan": "меньше (<)",
+			"matchesPattern": "соответствует шаблону (LIKE)"
+		},
+		"filterJson": {
+			"label": "JSON фильтра",
+			"parseError": "Ошибка разбора JSON: {{message}}"
+		},
+		"propertyTypes": {
+			"text": "Текст",
+			"number": "Число",
+			"bool": "Логическое значение",
+			"color": "Цвет",
+			"expression": "Выражение"
+		},
+		"rulesetList": {
+			"open": "Открыть",
+			"clone": "Клонировать",
+			"delete": "Удалить",
+			"cloneFailed": "Не удалось клонировать: {{message}}",
+			"deleteFailed": "Не удалось удалить: {{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "Добавлено новое правило с заданным фильтром. Редактор фильтра открыт."
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}: {{degrees}} градусов",
+			"turnKeys": {
+				"ahead": "alt+shift+стрелка вверх",
+				"left": "Alt+Shift+Стрелка влево",
+				"right": "Alt+Shift+Стрелка вправо"
+			},
+			"routeTurnPrompt": "Обнаружен крутой поворот. Нажмите {{key}}, чтобы продолжить.",
+			"wrongTurn": "Этот поворот ведёт {{direction}}. Нажмите {{key}}, чтобы продолжить.",
+			"routeFallback": "маршрут",
+			"continuingDirection": "Продолжение движения {{direction}} по {{routeName}}.",
+			"noLeftTurn": "Поворот налево не требуется.",
+			"noRightTurn": "Поворот направо не требуется.",
+			"continuingOnRoad": "Продолжение движения прямо по текущей дороге."
+		},
+		"keymapCommands": {
+			"up": "Начать движение вперёд",
+			"up_release": "Остановить движение вперёд",
+			"down": "Начать движение назад",
+			"down_release": "Остановить движение назад",
+			"left": "Начать движение или поворот налево",
+			"left_release": "Остановить движение или поворот налево",
+			"right": "Начать движение или поворот направо",
+			"right_release": "Остановить движение или поворот направо",
+			"turnOrStrafeLeft": "В виде сетки — повернуть налево. В виде от первого лица — начать движение боком влево",
+			"turnOrStrafeRight": "В виде сетки — повернуть направо. В виде от первого лица — начать движение боком вправо",
+			"strafeLeft_release": "Остановить движение боком влево",
+			"strafeRight_release": "Остановить движение боком вправо",
+			"focusNextRouteFeature": "Перейти к следующему объекту маршрута",
+			"resetDemo": "Сбросить демонстрацию",
+			"replayOrientationBriefing": "Повторяет полное описание ориентации: тип и размеры карты, начальное положение и направление взгляда"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "Да",
+			"no": "Нет"
+		},
+		"rulesetHeaders": {
+			"name": "Название",
+			"slug": "Идентификатор",
+			"id": "ID",
+			"ownerOrg": "Организация-владелец",
+			"orgFallback": "Организация № {{id}}",
+			"visibility": "Видимость",
+			"updated": "Обновлено",
+			"actions": "Действия"
+		},
+		"featureDebug": {
+			"unknown": "Неизвестно",
+			"id": "ID",
+			"name": "Название",
+			"ruleType": "Тип правила",
+			"geometry": "Геометрия",
+			"level": "Уровень",
+			"displayable": "Можно отобразить",
+			"hasAudio": "Аудио доступно",
+			"sourceName": "Название источника",
+			"exportCsv": "Экспортировать CSV",
+			"summary": "Объектов: {{featureCount}} · Столбцов: {{columnCount}} · Выберите объект для навигации"
+		},
+		"filterEditor": {
+			"filterTabs": "Вкладка редактора фильтров",
+			"expressionTabs": "Вкладка редактора выражений",
+			"filterInvalid": "Недопустимый фильтр",
+			"expressionInvalid": "Недопустимое выражение",
+			"editFilter": "Редактирование фильтра —",
+			"editExpression": "Редактирование выражения output.{{field}} —",
+			"visual": "Визуально",
+			"pickFromDataset": "Выбрать из набора данных",
+			"save": "Сохранить",
+			"cancel": "Отмена"
+		},
+		"polygonErrors": {
+			"invalidJson": "Недопустимый JSON",
+			"emptyCollection": "FeatureCollection не содержит объектов",
+			"expectedPolygon": "Ожидался GeoJSON Polygon, Feature или FeatureCollection (получено: {{type}})",
+			"geometryMustBePolygon": "Геометрия должна иметь тип Polygon",
+			"minimumPositions": "Кольцо Polygon должно содержать не менее 4 позиций",
+			"ringMustClose": "Кольцо Polygon должно быть замкнуто",
+			"hint": "Вставьте GeoJSON Polygon, Feature или FeatureCollection."
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "Укажите название",
+			"latitudeRequired": "Укажите широту",
+			"latitudeRange": "Широта должна быть от -90 до 90",
+			"longitudeRequired": "Укажите долготу",
+			"longitudeRange": "Долгота должна быть от -180 до 180",
+			"zoomRequired": "Укажите масштаб",
+			"sourceNameRequired": "Укажите название источника",
+			"sourceTypeRequired": "Укажите тип источника",
+			"urlRequired": "Укажите URL"
+		},
+		"previewFixtures": {
+			"primaryRoad": "Главная дорога",
+			"secondaryRoad": "Второстепенная дорога",
+			"pedestrianCrossing": "Пешеходный переход",
+			"building": "Здание",
+			"park": "Парк"
+		},
+		"movementTiers": {
+			"0": "Интерьер / детали",
+			"1": "Комната / здание",
+			"2": "Квартал / район",
+			"3": "Город / регион",
+			"4": "Страна / континент"
+		},
+		"route": {
+			"destination": "пункта назначения",
+			"finalStep": "{{step}}. Двигайтесь в направлении {{direction}} {{distance}} м до {{destination}}."
+		},
+		"mapPage": {
+			"saveErrorGeneric": "Не удалось сохранить определение карты.",
+			"visibilityLabel": "Видимость",
+			"savingButton": "Сохранение...",
+			"saveDefinitionButton": "Сохранить как определение карты",
+			"saveErrorPrefix": "Не удалось сохранить определение карты:",
+			"updateFailed": "Не удалось обновить определение карты",
+			"createFailed": "Не удалось создать определение карты",
+			"sourcePreview": "Предпросмотр источника"
+		},
+		"rulesPage": {
+			"rulesetFallback": "Набор правил"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "Настроить Audiom",
+		"stepAnnouncement": "Шаг {{current}} из {{total}}, {{title}}",
+		"nextButton": "Далее",
+		"backButton": "Назад",
+		"finishButton": "Готово",
+		"cancelButton": "Отмена",
+		"openButton": "Настроить Audiom…",
+		"prompt": {
+			"heading": "Настройте Audiom так, как вам нужно",
+			"description": "Ответьте на один вопрос о том, как вы читаете и ориентируетесь, и Audiom настроится соответствующим образом. Это займёт около минуты, и всё можно изменить позже.",
+			"returningHeading": "Изменить, как работает Audiom",
+			"returningDescription": "Audiom уже настроен для вас. Вы можете запустить мастер снова в любой момент, чтобы изменить, как он читает и ориентируется, — текущие настройки сохраняются, пока вы не завершите.",
+			"rerunButton": "Запустить мастер настройки снова…"
+		},
+		"completion": {
+			"title": "Всё готово",
+			"thanks": "Audiom настроен под то, как вы читаете и ориентируетесь. Ваши настройки сохранены.",
+			"reopen": "Вы можете изменить это в любой момент: нажмите Control и запятую или выберите «Настройки» в главном меню.",
+			"rerun": "Вы также можете снова запустить этот мастер из главного меню.",
+			"tutorialButton": "Запустить интерактивное обучение",
+			"closeButton": "Закрыть"
+		},
+		"audienceStep": {
+			"title": "Как вы пользуетесь Audiom?",
+			"description": "Ваш ответ настроит Audiom под вас. Всё можно изменить позже в главном меню.",
+			"types": {
+				"screenReader": {
+					"label": "Я пользуюсь программой чтения с экрана",
+					"description": "Выберите этот вариант независимо от того, используете ли вы брайлевский дисплей, если вам нужен звук. Audiom будет передавать свои сообщения вашей программе чтения с экрана, и вы сможете настроить его звуки."
+				},
+				"braille": {
+					"label": "Я пользуюсь брайлевским дисплеем и не хочу звука",
+					"description": "Audiom будет передавать свои сообщения вашей программе чтения с экрана и выключит всю громкость."
+				},
+				"lowVision": {
+					"label": "У меня слабое зрение",
+					"description": "Audiom будет говорить собственным голосом, и вы сможете настроить внешний вид карты."
+				},
+				"sighted": {
+					"label": "Я зрячий",
+					"description": "Audiom будет говорить собственным голосом и сохранит привычный внешний вид."
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "Речь, звук и перемещение",
+				"braille": "Перемещение",
+				"lowVision": "Внешний вид карты",
+				"sighted": "Настройки"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "Показывать историю сообщений",
+			"previewVoice": "Послушать этот голос",
+			"voiceSample": "Вот как будет звучать Audiom.",
+			"descriptions": {
+				"showSpeechLog": "Показывает журнал всего, что произнёс Audiom, чтобы вы могли перечитать пропущенные сообщения.",
+				"volumes": "Громкость каждого типа звука. «Общая» охватывает всё; остальные — речь, звуки интерфейса, фоновая атмосфера и встречаемые объекты.",
+				"ttsConfig": "Голос, которым Audiom говорит сам, а не через вашу программу чтения с экрана.",
+				"sonarConfig": "На сколько шагов сонар, включаемый клавишами Shift и E, ищет объекты. При значении 10 он сообщает об объектах на расстоянии до 10 шагов.",
+				"interactionParadigm": "Как работает перемещение и что Audiom сообщает вам по пути.",
+				"movementConfig": "Объявлять расстояния в метрах или футах.",
+				"turnAngle": "На сколько вы поворачиваетесь при нажатии стрелки влево или вправо в режиме от первого лица.",
+				"popupDisplayType": "Показывать сведения об объекте во всплывающем окне или в подсказке.",
+				"visualStyles": "Насколько толстыми рисуются линии и границы и насколько плотными выглядят заливки.",
+				"vectorStyleMode": "Различать объекты по цвету, по узору или по обоим признакам.",
+				"highlightFilteredFeatures": "Выделяет объекты, соответствующие текущему фильтру.",
+				"textSpacingEnabled": "Увеличивает расстояние между буквами, словами и строками для удобства чтения."
+			},
+			"vectorStyleMode": "Как различать объекты",
+			"styleColors": "Цвета",
+			"stylePatterns": "Узоры",
+			"styleBoth": "Цвета и узоры",
+			"styleNone": "Ничего"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "Увеличьте масштаб, чтобы загрузить объекты в видимой области карты.",
+		"noLoadedFeatures": "Поблизости нет загруженных объектов",
+		"loading": "Загружается ближайшая область для {{name}}. Вы можете продолжать движение.",
+		"loaded": "Данные ближайшей области для {{name}} загружены.",
+		"failed": "Не удалось полностью загрузить ближайшую область для {{name}}.",
+		"esriKeyMissing": "Не удаётся загрузить {{name}}: у этого сайта нет ключа API Esri.",
+		"not-loaded": "Область вокруг вас ещё не проверена для {{name}}.",
+		"loadedOnly": "Поиск и экспорт включают только данные, загруженные в данный момент.",
+		"trackingUnloaded": "Отслеживание {{name}} остановлено: объект находится за пределами загруженной области."
+	},
+	"sheetJoin": {
+		"targetRefused": "Не удалось добавить столбцы {{sheet}}: слой {{target}} не поддерживает добавление столбцов электронной таблицы.",
+		"joinAgainFailed": "Не удалось изменить столбцы таблицы. Попробуйте переключатель ещё раз.",
+		"unmatchedRows": "{{count}} строк в {{sheet}} не совпали ни с одной фигурой. Примеры: {{examples}}.",
+		"featuresWithoutData": "У {{count}} фигур нет строки в {{sheet}}.",
+		"conflicts": "{{sheet}}: эти столбцы сохранили собственное значение фигуры, так как имя уже занято: {{columns}}.",
+		"blankKeys": "У {{count}} фигур пустой ключ, поэтому {{sheet}} не может их сопоставить.",
+		"leadingZeroHint": "Ещё {{count}} строк из {{sheet}} совпали бы, если бы начальные нули игнорировались. Проверьте, что таблица сохраняет начальные нули.",
+		"joinFailed": "Не удалось добавить столбцы {{sheet}}: {{message}}",
+		"readFailed": "Не удалось прочитать {{sheet}} здесь. Возможно, сайт не разрешает другим сайтам читать его или он недоступен.",
+		"targetMissing": "{{sheet}} связан со слоем, которого нет на этой карте, поэтому его столбцы не добавлены.",
+		"urlSwitchFailed": "Ссылка включает или выключает {{sheet}}, но слой не удалось загрузить снова. Слой показывает сохранённую настройку. Используйте переключатель, чтобы попробовать ещё раз.",
+		"sheetBlankKeys": "{{count}} строк в {{sheet}} имеют пустой ключ и были пропущены.",
+		"duplicateKeys": "{{count}} строк в {{sheet}} повторяют ключ, который уже встречался. Используется только первая строка каждого ключа. Примеры: {{examples}}. Оставьте одну строку на каждый ключ; при необходимости отфильтруйте наблюдения."
+	},
+	"geoMapTag": {
+		"map": "Карта",
+		"untitledMap": "Карта без названия"
+	},
+	"mapExport": {
+		"character": "Показывать персонажа",
+		"images": "Изображения",
+		"geodata": "Географические данные",
+		"documents": "Документы и печать",
+		"editorOpen": "Открыть карту в редакторе",
+		"editorOpenError": "Не удалось открыть карту в редакторе. Разрешите открытие новых вкладок и повторите попытку.",
+		"editorHelp": "Экспорт видимых слоёв с текущим порядком и оформлением. SVG сохраняет редактируемые фигуры и отдельный атрибут data-* для каждого свойства. Границы выделения обрезают изображение; географические форматы сохраняют целые пересекающие объекты.",
+		"editorGeographic": "У карты есть географическая привязка. KML и KMZ сохраняют её долготу и широту.",
+		"editorLocal": "План использует локальные координаты без подтверждённой географической привязки. KML и KMZ недоступны.",
+		"format": "Формат",
+		"area": "Область",
+		"selectionBounds": "Границы выделенных объектов",
+		"includeLabels": "Добавить названия объектов",
+		"includeImages": "Включить видимое исходное изображение и наложенные изображения",
+		"close": "Закрыть",
+		"svg": "Экспорт SVG",
+		"png": "Экспорт PNG",
+		"jpeg": "Экспорт JPEG",
+		"webp": "Экспорт WebP",
+		"kml": "Экспорт KML",
+		"kmz": "Экспорт KMZ",
+		"vectorHelp": "SVG — редактируемый векторный рисунок объектов карты и подписей со свойствами объектов. Фоновая карта не включается, оформление упрощено. PNG, JPEG, WebP и PDF сохраняют отображаемый вид.",
+		"geographicHelp": "KML и KMZ сохраняют географические объекты и их свойства. Требуется карта с географической привязкой; KMZ — сжатый KML.",
+		"title": "Экспорт карты",
+		"description": "Экспорт текущих слоёв, фильтров и этажа. По умолчанию выбрана вся карта.",
+		"drawingHelp": "Для выбора области откройте инструменты рисования, выберите создание прямоугольника и отметьте два противоположных угла. Вернитесь сюда и выберите границы рисунка. GeoJSON включает целые объекты, пересекающие область.",
+		"entire": "Вся карта",
+		"drawing": "Границы рисунка",
+		"draw": "Открыть инструменты рисования",
+		"cursor": "Показывать персонажа",
+		"geojson": "Экспорт GeoJSON",
+		"pdf": "Экспорт PDF (изображение карты)",
+		"print": "Печать карты",
+		"preparing": "Подготовка карты…",
+		"ready": "Карта готова к экспорту.",
+		"error": "Не удалось экспортировать карту. Проверьте загрузку изображений и разрешение всплывающих окон, затем повторите попытку."
+	}
+}

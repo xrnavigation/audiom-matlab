@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  page:
+    name: matlab.html in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Without the Audiom packages, which need a token: their files are committed.
+      - run: npm ci --omit=dev --ignore-scripts
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm test
+
+  matlab:
+    name: MATLAB ${{ matrix.release }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        release: [R2023b, latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start a display
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          Xvfb :99 -screen 0 1280x1024x24 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: ${{ matrix.release }}
+
+      - name: Tests without a window
+        timeout-minutes: 15
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests(["JsonTest", "RuntimeTest", "ContractExamplesTest"]))
+
+      - name: What uihtml does with the SDK files
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("UihtmlTest"))
+
+      - name: Round trip through uihtml
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("RoundTripTest"))

@@ -1,0 +1,2 @@
+import{a as u}from"./chunk-AU5IABP6.js";u();var c=class{static selectFeature(n,e,s,a="Select Feature",i="No surrounding features."){let{menuState:t,speechOutput:l}=n;if(e.length===0){l.speak(i);return}if(e.length===1){s(e[0]),l.speak(n.t("featureSelector.selected",{name:e[0].name}));return}t.closeAllMenus(!1),setTimeout(()=>{t.openMenu({id:"FeatureSelection",props:{features:e,title:a,onItemActivated:(r,p)=>{s(p),t.closeAllMenus()}}})},0)}};export{c as a};
+//# sourceMappingURL=chunk-BE4RISXN.js.map

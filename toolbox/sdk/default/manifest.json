@@ -1,0 +1,305 @@
+{
+  "files": [
+    {
+      "path": "audiom_loading.mp3",
+      "size": 1329,
+      "lastModified": 1795136799252.6113
+    },
+    {
+      "path": "audiom_ready.mp3",
+      "size": 5624,
+      "lastModified": 1795136799255.1213
+    },
+    {
+      "path": "boundary_hit.mp3",
+      "size": 4944,
+      "lastModified": 1795137025852.464
+    },
+    {
+      "path": "default_empty.mp3",
+      "size": 31972,
+      "lastModified": 1795136799257.1265
+    },
+    {
+      "path": "default_hit.mp3",
+      "size": 5725,
+      "lastModified": 1795136799258.1272
+    },
+    {
+      "path": "default_short.mp3",
+      "size": 2109,
+      "lastModified": 1795136799260.1543
+    },
+    {
+      "path": "default_step1.mp3",
+      "size": 3253,
+      "lastModified": 1795136799262.163
+    },
+    {
+      "path": "default_step2.mp3",
+      "size": 3567,
+      "lastModified": 1795136799264.7964
+    },
+    {
+      "path": "default_step3.mp3",
+      "size": 3411,
+      "lastModified": 1795136799266.31
+    },
+    {
+      "path": "default_step4.mp3",
+      "size": 3959,
+      "lastModified": 1795136799268.311
+    },
+    {
+      "path": "default_step5.mp3",
+      "size": 3385,
+      "lastModified": 1795136799269.8176
+    },
+    {
+      "path": "directions_change.mp3",
+      "size": 6648,
+      "lastModified": 1795136799271.833
+    },
+    {
+      "path": "directions_progress.mp3",
+      "size": 6432,
+      "lastModified": 1795136799273.8406
+    },
+    {
+      "path": "empty_space.mp3",
+      "size": 3022,
+      "lastModified": 1795136799274.8394
+    },
+    {
+      "path": "following_continue.mp3",
+      "size": 90905,
+      "lastModified": 1795136799276.8398
+    },
+    {
+      "path": "following_next.mp3",
+      "size": 40123,
+      "lastModified": 1795136799279.8386
+    },
+    {
+      "path": "following_start.mp3",
+      "size": 21315,
+      "lastModified": 1795136799281.8506
+    },
+    {
+      "path": "following_stop.mp3",
+      "size": 19434,
+      "lastModified": 1795136799283.8716
+    },
+    {
+      "path": "following_wait.mp3",
+      "size": 81501,
+      "lastModified": 1795136799285.9065
+    },
+    {
+      "path": "manifest.json",
+      "size": 6405,
+      "lastModified": 1795136799288.4282
+    },
+    {
+      "path": "power_line_short.mp3",
+      "size": 6463,
+      "lastModified": 1795137025842.7947
+    },
+    {
+      "path": "radar_door.mp3",
+      "size": 15672,
+      "lastModified": 1795136799289.9348
+    },
+    {
+      "path": "radar_impassible1.mp3",
+      "size": 3335,
+      "lastModified": 1795136799292.4468
+    },
+    {
+      "path": "radar_impassible2.mp3",
+      "size": 3439,
+      "lastModified": 1795136799294.1528
+    },
+    {
+      "path": "radar_impassible3.mp3",
+      "size": 2502,
+      "lastModified": 1795136799296.7456
+    },
+    {
+      "path": "radar_line.mp3",
+      "size": 36361,
+      "lastModified": 1795136799299.6033
+    },
+    {
+      "path": "radar_misc.mp3",
+      "size": 2946,
+      "lastModified": 1795136799301.196
+    },
+    {
+      "path": "radar_object.mp3",
+      "size": 2187,
+      "lastModified": 1795136799303.3225
+    },
+    {
+      "path": "radar_open.mp3",
+      "size": 3776,
+      "lastModified": 1795136799304.9053
+    },
+    {
+      "path": "radar_point.mp3",
+      "size": 36988,
+      "lastModified": 1795136799307.011
+    },
+    {
+      "path": "radar_polygon.mp3",
+      "size": 28211,
+      "lastModified": 1795136799309.105
+    },
+    {
+      "path": "radar_wall_east.mp3",
+      "size": 1825,
+      "lastModified": 1795136799310.8438
+    },
+    {
+      "path": "radar_wall_north.mp3",
+      "size": 2241,
+      "lastModified": 1795136799312.4082
+    },
+    {
+      "path": "radar_wall_south.mp3",
+      "size": 1772,
+      "lastModified": 1795136799314.4624
+    },
+    {
+      "path": "radar_wall_west.mp3",
+      "size": 1878,
+      "lastModified": 1795136799315.462
+    },
+    {
+      "path": "skipped_objects.mp3",
+      "size": 5060,
+      "lastModified": 1795136799316.9685
+    },
+    {
+      "path": "sports_facility_loop.mp3",
+      "size": 225863,
+      "lastModified": 1795136799320.017
+    },
+    {
+      "path": "sports_facility_short.mp3",
+      "size": 7501,
+      "lastModified": 1795136799322.031
+    },
+    {
+      "path": "ui_dialog_close.mp3",
+      "size": 8149,
+      "lastModified": 1795136799323.032
+    },
+    {
+      "path": "ui_dialog_open.mp3",
+      "size": 6895,
+      "lastModified": 1795136799325.03
+    },
+    {
+      "path": "ui_error.mp3",
+      "size": 10030,
+      "lastModified": 1795136799327.0308
+    },
+    {
+      "path": "ui_loading.mp3",
+      "size": 47019,
+      "lastModified": 1795136799329.537
+    },
+    {
+      "path": "ui_loading_done.mp3",
+      "size": 36361,
+      "lastModified": 1795136799330.9153
+    },
+    {
+      "path": "ui_menu_close.mp3",
+      "size": 6895,
+      "lastModified": 1795136799333.4436
+    },
+    {
+      "path": "ui_menu_open.mp3",
+      "size": 6895,
+      "lastModified": 1795136799334.4436
+    },
+    {
+      "path": "ui_menu_select.mp3",
+      "size": 6268,
+      "lastModified": 1795136799336.4436
+    },
+    {
+      "path": "ui_misc_down.mp3",
+      "size": 19434,
+      "lastModified": 1795136799338.4429
+    },
+    {
+      "path": "ui_misc_up.mp3",
+      "size": 4387,
+      "lastModified": 1795136799339.9497
+    },
+    {
+      "path": "ui_submenu_close.mp3",
+      "size": 6895,
+      "lastModified": 1795136799341.9639
+    },
+    {
+      "path": "ui_submenu_open.mp3",
+      "size": 5641,
+      "lastModified": 1795136799342.9648
+    },
+    {
+      "path": "ui_success.mp3",
+      "size": 10657,
+      "lastModified": 1795136799344.9646
+    },
+    {
+      "path": "user_point_loop.mp3",
+      "size": 16108,
+      "lastModified": 1795136799347.964
+    },
+    {
+      "path": "user_point_short.mp3",
+      "size": 2190,
+      "lastModified": 1795136799350.0024
+    },
+    {
+      "path": "user_shape_short.mp3",
+      "size": 1616,
+      "lastModified": 1795136799352.3599
+    },
+    {
+      "path": "walkway_short.mp3",
+      "size": 8144,
+      "lastModified": 1795136799353.9539
+    },
+    {
+      "path": "walkway_step1.mp3",
+      "size": 8328,
+      "lastModified": 1795136799356.3137
+    },
+    {
+      "path": "walkway_step2.mp3",
+      "size": 8092,
+      "lastModified": 1795136799357.8977
+    },
+    {
+      "path": "walkway_step3.mp3",
+      "size": 7934,
+      "lastModified": 1795136799358.943
+    },
+    {
+      "path": "walkway_step4.mp3",
+      "size": 7856,
+      "lastModified": 1795136799360.506
+    },
+    {
+      "path": "walkway_step5.mp3",
+      "size": 7805,
+      "lastModified": 1795136799360.506
+    }
+  ],
+  "version": 1
+}

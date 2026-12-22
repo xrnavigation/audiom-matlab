@@ -1,0 +1,55 @@
+{
+	"files": [
+		{
+			"path": "manifest.json",
+			"size": 821,
+			"lastModified": 1751053592704.816
+		},
+		{
+			"path": "v01.mp3",
+			"size": 474010,
+			"lastModified": 1751053592705.816
+		},
+		{
+			"path": "v02.mp3",
+			"size": 231594,
+			"lastModified": 1751053592707.935
+		},
+		{
+			"path": "v03.mp3",
+			"size": 199829,
+			"lastModified": 1751053592708.934
+		},
+		{
+			"path": "v04.mp3",
+			"size": 173080,
+			"lastModified": 1751053592709.9338
+		},
+		{
+			"path": "v05.mp3",
+			"size": 166392,
+			"lastModified": 1751053592710.9338
+		},
+		{
+			"path": "v06.mp3",
+			"size": 228668,
+			"lastModified": 1751053592711.9363
+		},
+		{
+			"path": "v07.mp3",
+			"size": 168482,
+			"lastModified": 1751053592712.936
+		},
+		{
+			"path": "v08.mp3",
+			"size": 209442,
+			"lastModified": 1751053592713.9358
+		},
+		{
+			"path": "v09.mp3",
+			"size": 111222,
+			"lastModified": 1751053592713.9358
+		}
+	],
+	"version": 1
+}

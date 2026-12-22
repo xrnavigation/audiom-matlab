@@ -1,0 +1,1444 @@
+{
+	"lazyLayers": {
+		"loading": "{{name}} 불러오는 중입니다.",
+		"loaded": "{{name}} 불러왔습니다.",
+		"failed": "{{name}}을 불러오지 못했습니다. 다시 시도하세요.",
+		"status": {
+			"not-loaded": "불러오지 않음",
+			"loading": "불러오는 중",
+			"loaded": "불러옴",
+			"failed": "실패"
+		},
+		"retry": "다시 시도"
+	},
+	"audio": {
+		"synthesizerLoadError": "신시사이저를 불러올 수 없습니다. 다시 시도해 주세요."
+	},
+	"avatar": {
+		"emptySpace": "빈 공간",
+		"nothingAround": "주변에 아무것도 없습니다.",
+		"errors": {
+			"turningDisabled": "현재 회전이 비활성화되었습니다. {{reason}}",
+			"movementDisabled": "현재 이동이 비활성화되었습니다. {{reason}}",
+			"unprojectableMove": "이 위치는 지도가 투영할 수 있는 영역 밖이므로 이동을 완료할 수 없습니다. 이동되지 않았습니다."
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "선택됨: {{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "활성 필터",
+			"uncategorizedLabel": "분류되지 않음",
+			"searchLabel": "객체 유형 검색",
+			"searchPrompt": "객체 유형을 검색하려면 입력하세요...",
+			"noResults": "결과 없음."
+		}
+	},
+	"instructions": {
+		"configurePrompt": "Audiom을 처음 사용하시나요? 읽고 이동하는 방식에 맞게 설정하세요.",
+		"buttonLabel": "지침",
+		"disclosureAriaLabel": "지침",
+		"step1": {
+			"reviewCommands": "명령 목록을 검토하세요. 오디오 지도가 활성화되어 있을 때 \"h\" 키를 눌러 명령 목록에 액세스할 수 있습니다.",
+			"commandsButton": "명령"
+		},
+		"step2": {
+			"checkHeadphones": "이 짧은 오디오 클립을 재생하여 헤드폰이 올바르게 연결되었는지 확인하세요."
+		},
+		"step3": {
+			"useAudioMap": "명령이 작동하려면 오디오 지도에 포커스가 있어야 합니다. 음성 로그처럼 지도 밖을 클릭하면 포커스가 오디오 지도에서 벗어납니다. 이런 일이 발생하면 \"소리 활성화 및 지도로 건너뛰기\" 버튼을 다시 누르세요. 스크린 리더를 사용하는 경우 백슬래시를 눌러 자신의 스크린 리더를 사용하세요. 이동하려면 화살표 키를 누르세요. 상단 기능 키(F2 등)가 작동하지 않으면 지도 아래의 \"명령 메뉴 열기\"를 누르고 명령을 선택하세요.",
+			"touchInstructions": "화면 버튼을 눌러 터치 장치로 지도를 사용할 수 있습니다. 화살표 버튼을 활성화하고 길게 누르면 한 방향으로 계속 이동합니다. 전체 명령 목록을 보려면 \"메뉴\"를 누르고 특정 명령을 입력하려면 \"명령 입력\"을 누르세요.",
+			"jumpButton": "오디오 지도로 이동"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "좌표 가져오기",
+			"openCoordinateDialog": "대화 상자로 이동",
+			"announceExternalCoordinates": "위도 및 경도 가져오기",
+			"activateFirstPersonView": "1인칭 시점",
+			"activateGridView": "격자 보기",
+			"largerStep": "더 큰 단계",
+			"smallerStep": "더 작은 단계",
+			"increaseStepSpeed": "단계 속도 증가",
+			"decreaseStepSpeed": "단계 속도 감소",
+			"snapTurnLeft": "왼쪽으로 빠르게 회전",
+			"snapTurnRight": "오른쪽으로 빠르게 회전",
+			"turnLeft": "왼쪽으로 회전",
+			"turnRight": "오른쪽으로 회전",
+			"strafeLeft": "왼쪽으로 옆걸음",
+			"strafeRight": "오른쪽으로 옆걸음",
+			"encounterVolumeUp": "마주침 볼륨 증가",
+			"encounterVolumeDown": "마주침 볼륨 감소",
+			"announceOrientation": "방향 가져오기",
+			"openOrientationDialog": "방향 설정",
+			"recall": "회상",
+			"rotate180": "180도 회전",
+			"nextForward": "다음 앞으로",
+			"nextRight": "다음 오른쪽",
+			"nextLeft": "다음 왼쪽",
+			"nextBackward": "다음 뒤로",
+			"tierUp": "다음 이동 등급",
+			"tierDown": "이전 이동 등급",
+			"toggleUnits": "단위 전환",
+			"bumpedInto": "{{name}}에 부딪혔습니다.",
+			"blockedByBorder": "경계에 의해 차단됨",
+			"recalling": "회상 중...",
+			"gridMovementNotSupported": "도로를 따라가는 동안 격자 이동은 현재 지원되지 않습니다. 먼저 도로 따라가기를 비활성화하세요.",
+			"gridModeActive": "격자 모드",
+			"firstPersonModeActive": "1인칭 모드",
+			"stepSizeSet": "각 단계 {{distance}}",
+			"openingStepMoved": "시작 시 각 단계는 {{distance}}입니다. 이 지도에서는 {{authored}} 단계에서 들리는 것이 없습니다.",
+			"layerHiddenBelow": "레이어 {{name}}: 단계 {{max}} 이하일 때 사용할 수 있습니다.",
+			"layerHiddenAbove": "레이어 {{name}}: 단계 {{min}} 이상일 때 사용할 수 있습니다.",
+			"layerHiddenBetween": "레이어 {{name}}: 단계가 {{min}}에서 {{max}} 사이일 때 사용할 수 있습니다.",
+			"layerBack": "레이어 {{name}}: 다시 사용할 수 있습니다.",
+			"smallestStepReached": "가장 작은 단계에 도달했습니다. 각 단계마다 {{distance}}입니다. Ctrl+minus를 눌러 더 작은 등급으로 이동하세요.",
+			"largestStepReached": "가장 큰 단계에 도달했습니다. 각 단계마다 {{distance}}입니다. Ctrl+plus를 눌러 더 큰 등급으로 이동하세요.",
+			"cannotGoFaster": "더 빨리 갈 수 없습니다.",
+			"stepSpeedSet": "단계당 {{speed}}초.",
+			"cannotGoSlower": "더 느리게 갈 수 없습니다.",
+			"encounterVolumeSet": "마주침 볼륨을 {{volume}} 퍼센트로 설정",
+			"noObjectInDirection": "해당 방향에 객체 없음",
+			"locationWithCoords": "{{location}}: {{x}}, {{y}}",
+			"enteringFeatures": "{{features}}에 진입 중. ",
+			"leavingFeatures": "{{features}}에서 나가는 중. ",
+			"coordinatesReport": "{{x}}, {{y}}",
+			"noLatLonAssociated": "이 위치와 관련된 위도 및 경도 없음",
+			"latLonReport": "{{lat}}, {{long}}",
+			"orientationReport": "{{direction}}: {{degrees}}도",
+			"jumped": "{{destination}}을(를) 향해 {{direction}}으로 {{distance}} 점프했습니다",
+			"tierChanged": "{{tier}} 등급: 걸음마다 {{distance}}",
+			"largestTierReached": "최고 이동 등급 도달",
+			"smallestTierReached": "최저 이동 등급 도달",
+			"unitsChanged": "단위가 {{units}}로 변경됨: 걸음마다 {{distance}}",
+			"units": {
+				"inch_one": "{{value}} 인치",
+				"inch_other": "{{value}} 인치",
+				"foot_one": "{{value}} 피트",
+				"foot_other": "{{value}} 피트",
+				"mile_one": "{{value}} 마일",
+				"mile_other": "{{value}} 마일",
+				"centimeter_one": "{{value}} 센티미터",
+				"centimeter_other": "{{value}} 센티미터",
+				"meter_one": "{{value}} 미터",
+				"meter_other": "{{value}} 미터",
+				"kilometer_one": "{{value}} 킬로미터",
+				"kilometer_other": "{{value}} 킬로미터"
+			},
+			"unitSystem": {
+				"metric": "미터법",
+				"imperial": "야드파운드법"
+			}
+		},
+		"data": {
+			"openDataGrid": "데이터 격자 열기",
+			"reportSort": "정렬 가져오기",
+			"playContextCue": "컨텍스트 큐 사운드 재생",
+			"speakContextCue": "컨텍스트 큐 말하기",
+			"noDataToDisplay": "표시할 데이터 없음",
+			"openingDataView": "데이터 보기 열기",
+			"closingDataView": "데이터 보기 닫기",
+			"tableFilterActive": "표 필터가 계속 적용됩니다. 일치하는 행: {{count}}.",
+			"viewingByStatistic": "현재 {{statistic}}별로 보는 중. {{description}}",
+			"inFirstPersonView": "1인칭 시점",
+			"inGridView": "격자 보기",
+			"reportSortComplete": "{{message}} ({{interaction}})",
+			"contextCueReport": "최소: {{min}}, 현재: {{current}}, 최대: {{max}}",
+			"instrumentChanged": "악기가 {{instrument}}(으)로 변경됨"
+		},
+		"sonar": {
+			"toggleSonar": "소나 토글",
+			"sonarScanDistanceUp": "소나 범위 증가",
+			"sonarScanDistanceDown": "소나 범위 감소",
+			"sonarEnabled": "소나가 활성화되었습니다.",
+			"sonarDisabled": "소나가 비활성화되었습니다.",
+			"scanDistanceSet": "소나 범위: {{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "GPS 위치로 이동",
+			"enableGeolocation": "지리 위치 활성화",
+			"outsideMapBounds": "이 지도의 경계를 벗어났습니다.",
+			"permissionDenied": "권한이 부여되지 않아 현재 위치를 지도에 추가할 수 없습니다.",
+			"unavailable": "현재 지리 위치를 사용할 수 없습니다. 나중에 다시 시도하세요.",
+			"genericError": "지리 위치를 가져올 수 없습니다.",
+			"compassPermissionDenied": "나침반 권한이 부여되지 않았습니다. GPS 추적은 계속되지만 바라보는 방향은 기기를 따라가지 않습니다.",
+			"compassUnavailable": "나침반을 사용할 수 없습니다. GPS 추적은 계속되지만 바라보는 방향은 기기를 따라가지 않습니다."
+		},
+		"command": {
+			"openFeaturePicker": "기능 메뉴",
+			"openNearbyFeaturePicker": "주변 기능",
+			"toggleBeacon": "비콘 토글",
+			"reviewRoute": "경로 검토",
+			"focusNextRouteFeature": "다음 경로 단계로 이동",
+			"onFinalRouteStep": "경로의 마지막 단계에 있습니다.",
+			"toggleSpeech": "화면 리더/TTS 토글",
+			"stopSpeech": "음성 중지",
+			"openSettings": "설정",
+			"openFeatureCard": "기능 카드 열기",
+			"selectForHost": "호스트 앱에서 선택",
+			"selectForHostNoHost": "선택할 호스트 앱이 없습니다",
+			"selectForHostNothing": "여기에는 호스트 앱에서 선택할 수 있는 항목이 없습니다",
+			"selectForHostFailed": "호스트 앱이 선택에 응답하지 않았습니다",
+			"noFeaturesAvailable": "사용 가능한 기능 없음.",
+			"noDestinationSet": "목적지 설정 안 됨.",
+			"beaconEnabled": "비콘 활성화됨, {{name}} 추적 중",
+			"beaconDisabled": "비콘 비활성화됨",
+			"arrivedAtDestination": "목적지에 도착했습니다.",
+			"notOnRoute": "경로에 있지 않습니다.",
+			"toggleFullscreen": "전체 페이지의 전체 화면 모드 전환",
+			"fullscreenEntered": "전체 화면 모드 진입",
+			"fullscreenExited": "전체 화면 모드 종료",
+			"fullscreenNotAvailable": "전체 화면을 사용할 수 없습니다"
+		},
+		"help": {
+			"keyboardHelp": "키보드 도움말",
+			"speakerTest": "스피커 테스트",
+			"openingKeyboardHelp": "튜토리얼 및 키보드 도움말"
+		},
+		"navigation": {
+			"nearbyScan": "스캔",
+			"orientFeatureSelection": "기능으로 방향 지정",
+			"announceLineDirectionality": "선 방향성 안내",
+			"followRoad": "도로 따라가기",
+			"followRoadLeft": "왼쪽 도로 따라가기",
+			"followRoadRight": "오른쪽 도로 따라가기",
+			"followRoadAhead": "앞쪽 도로 따라가기",
+			"aroundMe": "주변 알림",
+			"announceDirections": "길 안내 알림",
+			"changeBuildingLevel": "건물 층 변경",
+			"showLayerSelector": "레이어 선택기 표시",
+			"toggleBorderMode": "경계 모드",
+			"filtersUpdated": "필터 업데이트됨",
+			"destinationFilteredOut": "목적지가 필터링되어 길 안내를 더 이상 사용할 수 없습니다.",
+			"landmarkNotFound": "랜드마크 {{landmark}}를 찾을 수 없음",
+			"landmarkSet": "랜드마크 {{landmark}}가 {{position}}에 설정됨",
+			"mapHasOneLevel": "지도에 층이 하나뿐입니다.",
+			"mapHasOneSource": "지도에 데이터 소스가 하나뿐입니다.",
+			"jumpToLandmarkLabel": "랜드마크 {{index}}로 이동",
+			"setLandmarkLabel": "랜드마크 {{index}} 설정",
+			"turningLeftOnto": "{{name}}으로 좌회전 중",
+			"turningRightOnto": "{{name}}으로 우회전 중",
+			"continuingStraightOnto": "{{name}}으로 직진 중",
+			"orientToFeatureTitle": "기능으로 방향 지정",
+			"noSurroundingFeatures": "주변 기능 없음.",
+			"noLineFeatures": "현재 위치에 선형 피처가 없습니다.",
+			"selectLineForDirectionality": "방향성을 확인하려면 선을 선택하세요.",
+			"cannotOrientToPoint": "점인 {{name}}으로 방향을 지정할 수 없습니다.",
+			"orientingToDirection": "{{direction}}으로 방향 지정 중",
+			"borderModeOff": "경계 모드 꺼짐",
+			"borderModeOn": "{{name}}에 대해 경계 모드 켜짐",
+			"selectBorderModeObjectTitle": "경계 모드 객체 선택",
+			"noSurroundingObjects": "주변 객체 없음.",
+			"noDirectionsSet": "길 안내 설정 안 됨, 먼저 메뉴에서 항목에 대한 길 안내를 받으세요."
+		},
+		"shapeCreation": {
+			"dropPoint": "점 놓기",
+			"deleteUserObject": "객체 삭제",
+			"onCompoundMenu": "복합 메뉴",
+			"switchView": "보기 전환",
+			"saveCustomLayer": "사용자 지정 레이어 저장",
+			"onBuildShape": "모양 만들기 시작",
+			"saveMapWithAnnouncement": "지도 저장",
+			"compoundMenuNotAvailable": "복합 메뉴를 사용할 수 없습니다. 빌드 메뉴에서 복합 모양을 만드세요.",
+			"nowCreatingShape": "이제 모양을 만드는 중입니다. 점을 놓으려면 Shift+D를 누르세요.",
+			"creatingCompoundShape": "복합 모양을 만드는 중입니다. 새 모양을 만든 다음 복합 모양 저장을 선택하여 저장하세요.",
+			"noPointsAdded": "추가된 점 없음",
+			"doneCreatingShape": "모양 만들기 완료.",
+			"enterShapeDetails": "새 {{shapeType}}에 대한 모양 세부 정보 입력.",
+			"shapeCreated": "모양 생성됨.",
+			"notCreatingShape": "현재 모양을 만들고 있지 않습니다.",
+			"stillCreatingShape": "저장이 취소되었습니다. 아직 모양을 만드는 중입니다.",
+			"compoundShapeNeedsPolygons": "화합물의 각 모양에는 점이 3개 이상 있어야 합니다.",
+			"pointAlreadyExists": "이미 거기에 점이 있습니다.",
+			"pointAdded": "점 추가됨.",
+			"pointRemoved": "점 {{point}} 제거됨.",
+			"switchedToView": "{{view}} 보기로 전환됨",
+			"statusNotBuilding": "모양을 만들고 있지 않음",
+			"noObjectsInLayer": "이 레이어에 객체 없음.",
+			"enterLayerDetails": "레이어 세부 정보 입력",
+			"nothingToDelete": "삭제할 항목 없음.",
+			"savingMap": "지도 저장 중...",
+			"mapSaved": "지도 저장됨!",
+			"mapSaveFailed": "지도를 저장하지 못했습니다. 변경사항이 저장되지 않았습니다.",
+			"layerCreated": "레이어 생성됨",
+			"nothingToEdit": "여기에는 편집할 모양이 없습니다.",
+			"nowEditingShape": "이제{{name}}를 편집 중입니다. 포인트를 이동하고 완료되면 저장하세요.",
+			"cannotEditShape": "이 도형은 편집할 수 없습니다."
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "주변 소리 토글",
+			"ambientVolumeUp": "주변 볼륨 증가",
+			"ambientVolumeDown": "주변 볼륨 감소",
+			"playingAmbientSounds": "주변 소리 재생 중",
+			"stoppingAmbientSounds": "주변 소리 중지 중"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "다각형",
+		"LineString": "선",
+		"Point": "점",
+		"Compound": "복합 도형"
+	},
+	"distance": {
+		"meters_other": "{{count}} 미터",
+		"unknown": "알 수 없는 거리",
+		"description": {
+			"nearBy": "가까움",
+			"farOff": "멀리 떨어짐",
+			"veryFarOff": "매우 멀리 떨어짐"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}.",
+		"mapHeadingTyped": "{{type}}.",
+		"mapType": {
+			"standard": "이동 지도",
+			"indoor": "실내 지도",
+			"heatmap": "히트맵"
+		},
+		"meters_one": "{{count}}미터",
+		"meters_other": "{{count}}미터",
+		"dimensions": "동서로 약 {{eastWest}}, 남북으로 약 {{northSouth}}입니다.",
+		"positionWithContext": "현재 {{context}}에 있으며 {{direction}} 방향을 보고 있습니다.",
+		"facingOnly": "{{direction}} 방향을 보고 있습니다.",
+		"featureCountLoaded_one": "피처 {{count}}개 로드됨",
+		"featureCountLoaded_other": "피처 {{count}}개 로드됨",
+		"featureCountWithStepSize": "{{features}}, 한 걸음당 {{distance}}.",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} {{type}}",
+		"censusItem_other": "{{count}} {{type}}",
+		"censusOther_one": "기타 유형 {{count}}개",
+		"censusOther_other": "기타 유형 {{count}}개",
+		"pointsOfInterest": "관심 지점: {{list}}.",
+		"backgroundSummary": "주로 {{list}}.",
+		"levels_one": "{{count}}개 층.",
+		"levels_other": "{{count}}개 층.",
+		"currentLevel": "현재 {{level}}에 있습니다.",
+		"heatmapContext_one": "{{count}}개 지역의 {{statistic}} 표시.",
+		"heatmapContext_other": "{{count}}개 지역의 {{statistic}} 표시.",
+		"landmarkBearing": "{{name}}은(는) {{direction}} 방향에 있습니다.",
+		"landmarkBearingGrouped": "{{name}}은(는) {{list}} 방향에 있습니다."
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "바로 앞",
+			"aheadRight": "앞 오른쪽",
+			"directlyRight": "바로 오른쪽",
+			"behindRight": "뒤 오른쪽",
+			"directlyBehind": "바로 뒤",
+			"behindLeft": "뒤 왼쪽",
+			"directlyLeft": "바로 왼쪽",
+			"aheadLeft": "앞 왼쪽",
+			"unknown": "알 수 없는 방향"
+		},
+		"angles": {
+			"errorProcessing": "경로 처리 중 오류 발생",
+			"short": {
+				"here": "{{name}} (여기)",
+				"distanceAngle": "{{name}} ({{distance}} {{angle}})"
+			},
+			"long": {
+				"here": "{{name}}이(가) 바로 여기에 있습니다.",
+				"distanceAnglePoint": "{{name}}은(는) {{distance}} {{angle}}에 있습니다. 가장 가까운 가장자리는 {{point}}에 있습니다."
+			}
+		},
+		"cardinal": {
+			"north": "북쪽",
+			"northeast": "북동쪽",
+			"east": "동쪽",
+			"southeast": "남동쪽",
+			"south": "남쪽",
+			"southwest": "남서쪽",
+			"west": "서쪽",
+			"northwest": "북서쪽"
+		},
+		"sonar": {
+			"ahead": "앞",
+			"right": "오른쪽",
+			"behind": "뒤",
+			"left": "왼쪽",
+			"unknown": "알 수 없는 방향"
+		},
+		"steps": {
+			"rightHere": "{{name}}이(가) 바로 여기에 있습니다.",
+			"prefix": "{{name}}은(는) ",
+			"connector": "",
+			"and": " 그리고 ",
+			"lateral_other": "{{count}} 걸음",
+			"forwardBackward_other": "{{count}} 걸음",
+			"right": "오른쪽",
+			"left": "왼쪽",
+			"up": "앞으로",
+			"down": "뒤로",
+			"unreachable": " 현재 단계 크기로는 도달할 수 없습니다.",
+			"directionsReminder": " 업데이트된 방향을 보려면 D 키를 누르세요."
+		}
+	},
+	"feature": {
+		"unnamed": "이름 없음",
+		"selection": {
+			"notInMap": "{{name}}, 선택됨, 오디오 지도에 없음",
+			"accepted": "선택이 변경되었습니다",
+			"rejected": "선택이 변경되지 않았습니다"
+		}
+	},
+	"level": {
+		"ground": "지상",
+		"underground_other": "지하 {{count}}층",
+		"aboveGround": "{{floor}}층"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "점이 이미 존재합니다.",
+			"pointDoesNotExist": "점이 존재하지 않습니다."
+		},
+		"pointLabel": "점 {{index}}",
+		"pointAdded": "점 추가됨.",
+		"rectangleCreated": "사각형이 생성되었습니다.",
+		"rectangleComplete": "직사각형이 완성되었습니다. 빌드 메뉴에서 저장하거나 취소하세요.",
+		"surfaceLabel": "표면",
+		"compound": {
+			"noShapeAdded": "추가된 모양 없음. 빌드 메뉴에서 모양을 추가하세요."
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "기능 선택",
+		"noFeatures": "주변 기능 없음.",
+		"selected": "{{name}} 선택됨"
+	},
+	"processLayers": {
+		"boundaryName": "지도 경계",
+		"boundaryDescription": "지도 경계"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "교차로: Alt 화살표 키를 사용하여 분기점을 선택하세요.",
+			"sharpTurn": "급커브 감지됨. Alt 화살표 키를 사용하여 분기점을 선택하세요.",
+			"followingActive": "다시 활성화하려면 도로 따라가기를 비활성화하세요."
+		},
+		"intersectionFound": "교차로 발견됨. Alt 왼쪽/오른쪽 화살표를 사용하여 분기점을 선택하세요.",
+		"nextPointAt": "다음 지점: {{x}}, {{y}}",
+		"sharpTurnDetected": "급커브 감지됨. Alt 화살표 키를 사용하여 분기점을 선택하세요.",
+		"walkedOffLine": "선을 벗어났습니다. 종료 중.",
+		"routeConcluded": "경로가 끝까지 따라갔습니다. 따라가기 종료 중.",
+		"endOfRoad": "도로 끝에 도달했습니다. 따라가기 중지됨.",
+		"followingOff": "도로 따라가기 꺼짐.",
+		"noFollowableRoad": "도로 따라가기 불가능. 현재 위치에서 따라갈 수 있는 도로를 찾을 수 없습니다.",
+		"switchedFollowing": "{{name}} 따라가기로 전환됨",
+		"nowFollowing": "{{name}} 따라가는 중",
+		"noValidDirection": "도로 따라가기에 유효한 방향을 찾을 수 없습니다. 종료 중.",
+		"noValidTrackingPoint": "유효한 추적 지점을 결정할 수 없습니다. 종료 중.",
+		"initialTrackingPoint": "초기 추적 지점: {{x}}, {{y}}",
+		"turningOnto": "{{name}}으로 회전 중",
+		"noLeftBranch": "사용 가능한 왼쪽 분기점 없음.",
+		"noRightBranch": "사용 가능한 오른쪽 분기점 없음.",
+		"alignedToPath": "경로에 정렬됨. 이동 활성화됨.",
+		"leftRoadsFound": "왼쪽 도로 발견됨",
+		"noLeftRoads": "왼쪽 도로 없음",
+		"rightRoadsFound": "오른쪽 도로 발견됨",
+		"noRightRoads": "오른쪽 도로 없음",
+		"continuingAhead": "현재 도로에서 직진 중.",
+		"roadsAheadFound": "앞쪽 도로 발견됨",
+		"noRoadsAhead": "앞쪽 도로 없음",
+		"chooseLineTitle": "따라갈 선을 선택하세요",
+		"sharpTurnPrompt": "도로가 {{direction}}으로 꺾입니다. 계속하려면 {{key}}를 누르세요.",
+		"intersectionPrompt": "{{name}}. 회전하려면 {{left}} 또는 {{right}}를, 계속 가려면 {{ahead}}를 누르세요.",
+		"noOtherRoadsHere": "여기에 다른 도로가 없습니다. {{name}}을(를) 계속 따라갑니다.",
+		"notEnabled": "도로 따라가기가 활성화되어 있지 않습니다.",
+		"noTurnPending": "회전이 필요하지 않습니다. {{name}}을(를) 따라 계속 걸으세요."
+	},
+	"sidebar": {
+		"backTo": "{{screen}}(으)로 돌아가기",
+		"ariaLabel": "사이드바",
+		"toggleButtonHide": "메뉴 숨기기",
+		"toggleButtonShow": "메뉴 표시",
+		"filters": {
+			"modeScan": "메뉴 및 스캔만",
+			"modeGlobal": "전체 지도",
+			"modeTactile": "촉각 디스플레이만",
+			"filterModeLabel": "필터 모드",
+			"applyButton": "적용",
+			"cancelButton": "취소",
+			"dialogTitle": "객체 필터링",
+			"selectAllLabel": "모든 필터 선택",
+			"dataSelectionAll": "{{column}}의 모든 값",
+			"dataSelectionTitle": "데이터 선택",
+			"dataSelectionHelp": "어떤 표 행을 셀지 선택하세요. 지도 전체에서 선택한 행을 다시 합산하므로 값, 색상, 소리, 데이터 표가 함께 바뀝니다. 선택한 행이 없는 장소는 0으로 표시되고, 선택한 행이 없는 점은 지도에서 사라집니다.",
+			"dataSelectionNone": "{{column}}의 값을 하나 이상 선택하세요.",
+			"dataSelectionApplying": "선택한 행을 합산하는 중입니다.",
+			"dataSelectionApplied": "데이터 선택을 적용했습니다.",
+			"dataSelectionFailed": "데이터 선택을 적용할 수 없습니다."
+		},
+		"featureCards": {
+			"ariaLabel": "기능 카드",
+			"showMore": "{{count}}개 더 보기 ({{remaining}}개 표시되지 않음)"
+		},
+		"featureCard": {
+			"ariaLabel": "기능 카드",
+			"nameLabel": "이름:",
+			"otherProperties": "기타 속성",
+			"noProperties": "표시할 속성이 없습니다.",
+			"showFullValue": "전체 값 보기",
+			"collapseValue": "값 접기",
+			"errorDisplayingValue": "값 표시 오류"
+		},
+		"settings": {
+			"audioSettingsTitle": "오디오 설정",
+			"visualSettingsTitle": "시각 설정",
+			"soundVolumesLegend": "소리 볼륨",
+			"volumeGlobal": "전체",
+			"volumeTTS": "텍스트 음성 변환",
+			"volumeUI": "사용자 인터페이스",
+			"volumeAmbient": "주변",
+			"volumeEncounter": "마주침",
+			"voiceChanged": "음성이 {{voiceName}}(으)로 변경됨",
+			"chooseVoice": "음성 선택",
+			"voiceSelectHint": "스크린 리더 사용 시 Alt+아래쪽 화살표를 눌러 옵션을 확인하세요",
+			"sonarSettingsLegend": "소나 설정",
+			"sonarScanDistanceLabel": "소나 범위 (걸음)",
+			"lineWidthLabel": "선 너비",
+			"borderWidthLabel": "테두리 너비",
+			"fillOpacityLabel": "채우기 불투명도",
+			"pixelsValue_other": "{{count}} 픽셀",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "지도의 필터링된 기능 강조 표시"
+		},
+		"demo": {
+			"findLaserHarp": "L을 누른 다음 Enter를 눌러 레이저 하프를 찾아야 합니다. 이것은 올바른 항목이 아닙니다.",
+			"findNewOrleansMarriott": "N 키를 누른 다음 Enter 키를 눌러 뉴올리언스 매리어트를 찾아야 합니다. 이것은 올바른 항목이 아닙니다."
+		},
+		"screens": {
+			"mainMenu": "기본 메뉴",
+			"object": "객체",
+			"route": "경로",
+			"settings": "설정"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "소리 활성화하고 지도로 건너뛰기",
+		"skip": "지도로 건너뛰기"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "이동 방식",
+			"grid": "격자: 이동할 때마다 현재 위치를 설명하는 메시지가 나옵니다",
+			"firstPerson": "1인칭: 이동하는 동안 소리가 나고, 지형지물에 들어가거나 나올 때 메시지가 나옵니다"
+		},
+		"other": "기타",
+		"heatmap": {
+			"title": "범례",
+			"showLayer": "{{layer}} 표시",
+			"openDataTable": "데이터 테이블 열기",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": ", ",
+			"altTerminator": ".",
+			"continuousColors": "연속 색상",
+			"continuousRange": "{{statistic}} 의 연속 색상 척도: {{minimum}} 에서 {{maximum}} 까지.",
+			"colorScale": "색상 척도",
+			"rangesMode": "구간",
+			"continuousMode": "연속",
+			"patternRanges": "패턴 구간"
+		},
+		"travel": {
+			"levelsTitle": "층",
+			"sourcesTitle": "데이터 소스",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}, 선택됨",
+			"layerVisibleSpeech": "{{name}}, 표시됨",
+			"layerHiddenSpeech": "{{name}}, 숨김",
+			"unboundSource": "{{name}}, 오디오 지도에 없음"
+		},
+		"vectorStyle": {
+			"showIllustrated": "그림 스타일 표시",
+			"showPatterns": "패턴 표시",
+			"showColors": "색상 표시",
+			"viewAll": "전체 범례 보기",
+			"fullTitle": "범례",
+			"fullDescription": "현재 색상 및 패턴 스타일이 있는 모든 규칙 유형의 전체 목록입니다.",
+			"back": "간단한 범례로 돌아가기",
+			"modeTogglesAria": "스타일 모드 전환",
+			"modeTogglesDialogAria": "스타일 모드 전환 대화 상자",
+			"colors": {
+				"black": "검정",
+				"white": "흰색",
+				"gray": "회색",
+				"red": "빨강",
+				"orange": "주황",
+				"yellow": "노랑",
+				"green": "초록",
+				"cyan": "청록",
+				"blue": "파랑",
+				"purple": "보라",
+				"pink": "분홍",
+				"brown": "갈색"
+			},
+			"patterns": {
+				"dots": "점무늬 패턴",
+				"squares": "사각형 패턴",
+				"grid": "격자 패턴",
+				"diagonal": "대각선 줄무늬 패턴",
+				"cross": "십자 해칭 패턴",
+				"chevron": "셰브론 패턴",
+				"caret": "캐럿 패턴",
+				"horizontal": "가로 줄무늬 패턴",
+				"vertical": "세로 줄무늬 패턴",
+				"ring": "고리 패턴"
+			},
+			"items": {
+				"water": {
+					"label": "물",
+					"description": "호수, 강 및 물과 관련된 단위"
+				},
+				"map_units": {
+					"label": "지도 단위",
+					"description": "지질 지도 단위와 지층"
+				},
+				"counties_territories": {
+					"label": "군/영토",
+					"description": "행정 및 조약 경계"
+				},
+				"contacts_boundaries": {
+					"label": "접촉/경계",
+					"description": "경계선과 접촉선"
+				},
+				"walkways": {
+					"label": "보행로",
+					"description": "복도, 통로 및 이동 구역"
+				},
+				"doors_openings": {
+					"label": "문/개구부",
+					"description": "문, 출입구 및 출구"
+				},
+				"rooms_office": {
+					"label": "방/사무실",
+					"description": "방, 사무실 및 밀폐 공간"
+				},
+				"amenities": {
+					"label": "편의시설",
+					"description": "화장실, 엘리베이터, 키오스크 및 시설"
+				},
+				"green_areas": {
+					"label": "녹지",
+					"description": "공원, 잔디, 숲 및 레크리에이션 구역"
+				},
+				"road_network": {
+					"label": "도로망",
+					"description": "도로, 보도, 길 및 연석"
+				},
+				"buildings_poi": {
+					"label": "건물/관심 지점",
+					"description": "건물, 역, 장소 및 시설"
+				}
+			}
+		},
+		"displayType": {
+			"title": "표시 유형",
+			"popup": "팝업",
+			"tooltip": "툴팁"
+		},
+		"soundSetting": {
+			"mute": "소리 음소거 ({{label}})",
+			"enable": "소리 활성화 ({{label}})"
+		},
+		"speechMode": {
+			"title": "음성 모드",
+			"screenReader": "화면 읽기 프로그램",
+			"tts": "텍스트 음성 변환"
+		},
+		"unitSystem": {
+			"title": "단위 체계",
+			"metric": "미터법 (미터, 킬로미터)",
+			"imperial": "야드파운드법 (피트, 마일)"
+		},
+		"turnAngle": {
+			"label": "회전 각도",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "텍스트 간격 늘리기"
+		},
+		"borderWidth": {
+			"label": "테두리 너비",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "통계"
+		},
+		"fillOpacity": {
+			"label": "채우기 불투명도",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "튜토리얼 및 키보드 도움말",
+		"tutorialLink": "튜토리얼 읽기 (링크가 새 창에서 열림)",
+		"stepSize": "현재 단계 크기는 {{distance}}입니다."
+	},
+	"tactileInput": {
+		"dots": "{{dots}}점",
+		"allSix": "여섯 점 모두",
+		"then": ", 그다음 ",
+		"hint": "DOT Pad에서 {{keys}}을(를) 누르세요.",
+		"menuHint": "DOT Pad에서 5점은 목록 아래로, 2점은 위로 이동하고, 6점은 항목을 열며, 글자를 누르면 그 글자로 시작하는 다음 항목으로 이동합니다.",
+		"movementHint": "DOT Pad에서 2점은 앞, 5점은 뒤, 3점은 왼쪽, 6점은 오른쪽입니다. 1-4점은 앞의 다음 개체로, 1-3점은 왼쪽으로, 4-6점은 오른쪽으로 이동합니다.",
+		"welcome": "DOT Pad가 연결되었습니다. 이 메시지는 핀 영역에 쓰여 있습니다. 5점은 다음 페이지로, 2점은 이전 페이지로, 3점은 이를 닫습니다. 지도에서 2점은 앞으로, 5점은 뒤로, 3점은 왼쪽, 6점은 오른쪽으로 이동합니다. 키를 계속 누르면 계속 이동합니다. 점자 글자로 명령을 실행합니다: s는 주변 탐색, m은 개체 목록, o는 현재 개체 방향으로 향합니다. 명령 메뉴는 여섯 점을 모두 누르세요. 4-5-6점은 텍스트 줄에서 메시지의 다음 부분을, 4-5점은 이전 부분을 보여 줍니다. 전체 키 목록은 글자 h, 1-2-5점을 누르세요.",
+		"helpTitle": "DOT Pad 키",
+		"dotsColumn": "점",
+		"actions": {
+			"panLeft": "촉각 디스플레이를 왼쪽으로 이동합니다",
+			"panRight": "촉각 디스플레이를 오른쪽으로 이동합니다",
+			"commandMenu": "명령 메뉴를 열거나, 메뉴가 열려 있으면 모든 메뉴를 닫습니다",
+			"nextChunk": "텍스트 줄에 메시지의 다음 부분을 표시합니다",
+			"previousChunk": "텍스트 줄에 메시지의 이전 부분을 표시합니다",
+			"numberSign": "수표. 이어서 a부터 j까지 글자를 누르면 북마크 1부터 0으로 이동합니다",
+			"menuPrevious": "메뉴에서 이전 항목으로 이동합니다",
+			"menuNext": "메뉴에서 다음 항목으로 이동합니다",
+			"menuActivate": "메뉴에서 선택된 항목을 엽니다",
+			"menuBack": "메뉴에서 한 단계 뒤로 갑니다",
+			"menuCloseAll": "메뉴에서 모든 메뉴를 닫습니다"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "키",
+		"descriptionColumn": "설명",
+		"jumpBookmark": "북마크 1-0으로 이동",
+		"setBookmark": "북마크 1-0 설정",
+		"keys": {
+			"Backslash": "백슬래시",
+			"Space": "스페이스"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Control",
+			"Meta": "Command",
+			"Shift": "Shift"
+		},
+		"states": {
+			"pressed": "누름",
+			"released": "놓음"
+		}
+	},
+	"onboarding": {
+		"closeButton": "닫기",
+		"welcomeTitle": "Audiom에 오신 것을 환영합니다!",
+		"descriptionNotDemo": "오디엄에서는 다른 지도와 마찬가지로 관심 지점을 클릭하여 더 많은 정보를 얻을 수 있습니다. 검색 기능을 사용하여 특정 장소를 찾을 수도 있습니다.",
+		"descriptionDemo": "\"소리 활성화 및 지도로 이동\" 버튼을 누르고 아무 키나 명령을 눌러 시작하세요! 아무 키나 누른 후에는 오디오 신호와 지침을 주의 깊게 들어보세요.",
+		"keyboardPrompt": "오디오 지도를 활성화하고 화살표 키를 눌러 시작해 보세요!",
+		"touchPrompt": "화살표 키를 탭하여 시작해 보세요!",
+		"tutorialButton": "대화형 튜토리얼 보기",
+		"newWindowHint": "(새 창에서 열림)",
+		"openMainMenuButton": "주 메뉴 열기",
+		"openCommandMenuButton": "명령 메뉴 열기"
+	},
+	"loading": {
+		"text": "Audiom 로드 중...",
+		"resources": "소리 및 구성 요소 불러오는 중…",
+		"map": "지도 데이터 준비 중…",
+		"controls": "지도 조작 기능 설정 중…",
+		"stage": "{{total}} 단계 중 {{current}} 단계"
+	},
+	"globalSoundToggle": {
+		"mute": "전체 소리 음소거",
+		"enable": "전체 소리 활성화"
+	},
+	"themeToggle": {
+		"switchToLight": "조명 모드로 전환",
+		"switchToDark": "어두운 모드로 전환"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "데모 모드 종료",
+			"openCommandMenu": "명령 메뉴 열기",
+			"openMainMenu": "주 메뉴 열기",
+			"openMapsMenu": "지도 메뉴 열기",
+			"speechHistoryPreviousMessage": "이전 음성 메시지",
+			"speechHistoryNextMessage": "다음 음성 메시지",
+			"speechHistoryFirstMessage": "첫 번째 음성 메시지",
+			"speechHistoryLastMessage": "마지막 음성 메시지",
+			"toggleDebugDialog": "기능 디버그 대화 상자 전환",
+			"replayOrientationBriefing": "방향 안내 다시 재생"
+		},
+		"commandMenuTitle": "명령 메뉴",
+		"mapHeading": "오디오 지도",
+		"skipToVisualMap": "시각적 지도로 건너뛰기",
+		"enterMapFullscreen": "지도를 전체 화면으로 보기",
+		"exitMapFullscreen": "지도 전체 화면 종료",
+		"poweredBy": "제공:",
+		"opensInNewWindow": "(새 창에서 열림)",
+		"featureCountLoadedSingular": "{{count}}개의 기능이 로드되었습니다",
+		"featureCountLoadedPlural": "{{count}}개의 기능이 로드되었습니다",
+		"featureCountWithStepSize": "{{features}}, 한 걸음당 {{distance}}",
+		"assetError": {
+			"baselayer": "시각적 기본 레이어를 불러올 수 없습니다. 지도의 오디오 기능은 계속 작동합니다.",
+			"soundpack": "선택한 사운드 팩을 불러올 수 없습니다. 가능한 경우 기본 사운드가 사용됩니다.",
+			"audio": "지도의 소리를 불러올 수 없어 지도가 무음 상태입니다. 음성 안내는 계속 작동합니다. 다시 시도하려면 소리를 껐다가 다시 켜세요.",
+			"basemapStyle": "Esri 지도 스타일을 불러오지 못해 기본 스타일을 표시합니다. 지도의 오디오 기능은 계속 작동합니다.",
+			"renderer": "지도 컨트롤을 불러오지 못했습니다. 다시 시도하세요. 문제가 계속되면 페이지를 새로고침하세요."
+		},
+		"invalidNavigationFrame": "잘못된 탐색 기준입니다. map 또는 cameraBearing을 사용하세요.",
+		"cameraBearingNeedsVisualMap": "카메라 기준 탐색에는 시각적 지도가 필요합니다. 이 지도는 지도 자체를 기준으로 한 방향을 사용합니다."
+	},
+	"createObject": {
+		"dialogTitle": "객체 생성",
+		"nameLabel": "객체 이름",
+		"descriptionLabel": "설명",
+		"passableLabel": "통과 가능",
+		"detectedShapeType": "모양 유형:{{type}}",
+		"propertiesLabel": "편집 가능한 속성",
+		"saveButton": "새 객체 저장",
+		"validation": {
+			"nameRequired": "객체 이름은 필수입니다."
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "모든 객체",
+		"noFeaturesAvailable": "사용 가능한 객체 없음",
+		"showingOnGoogleMaps": "Google 지도에 표시 중",
+		"downloadMap": "지도 다운로드",
+		"showOnGoogleMaps": "Google 지도에 표시 (새 탭에서 열림)",
+		"openInMapsApp": "지도 앱에서 탐색",
+		"openingInMapsApp": "지도 앱에서 여는 중",
+		"layers": "레이어",
+		"levels": "층",
+		"displayOptions": {
+			"title": "지도 표시 옵션",
+			"layoutGroup": "화면 레이아웃",
+			"responsiveLayout": "자동 레이아웃",
+			"desktopLayout": "데스크톱 레이아웃",
+			"mobileLayout": "모바일 레이아웃",
+			"graphicGroup": "그래픽 지도 표시",
+			"mapDisplayGroup": "지도 표시",
+			"stylingGroup": "시각적 스타일",
+			"mapStyleLabel": "색상 스타일",
+			"elementsGroup": "지도 요소",
+			"hideGraphicMap": "지도 표시 숨기기",
+			"showGraphicMap": "지도 표시 보이기",
+			"outdoorStyle": "실외",
+			"indoorStyle": "실내",
+			"illustrationLayer": "일러스트레이션 레이어",
+			"patterns": "패턴",
+			"colors": "색상",
+			"pointMarkers": "포인트 마커",
+			"objectLabels": "객체 라벨",
+			"tactilePinView": "촉각 핀 디버그 보기",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "USB로 DOT Pad 연결",
+				"connectBle": "Bluetooth로 DOT Pad 연결",
+				"disconnect": "DOT Pad 연결 해제",
+				"cancel": "DOT Pad 연결 취소",
+				"disconnected": "DOT Pad 연결이 해제되었습니다.",
+				"connectingUsb": "USB로 DOT Pad에 연결하는 중입니다.",
+				"connectingBle": "Bluetooth로 DOT Pad에 연결하는 중입니다.",
+				"connectedX": "DOT Pad X에 연결되었습니다. 새로 고침 시간: {{refreshTime}}밀리초.",
+				"connectedGen1": "1세대 DOT Pad에 연결되었습니다. 새로 고침 시간: {{refreshTime}}밀리초.",
+				"error": "DOT Pad 오류: {{message}}",
+				"genOneUpdate": "DOT Pad가 업데이트되는 동안 손을 들어 주세요.",
+				"zoomIn": "촉각 보기 확대",
+				"zoomOut": "촉각 보기 축소",
+				"tactileScale": "촉각 축척: 핀 하나당 {{distance}}"
+			},
+			"tactileLegend": {
+				"avatar": "아바타",
+				"heading": "방향",
+				"blockedBoundary": "차단된 경계",
+				"destination": "목적지",
+				"route": "경로"
+			},
+			"unavailable": "사용할 수 없음",
+			"mapDisplayRequired": "이 컨트롤을 사용하려면 지도 표시를 켜세요.",
+			"mapDisplayControlledByUrl": "지도 표시는 이 링크에서 제어되며 여기서는 켤 수 없습니다.",
+			"illustrationBlocksStyles": "벡터 스타일을 편집하려면 일러스트레이션 레이어를 숨기세요.",
+			"colorsRequired": "실내 또는 실외를 선택하려면 색상을 켜세요.",
+			"visualStyleRequired": "객체 라벨을 표시하려면 실내 또는 실외를 선택하세요.",
+			"illustrationMissing": "이 지도에는 일러스트레이션 레이어가 없습니다.",
+			"pointsMissing": "이 지도에는 포인트 객체가 없습니다.",
+			"labelsBlockedByIllustration": "객체 라벨을 표시하려면 일러스트레이션 레이어를 숨기세요."
+		},
+		"learnSounds": "소리 배우기",
+		"language": "언어"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "이 소리를 사용할 수 없습니다",
+		"categories": {
+			"uiSounds": "인터페이스 소리",
+			"navigationSounds": "탐색 소리",
+			"featureSounds": "객체 소리"
+		},
+		"ui": {
+			"menuOpen": "메뉴 열기",
+			"menuClose": "메뉴 닫기",
+			"menuSelect": "메뉴 선택",
+			"subMenuOpen": "하위 메뉴 열기",
+			"subMenuClose": "하위 메뉴 닫기",
+			"dialogOpen": "대화 상자 열기",
+			"dialogClose": "대화 상자 닫기",
+			"success": "성공",
+			"error": "오류",
+			"loading": "로딩 중",
+			"loadingDone": "로딩 완료",
+			"emptyGrid": "빈 그리드",
+			"boundaryHit": "경계 도달",
+			"volumeCue": "볼륨 신호",
+			"routeProgress": "경로 진행",
+			"recall": "리콜",
+			"miscDown": "기타 - 아래",
+			"miscUp": "기타 - 위"
+		},
+		"navigation": {
+			"radar": "레이더 핑",
+			"radarDoor": "레이더 문 감지",
+			"radarWall": "레이더 벽 감지",
+			"followingStart": "따라가기 시작",
+			"followingNext": "따라가기 - 다음 단계",
+			"followingStop": "따라가기 중지",
+			"directionsProgress": "방향 진행"
+		},
+		"features": {
+			"noFeatureSounds": "이 지도에 객체 소리가 없습니다",
+			"playingShort": "짧은 소리 재생: {{name}}",
+			"playingAmbient": "환경 소리 재생: {{name}}"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "주소 검색",
+		"covidHeatmap": "COVID-19 히트맵",
+		"closingMenu": "메뉴 닫는 중"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "데모 모드에서는 특정 객체로 이동할 수 없습니다. 대신 방향을 선택하세요.",
+		"goDisabledBorder": "먼저 경계 모드를 비활성화하세요.",
+		"descriptionDisabledDemo": "데모 모드에서는 설명이 비활성화되어 있습니다. 대신 방향을 선택하세요.",
+		"listenDisabledDemo": "데모 모드에서는 듣기가 비활성화되어 있습니다. 대신 방향을 선택하세요.",
+		"objectCardDisabledDemo": "데모 모드에서는 객체 카드가 비활성화되어 있습니다. 대신 방향을 선택하세요.",
+		"noAssociatedSound": "{{name}}에 연결된 소리가 없습니다.",
+		"directions": "방향",
+		"stoppedTracking": "{{name}} 추적 중지됨",
+		"tracking": "{{name}} 추적 중",
+		"arrivedAtDestination": "{{name}}에 도착했습니다",
+		"routeDisabledDemo": "데모 모드에서는 경로 안내가 비활성화되어 있습니다. 대신 방향을 선택하세요.",
+		"calculatingRoute": "경로 계산 중...",
+		"routeCalculationFailed": "경로 계산 실패",
+		"go": "이동",
+		"description": "설명",
+		"objectCard": "객체 카드",
+		"listen": "듣기",
+		"untrack": "추적 해제",
+		"track": "추적",
+		"routeTo": "경로 안내"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "메시지 기록"
+	},
+	"orientationDialog": {
+		"title": "방향 설정",
+		"label": "방향(도)",
+		"helperText": "0에서 360 사이의 숫자를 입력하세요(소수 허용). 0 = 북쪽, 90 = 동쪽, 180 = 남쪽, 270 = 서쪽.",
+		"submitButton": "방향 설정",
+		"validation": {
+			"required": "방향이 필요합니다.",
+			"invalidFormat": "방향은 유효한 숫자여야 합니다.",
+			"outOfRange": "방향은 0과 360 사이여야 합니다."
+		}
+	},
+	"coordinateDialog": {
+		"title": "이동",
+		"actionToolbar": {
+			"go": "이동",
+			"listen": "듣기",
+			"description": "설명",
+			"directions": "길 안내",
+			"noSound": "{{name}}에 연결된 소리가 없습니다.",
+			"noDescription": "{{name}}에 대한 설명이 없습니다."
+		},
+		"searchTab": {
+			"tabName": "검색",
+			"comboboxLabel": "객체",
+			"comboboxDescription": "이 지도에는 100개 이상의 객체가 있습니다. 결과를 좁히려면 객체 이름으로 검색하세요.",
+			"unnamedObject": "이름 없음",
+			"noResults": "결과 없음."
+		},
+		"coordinateTab": {
+			"tabName": "좌표",
+			"coordinatesLabel": "좌표 (x, y)",
+			"coordinatesHelperText": "좌표를 x,y 형식으로 입력하세요.",
+			"coordinateSystemLabel": "좌표계",
+			"coordinateSystemInternal": "내부",
+			"coordinateSystemExternal": "외부",
+			"submitButton": "제출",
+			"validation": {
+				"invalidOrOutOfBounds": "좌표가 잘못되었거나 범위를 벗어났습니다.",
+				"required": "좌표는 필수입니다.",
+				"invalidFormat": "좌표는 'x, y' 형식의 두 숫자여야 합니다."
+			}
+		},
+		"addressTab": {
+			"tabName": "주소",
+			"comboboxLabel": "주소",
+			"prompt": "주소를 입력하세요.",
+			"searching": "검색 중…",
+			"noResults": "주소를 찾을 수 없습니다.",
+			"unavailable": "주소 검색을 사용할 수 없습니다.",
+			"go": "이동",
+			"poweredBy": "Esri 제공",
+			"outOfBounds": "{{address}}은(는) 이 지도 밖에 있습니다.",
+			"loading": "{{address}} 불러오는 중…",
+			"stillLoading": "{{address}}을(를) 아직 불러오는 중입니다."
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "오디오 지도 시작",
+		"audioMapOn": "오디오 지도가 켜져 있습니다",
+		"keyboardInstruction": "아바타가 활성화되면 키보드를 사용하여 이동하세요!",
+		"tutorialReady": "튜토리얼이 준비되었습니다. 시작하려면 아무 키나 누르세요."
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "이름",
+			"totalCases": "총 확진자 수",
+			"casesPerOneMillion": "백만 명당 확진자 수",
+			"casesToday": "오늘 확진자 수",
+			"totalDeaths": "총 사망자 수",
+			"deathsToday": "오늘 사망자 수",
+			"deathsPerOneMillion": "백만 명당 사망자 수",
+			"totalTests": "총 검사 수",
+			"testsPerOneMillion": "백만 명당 검사 수"
+		},
+		"messages": {
+			"exportingData": "데이터를 csv로 내보내는 중",
+			"switchToNonTextColumn": "오디오 신호를 위해 텍스트가 아닌 열로 전환하세요",
+			"rangeInfo": "최소: {{min}}, 최대: {{max}}",
+			"instrumentInfo": "악기 사용 중: {{instrument}}"
+		},
+		"speech": {
+			"columnHeader": "{{value}} 열 헤더 행 1 열 {{column}}",
+			"rowHeader": "{{value}} 행 헤더 행 {{row}} {{columnTitle}} 열 1",
+			"dataCell": "{{value}} {{rowTitle}} 행 {{row}} {{columnTitle}} 열 {{column}}",
+			"noData": "데이터 없음",
+			"unknownRow": "알 수 없음"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "화면 읽기 프로그램 사용 중",
+			"usingWebTTS": "웹 텍스트 음성 변환 사용 중",
+			"ttsVolumeSet": "텍스트 음성 변환 볼륨이 {{volume}} 퍼센트로 설정되었습니다."
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "튜토리얼에서는 사용할 수 없습니다",
+		"creationMenu": {
+			"freehand": "자유형",
+			"rectangleCreator": "사각형 생성기",
+			"compoundShape": "복합 도형",
+			"editExisting": "이 모양 편집",
+			"alreadyBuildingCompound": "이미 복합 도형을 만들고 있습니다."
+		},
+		"editMenu": {
+			"addRing": "링 추가 (자유형 점)",
+			"editBoundary": "경계 편집",
+			"viewMode": "보기: {{mode}}",
+			"save": "저장",
+			"cancel": "취소",
+			"noShapeCreated": "생성된 도형 없음.",
+			"buildingCancelled": "만들기 취소됨."
+		},
+		"deleteMenu": {
+			"deletedObject": "객체 {{name}} 삭제됨"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "기능 선택",
+			"defaultEmptyMessage": "주변 객체 없음."
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "데모에서는 객체 필터링이 비활성화되어 있습니다.",
+			"filterObjects": "객체 필터링",
+			"objectTypes": "객체 유형"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "미분류",
+			"noTypes": "사용 가능한 객체 유형 없음"
+		},
+		"routeFeatureMenu": {
+			"go": "이동",
+			"directions": "길 안내"
+		},
+		"routeMenu": {
+			"completed": "완료됨",
+			"noRouteFound": "경로를 찾을 수 없습니다.",
+			"calculatingRoute": "경로 계산 중..."
+		},
+		"compoundMenu": {
+			"title": "복합 도형 옵션",
+			"shapeWithIndex": "도형 {{index}}",
+			"saveCompoundShape": "복합 도형 저장",
+			"cancel": "취소"
+		},
+		"commandCategories": {
+			"explore": "탐색",
+			"navigation": "내비게이션",
+			"movement": "회전 및 이동",
+			"adjustments": "조정",
+			"audio": "오디오",
+			"bookmarks": "북마크",
+			"building": "지도 만들기",
+			"menus": "메뉴 및 도움말"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "닫기"
+	},
+	"dataDialog": {
+		"defaultTitle": "데이터 개요",
+		"csvExported": "CSV 내보내짐"
+	},
+	"debug": {
+		"title": "디버그 기능 그리드",
+		"csvExported": "기능 데이터가 CSV로 내보내졌습니다"
+	},
+	"toast": {
+		"actionAvailable": ". 사용 가능한 작업: {{label}}."
+	},
+	"layerForm": {
+		"createLayer": "레이어 만들기",
+		"name": "이름",
+		"nameRequired": "이름은 필수입니다.",
+		"description": "설명",
+		"descriptionRequired": "설명은 필수입니다.",
+		"submit": "제출"
+	},
+	"speechLog": {
+		"pauseSubtitles": "자막 일시 정지",
+		"subtitles": "지도 자막",
+		"title": "메시지 기록",
+		"empty": "아직 기록된 메시지가 없습니다.",
+		"messageLog": "메시지 기록",
+		"activateHint": "기록된 메시지를 보려면 오디오 지도를 활성화하세요."
+	},
+	"keyValueCell": {
+		"noResults": "결과가 없습니다.",
+		"edit": "편집",
+		"key": "키",
+		"value": "값",
+		"addProperty": "새 속성 추가"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "사용자 인터페이스 최대 음량입니다.",
+			"maximumEncounterVolume": "만남 사운드 최대 음량입니다."
+		},
+		"tagSearch": {
+			"label": "사용자 또는 조직 찾기",
+			"placeholder": "사용자 또는 조직",
+			"user": "사용자",
+			"organization": "조직"
+		},
+		"mapDebug": {
+			"noFeatures": "디버깅할 지도 피처가 없습니다.",
+			"opening": "{{count}}개 피처가 있는 디버그 그리드를 엽니다.",
+			"closing": "디버그 그리드를 닫습니다.",
+			"navigatingTo": "{{name}}(으)로 이동합니다."
+		},
+		"whereOperators": {
+			"equals": "같음 (=)",
+			"notEquals": "같지 않음 (≠)",
+			"greaterThan": "보다 큼 (>)",
+			"lessThan": "보다 작음 (<)",
+			"matchesPattern": "패턴과 일치 (LIKE)"
+		},
+		"filterJson": {
+			"label": "필터 JSON",
+			"parseError": "JSON 구문 분석 오류: {{message}}"
+		},
+		"propertyTypes": {
+			"text": "텍스트",
+			"number": "숫자",
+			"bool": "불리언",
+			"color": "색상",
+			"expression": "표현식"
+		},
+		"rulesetList": {
+			"open": "열기",
+			"clone": "복제",
+			"delete": "삭제",
+			"cloneFailed": "복제 실패: {{message}}",
+			"deleteFailed": "삭제 실패: {{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "미리 설정된 필터로 새 규칙을 추가했습니다. 필터 편집기를 열었습니다."
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}: {{degrees}}도",
+			"turnKeys": {
+				"ahead": "alt+shift+위쪽 화살표",
+				"left": "Alt+Shift+왼쪽 화살표",
+				"right": "Alt+Shift+오른쪽 화살표"
+			},
+			"routeTurnPrompt": "급커브가 감지되었습니다. 계속하려면 {{key}}를 누르세요.",
+			"wrongTurn": "이 회전은 {{direction}} 방향입니다. 계속하려면 {{key}}를 누르세요.",
+			"routeFallback": "경로",
+			"continuingDirection": "{{routeName}}을 따라 {{direction}} 방향으로 계속합니다.",
+			"noLeftTurn": "왼쪽으로 돌 필요가 없습니다.",
+			"noRightTurn": "오른쪽으로 돌 필요가 없습니다.",
+			"continuingOnRoad": "현재 도로에서 직진합니다."
+		},
+		"keymapCommands": {
+			"up": "앞으로 이동 시작",
+			"up_release": "앞으로 이동 중지",
+			"down": "뒤로 이동 시작",
+			"down_release": "뒤로 이동 중지",
+			"left": "왼쪽 이동 또는 회전 시작",
+			"left_release": "왼쪽 이동 또는 회전 중지",
+			"right": "오른쪽 이동 또는 회전 시작",
+			"right_release": "오른쪽 이동 또는 회전 중지",
+			"turnOrStrafeLeft": "격자 보기에서는 왼쪽으로 회전. 1인칭 시점에서는 왼쪽 옆걸음 시작",
+			"turnOrStrafeRight": "격자 보기에서는 오른쪽으로 회전. 1인칭 시점에서는 오른쪽 옆걸음 시작",
+			"strafeLeft_release": "왼쪽 옆걸음 중지",
+			"strafeRight_release": "오른쪽 옆걸음 중지",
+			"focusNextRouteFeature": "다음 경로 피처로 이동",
+			"resetDemo": "데모 초기화",
+			"replayOrientationBriefing": "지도 유형과 크기, 시작 위치와 방향을 설명하는 전체 방향 안내를 다시 재생합니다"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "예",
+			"no": "아니요"
+		},
+		"rulesetHeaders": {
+			"name": "이름",
+			"slug": "슬러그",
+			"id": "ID",
+			"ownerOrg": "소유 조직",
+			"orgFallback": "조직 #{{id}}",
+			"visibility": "공개 범위",
+			"updated": "업데이트됨",
+			"actions": "작업"
+		},
+		"featureDebug": {
+			"unknown": "알 수 없음",
+			"id": "ID",
+			"name": "이름",
+			"ruleType": "규칙 유형",
+			"geometry": "도형",
+			"level": "레벨",
+			"displayable": "표시 가능",
+			"hasAudio": "오디오 사용 가능",
+			"sourceName": "소스 이름",
+			"exportCsv": "CSV 내보내기",
+			"summary": "피처 {{featureCount}}개 · 열 {{columnCount}}개 · 이동할 피처를 선택하세요"
+		},
+		"filterEditor": {
+			"filterTabs": "필터 편집기 탭",
+			"expressionTabs": "표현식 편집기 탭",
+			"filterInvalid": "필터가 올바르지 않음",
+			"expressionInvalid": "표현식이 올바르지 않음",
+			"editFilter": "필터 편집 —",
+			"editExpression": "output.{{field}} 표현식 편집 —",
+			"visual": "시각적 편집",
+			"pickFromDataset": "데이터세트에서 선택",
+			"save": "저장",
+			"cancel": "취소"
+		},
+		"polygonErrors": {
+			"invalidJson": "잘못된 JSON",
+			"emptyCollection": "FeatureCollection에 피처가 없습니다",
+			"expectedPolygon": "GeoJSON Polygon, Feature 또는 FeatureCollection이 필요합니다({{type}} 수신)",
+			"geometryMustBePolygon": "도형은 Polygon이어야 합니다",
+			"minimumPositions": "Polygon 링에는 위치가 4개 이상 있어야 합니다",
+			"ringMustClose": "Polygon 링이 닫혀 있어야 합니다",
+			"hint": "GeoJSON Polygon, Feature 또는 FeatureCollection을 붙여 넣으세요."
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "이름은 필수입니다",
+			"latitudeRequired": "위도는 필수입니다",
+			"latitudeRange": "위도는 -90에서 90 사이여야 합니다",
+			"longitudeRequired": "경도는 필수입니다",
+			"longitudeRange": "경도는 -180에서 180 사이여야 합니다",
+			"zoomRequired": "확대/축소 수준은 필수입니다",
+			"sourceNameRequired": "소스 이름은 필수입니다",
+			"sourceTypeRequired": "소스 유형은 필수입니다",
+			"urlRequired": "URL은 필수입니다"
+		},
+		"previewFixtures": {
+			"primaryRoad": "주요 도로",
+			"secondaryRoad": "보조 도로",
+			"pedestrianCrossing": "횡단보도",
+			"building": "건물",
+			"park": "공원"
+		},
+		"movementTiers": {
+			"0": "내부 / 세부 정보",
+			"1": "방 / 건물",
+			"2": "블록 / 동네",
+			"3": "도시 / 지역",
+			"4": "국가 / 대륙"
+		},
+		"route": {
+			"destination": "목적지",
+			"finalStep": "{{step}}. {{direction}} 방향으로 {{distance}}미터 이동하여 {{destination}}에 도착합니다."
+		},
+		"mapPage": {
+			"saveErrorGeneric": "지도 정의를 저장하지 못했습니다.",
+			"visibilityLabel": "공개 범위",
+			"savingButton": "저장 중...",
+			"saveDefinitionButton": "지도 정의로 저장",
+			"saveErrorPrefix": "지도 정의를 저장하지 못했습니다:",
+			"updateFailed": "지도 정의를 업데이트하지 못했습니다",
+			"createFailed": "지도 정의를 만들지 못했습니다",
+			"sourcePreview": "소스 미리보기"
+		},
+		"rulesPage": {
+			"rulesetFallback": "규칙 세트"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "Audiom 설정",
+		"stepAnnouncement": "{{total}}단계 중 {{current}}단계, {{title}}",
+		"nextButton": "다음",
+		"backButton": "이전",
+		"finishButton": "완료",
+		"cancelButton": "취소",
+		"openButton": "Audiom 설정…",
+		"prompt": {
+			"heading": "필요에 맞게 Audiom을 설정하세요",
+			"description": "읽고 이동하는 방식에 대한 질문 하나에 답하면 Audiom이 그에 맞게 설정됩니다. 약 1분이 걸리며, 나중에 모두 변경할 수 있습니다.",
+			"returningHeading": "Audiom 작동 방식 변경",
+			"returningDescription": "Audiom은 이미 설정되어 있습니다. 읽고 이동하는 방식을 바꾸려면 언제든지 마법사를 다시 실행할 수 있으며, 완료하기 전까지 현재 설정은 그대로 유지됩니다.",
+			"rerunButton": "설정 마법사 다시 실행…"
+		},
+		"completion": {
+			"title": "설정이 완료되었습니다",
+			"thanks": "이제 Audiom이 읽고 이동하는 방식에 맞게 설정되었습니다. 설정이 저장되었습니다.",
+			"reopen": "언제든지 변경할 수 있습니다. Control 키와 쉼표를 누르거나 주 메뉴에서 설정을 선택하세요.",
+			"rerun": "주 메뉴에서 이 마법사를 다시 실행할 수도 있습니다.",
+			"tutorialButton": "대화형 튜토리얼 시작",
+			"closeButton": "닫기"
+		},
+		"audienceStep": {
+			"title": "Audiom을 어떻게 사용하시나요?",
+			"description": "답변에 따라 Audiom이 사용자에게 맞게 설정됩니다. 나중에 주 메뉴에서 모두 변경할 수 있습니다.",
+			"types": {
+				"screenReader": {
+					"label": "스크린 리더를 사용합니다",
+					"description": "점자 디스플레이를 사용하든 사용하지 않든, 소리를 원하신다면 이 옵션을 선택하세요. Audiom이 말하는 내용을 스크린 리더로 보내며, 소리를 조절할 수 있습니다."
+				},
+				"braille": {
+					"label": "점자 디스플레이를 사용하며 소리는 원하지 않습니다",
+					"description": "Audiom이 말하는 내용을 스크린 리더로 보내고 모든 소리를 무음으로 낮춥니다."
+				},
+				"lowVision": {
+					"label": "저시력입니다",
+					"description": "Audiom이 자체 음성으로 말하며, 지도 모양을 조절할 수 있습니다."
+				},
+				"sighted": {
+					"label": "비장애 시력입니다",
+					"description": "Audiom이 자체 음성으로 말하고 평소의 모양을 유지합니다."
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "음성, 소리 및 이동",
+				"braille": "이동",
+				"lowVision": "지도 표시 방식",
+				"sighted": "설정"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "메시지 기록 표시",
+			"previewVoice": "이 음성 들어보기",
+			"voiceSample": "Audiom은 이렇게 들립니다.",
+			"descriptions": {
+				"showSpeechLog": "Audiom이 말한 모든 내용을 기록으로 보여 주어 놓친 메시지를 다시 확인할 수 있습니다.",
+				"volumes": "각 소리 종류의 크기입니다. 전체는 모든 소리를 포함하며, 나머지는 음성, 인터페이스 소리, 배경음, 마주치는 사물입니다.",
+				"ttsConfig": "스크린 리더 대신 Audiom이 직접 말할 때 사용하는 음성입니다.",
+				"sonarConfig": "Shift와 E로 켜는 소나가 사물을 탐지하는 걸음 수입니다. 10으로 설정하면 현재 위치에서 10걸음 이내의 사물을 알려 줍니다.",
+				"interactionParadigm": "이동 방식과 이동 중 Audiom이 알려 주는 내용입니다.",
+				"movementConfig": "거리를 미터로 알릴지 피트로 알릴지 정합니다.",
+				"turnAngle": "1인칭 모드에서 왼쪽 또는 오른쪽 화살표를 누를 때 회전하는 각도입니다.",
+				"popupDisplayType": "지형지물 정보를 팝업으로 표시할지 툴팁으로 표시할지 정합니다.",
+				"visualStyles": "선과 테두리의 두께, 그리고 채워진 영역의 불투명도입니다.",
+				"vectorStyleMode": "지형지물을 색상으로 구분할지, 무늬로 구분할지, 둘 다 사용할지 정합니다.",
+				"highlightFilteredFeatures": "현재 필터와 일치하는 지형지물을 강조 표시합니다.",
+				"textSpacingEnabled": "글자, 단어, 줄 사이 간격을 넓혀 읽기 쉽게 합니다."
+			},
+			"vectorStyleMode": "지형지물을 구분하는 방식",
+			"styleColors": "색상",
+			"stylePatterns": "무늬",
+			"styleBoth": "색상과 무늬",
+			"styleNone": "사용 안 함"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "보이는 지도 영역의 지물을 불러오려면 확대하세요.",
+		"noLoadedFeatures": "주변에 불러온 지도 객체가 없습니다",
+		"loading": "{{name}}의 주변 지역을 불러오는 중입니다. 계속 이동할 수 있습니다.",
+		"loaded": "{{name}}의 주변 데이터를 불러왔습니다.",
+		"failed": "{{name}}의 주변 지역을 끝까지 불러오지 못했습니다.",
+		"esriKeyMissing": "이 사이트에 Esri API 키가 없어서 {{name}}을(를) 불러올 수 없습니다.",
+		"not-loaded": "{{name}}의 현재 주변 지역은 아직 검색되지 않았습니다.",
+		"loadedOnly": "검색과 내보내기에는 현재 불러온 데이터만 포함됩니다.",
+		"trackingUnloaded": "{{name}}이(가) 불러온 영역 밖에 있어 추적이 중지되었습니다."
+	},
+	"sheetJoin": {
+		"targetRefused": "{{sheet}}의 열을 추가하지 못했습니다: {{target}} 레이어에는 스프레드시트 열을 추가할 수 없습니다.",
+		"joinAgainFailed": "시트 열을 변경하지 못했습니다. 스위치를 다시 눌러 보세요.",
+		"unmatchedRows": "{{sheet}}의 행 {{count}}개가 어떤 도형과도 일치하지 않았습니다. 예: {{examples}}.",
+		"featuresWithoutData": "도형 {{count}}개에 해당하는 {{sheet}}의 행이 없습니다.",
+		"conflicts": "{{sheet}}: 이름이 이미 사용 중이어서 다음 열은 도형 자체의 값을 유지했습니다: {{columns}}.",
+		"blankKeys": "도형 {{count}}개의 키가 비어 있어 {{sheet}}와 연결할 수 없습니다.",
+		"leadingZeroHint": "앞의 0을 무시하면 {{sheet}}의 행 {{count}}개가 더 일치합니다. 시트가 앞의 0을 유지하는지 확인하세요.",
+		"joinFailed": "{{sheet}}의 열을 추가하지 못했습니다: {{message}}",
+		"readFailed": "여기에서 {{sheet}}을(를) 읽을 수 없습니다. 해당 사이트가 다른 웹사이트의 읽기를 허용하지 않거나 오프라인 상태일 수 있습니다.",
+		"targetMissing": "{{sheet}}이(가) 이 지도에 없는 레이어에 연결되어 있어 해당 열이 추가되지 않습니다.",
+		"urlSwitchFailed": "링크가 {{sheet}}을(를) 켜거나 끄지만, 해당 레이어를 다시 불러올 수 없었습니다. 레이어는 저장된 설정을 보여 줍니다. 스위치를 사용해 다시 시도하세요.",
+		"sheetBlankKeys": "{{sheet}}의 행 {{count}}개는 키가 비어 있어 건너뛰었습니다.",
+		"duplicateKeys": "{{sheet}}의 행 {{count}}개가 앞에 나온 키를 반복합니다. 각 키의 첫 번째 행만 사용됩니다. 예: {{examples}}. 키마다 한 행만 유지하고 필요한 경우 관측값을 필터링하세요."
+	},
+	"geoMapTag": {
+		"map": "지도",
+		"untitledMap": "제목 없는 지도"
+	},
+	"mapExport": {
+		"character": "캐릭터 표시",
+		"images": "이미지",
+		"geodata": "지리 데이터",
+		"documents": "문서 및 인쇄",
+		"editorOpen": "편집기에서 지도 열기",
+		"editorOpenError": "편집기에서 지도를 열 수 없습니다. 새 탭을 허용하고 다시 시도하세요.",
+		"editorHelp": "현재 순서와 스타일로 표시된 레이어를 내보냅니다. SVG는 편집 가능한 도형과 속성별 data-* 속성을 유지합니다. 선택 경계는 그림을 자르며 지리 형식은 영역과 교차하는 전체 객체를 유지합니다.",
+		"editorGeographic": "이 지도에는 지리 참조가 있습니다. KML과 KMZ는 경도와 위도를 보존합니다.",
+		"editorLocal": "이 도면은 확인된 지리 참조 없이 로컬 좌표를 사용합니다. KML과 KMZ를 사용할 수 없습니다.",
+		"format": "형식",
+		"area": "영역",
+		"selectionBounds": "선택한 객체의 경계",
+		"includeLabels": "객체 이름 포함",
+		"includeImages": "표시된 원본 이미지와 겹쳐진 이미지 포함",
+		"close": "닫기",
+		"svg": "SVG 내보내기",
+		"png": "PNG 내보내기",
+		"jpeg": "JPEG 내보내기",
+		"webp": "WebP 내보내기",
+		"kml": "KML 내보내기",
+		"kmz": "KMZ 내보내기",
+		"vectorHelp": "SVG는 객체 속성을 포함하는 지도 객체와 라벨의 편집 가능한 벡터 그림입니다. 배경 지도는 제외되며 스타일은 단순화됩니다. PNG, JPEG, WebP 및 PDF는 화면에 표시된 모습을 유지합니다.",
+		"geographicHelp": "KML과 KMZ는 지리 객체와 속성을 보존합니다. 지리 참조가 있는 지도가 필요하며 KMZ는 압축된 KML입니다.",
+		"title": "지도 내보내기",
+		"description": "현재 레이어, 필터 및 층을 내보냅니다. 기본적으로 전체 지도 경계가 선택됩니다.",
+		"drawingHelp": "영역을 선택하려면 그리기 도구에서 사각형 만들기를 선택하고 서로 마주 보는 두 모서리를 지정하세요. 여기로 돌아와 그리기 경계를 선택하세요. GeoJSON에는 영역과 교차하는 전체 객체가 포함됩니다.",
+		"entire": "전체 지도",
+		"drawing": "그리기 경계",
+		"draw": "그리기 도구 열기",
+		"cursor": "캐릭터 표시",
+		"geojson": "GeoJSON 내보내기",
+		"pdf": "PDF 내보내기 (지도 이미지)",
+		"print": "지도 인쇄",
+		"preparing": "지도 준비 중…",
+		"ready": "지도 내보내기 준비 완료.",
+		"error": "지도를 내보낼 수 없습니다. 지도 이미지가 로드되었는지, 팝업이 허용되었는지 확인한 후 다시 시도하세요."
+	}
+}

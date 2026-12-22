@@ -1,0 +1,1449 @@
+{
+	"lazyLayers": {
+		"loading": "{{name}} wordt geladen.",
+		"loaded": "{{name}} geladen.",
+		"failed": "{{name}} kon niet worden geladen. Probeer opnieuw.",
+		"status": {
+			"not-loaded": "Niet geladen",
+			"loading": "Laden",
+			"loaded": "Geladen",
+			"failed": "Mislukt"
+		},
+		"retry": "Opnieuw proberen"
+	},
+	"audio": {
+		"synthesizerLoadError": "De synthesizer kan niet worden geladen. Probeer het opnieuw."
+	},
+	"avatar": {
+		"emptySpace": "Lege Ruimte",
+		"nothingAround": "Er is niets in de buurt",
+		"errors": {
+			"turningDisabled": "Draaien is momenteel uitgeschakeld. {{reason}}",
+			"movementDisabled": "Bewegen is momenteel uitgeschakeld. {{reason}}",
+			"unprojectableMove": "Die verplaatsing kan niet worden voltooid omdat deze positie buiten het gebied valt dat de kaart kan projecteren. U bent niet verplaatst."
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "Geselecteerd: {{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "Actieve Filters",
+			"uncategorizedLabel": "ongecategoriseerd",
+			"searchLabel": "Zoek objecttypen",
+			"searchPrompt": "Typ om te zoeken naar objecttypen...",
+			"noResults": "Geen resultaten gevonden."
+		}
+	},
+	"instructions": {
+		"configurePrompt": "Nieuw bij Audiom? Stel het in op de manier waarop u leest en navigeert.",
+		"buttonLabel": "Instructies",
+		"disclosureAriaLabel": "Instructies",
+		"step1": {
+			"reviewCommands": "Bekijk de lijst met commando's. U kunt de commandolijst openen wanneer de audiokaart actief is door op de toets \"h\" te drukken.",
+			"commandsButton": "Commando's"
+		},
+		"step2": {
+			"checkHeadphones": "Zorg ervoor dat uw hoofdtelefoon correct is aangesloten door dit korte audioclipje af te spelen."
+		},
+		"step3": {
+			"useAudioMap": "De audiokaart moet focus hebben om opdrachten te laten werken. Als u buiten de kaart klikt, bijvoorbeeld op het spraaklogboek, verschuift de focus weg van de audiokaart. Als dit gebeurt, drukt u opnieuw op de knop \"Geluiden inschakelen en naar kaart overslaan\". Als u een schermlezer gebruikt, drukt u op backslash om uw eigen schermlezer te gebruiken. Druk op de pijltoetsen om te bewegen. Als de bovenste functietoetsen (zoals F2) niet werken, drukt u onder de kaart op \"Opdrachtmenu openen\" en kiest u een opdracht.",
+			"touchInstructions": "De kaart kan worden gebruikt met aanraakapparaten door op de knoppen op het scherm te drukken. Activeer en houd een pijlknop ingedrukt om continu in één richting te bewegen. Druk op \"Menu\" voor een volledige lijst met commando's, en \"Typ Commando\" voor een tekstinvoer om een specifiek commando te typen.",
+			"jumpButton": "Spring naar audiokaart"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "Coördinaten Opvragen",
+			"openCoordinateDialog": "Ga Naar Dialoogvenster",
+			"announceExternalCoordinates": "Breedte- en Lengtegraad Opvragen",
+			"activateFirstPersonView": "Eerstepersoonsweergave",
+			"activateGridView": "Rasterweergave",
+			"largerStep": "Grotere Stap",
+			"smallerStep": "Kleinere Stap",
+			"increaseStepSpeed": "Stapsnelheid Verhogen",
+			"decreaseStepSpeed": "Stapsnelheid Verlagen",
+			"snapTurnLeft": "Snel Links Draaien",
+			"snapTurnRight": "Snel Rechts Draaien",
+			"turnLeft": "Links Draaien",
+			"turnRight": "Rechts Draaien",
+			"strafeLeft": "Zijstap Naar Links",
+			"strafeRight": "Zijstap Naar Rechts",
+			"encounterVolumeUp": "Ontmoetingsvolume Verhogen",
+			"encounterVolumeDown": "Ontmoetingsvolume Verlagen",
+			"announceOrientation": "Richting Opvragen",
+			"openOrientationDialog": "Oriëntatie instellen",
+			"recall": "Herinneren",
+			"rotate180": "180 Graden Draaien",
+			"nextForward": "Volgende Vooruit",
+			"nextRight": "Volgende Rechts",
+			"nextLeft": "Volgende Links",
+			"nextBackward": "Volgende Achteruit",
+			"tierUp": "Volgende bewegingsniveau",
+			"tierDown": "Vorige bewegingsniveau",
+			"toggleUnits": "Eenheden wisselen",
+			"bumpedInto": "Tegen {{name}} gebotst",
+			"blockedByBorder": "Geblokkeerd door grens",
+			"recalling": "Herinneren...",
+			"gridMovementNotSupported": "Rasterbeweging momenteel niet ondersteund tijdens het volgen van wegen. Schakel eerst het volgen van wegen uit.",
+			"gridModeActive": "Rastermodus",
+			"firstPersonModeActive": "Eerstepersoonsmodus",
+			"stepSizeSet": "{{distance}} per stap",
+			"openingStepMoved": "Opent met {{distance}} per stap; op deze kaart is niets te horen bij {{authored}}.",
+			"layerHiddenBelow": "{{name}} is beschikbaar bij stappen van {{max}} of kleiner.",
+			"layerHiddenAbove": "{{name}} is beschikbaar bij stappen van {{min}} of groter.",
+			"layerHiddenBetween": "{{name}} is beschikbaar bij stappen tussen {{min}} en {{max}}.",
+			"layerBack": "{{name}} is terug.",
+			"smallestStepReached": "Kleinste stap bereikt bij {{distance}} per stap. Druk op ctrl+min om naar een kleinere stap te gaan.",
+			"largestStepReached": "Grootste stap bereikt bij {{distance}} per stap. Druk op ctrl+plus om naar een grotere stap te gaan.",
+			"cannotGoFaster": "Kan niet sneller.",
+			"stepSpeedSet": "{{speed}} seconden per stap.",
+			"cannotGoSlower": "Kan niet langzamer.",
+			"encounterVolumeSet": "Ontmoetingsvolume ingesteld op {{volume}} procent",
+			"noObjectInDirection": "Geen object in die richting",
+			"locationWithCoords": "{{location}}: {{x}}, {{y}}",
+			"enteringFeatures": "Betreden van {{features}}. ",
+			"leavingFeatures": "Verlaten van {{features}}. ",
+			"coordinatesReport": "{{x}}, {{y}}",
+			"noLatLonAssociated": "Geen breedte- en lengtegraad geassocieerd met deze locatie",
+			"latLonReport": "{{lat}}, {{long}}",
+			"orientationReport": "{{direction}}: {{degrees}} graden",
+			"jumped": "Sprong {{distance}} {{direction}} naar {{destination}}",
+			"tierChanged": "{{tier}}-niveau: {{distance}} per stap",
+			"largestTierReached": "Grootste bewegingsniveau bereikt",
+			"smallestTierReached": "Kleinste bewegingsniveau bereikt",
+			"unitsChanged": "Eenheden gewijzigd naar {{units}}: {{distance}} per stap",
+			"units": {
+				"inch_one": "{{value}} inch",
+				"inch_other": "{{value}} inch",
+				"foot_one": "{{value}} voet",
+				"foot_other": "{{value}} voet",
+				"mile_one": "{{value}} mijl",
+				"mile_other": "{{value}} mijl",
+				"centimeter_one": "{{value}} centimeter",
+				"centimeter_other": "{{value}} centimeter",
+				"meter_one": "{{value}} meter",
+				"meter_other": "{{value}} meter",
+				"kilometer_one": "{{value}} kilometer",
+				"kilometer_other": "{{value}} kilometer"
+			},
+			"unitSystem": {
+				"metric": "metrisch",
+				"imperial": "imperiaal"
+			}
+		},
+		"data": {
+			"openDataGrid": "Gegevensraster Openen",
+			"reportSort": "Sortering Opvragen",
+			"playContextCue": "Contextsignaalgeluid Afspelen",
+			"speakContextCue": "Contextsignaal Uitspreken",
+			"noDataToDisplay": "Geen gegevens om weer te geven",
+			"openingDataView": "Gegevensweergave openen",
+			"closingDataView": "Gegevensweergave sluiten",
+			"tableFilterActive": "Het tabelfilter blijft actief. Overeenkomende rijen: {{count}}.",
+			"viewingByStatistic": "Momenteel bekeken op {{statistic}}. {{description}}",
+			"inFirstPersonView": "in eerstepersoonsweergave",
+			"inGridView": "in rasterweergave",
+			"reportSortComplete": "{{message}} ({{interaction}})",
+			"contextCueReport": "minimum: {{min}}, huidig: {{current}}, maximum: {{max}}",
+			"instrumentChanged": "Instrument gewijzigd naar {{instrument}}"
+		},
+		"sonar": {
+			"toggleSonar": "Sonar Aan/Uitzetten",
+			"sonarScanDistanceUp": "Sonar Bereik Verhogen",
+			"sonarScanDistanceDown": "Sonar Bereik Verlagen",
+			"sonarEnabled": "Sonar is nu ingeschakeld",
+			"sonarDisabled": "Sonar is nu uitgeschakeld",
+			"scanDistanceSet": "Sonar bereik: {{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "Spring Naar GPS-Locatie",
+			"enableGeolocation": "Geolocatie Inschakelen",
+			"outsideMapBounds": "U bevindt zich buiten de grenzen van deze kaart.",
+			"permissionDenied": "Toestemming niet verleend, kan uw huidige positie niet aan de kaart toevoegen.",
+			"unavailable": "Geolocatie momenteel niet beschikbaar, probeer het later opnieuw.",
+			"genericError": "Kon geolocatie niet ophalen.",
+			"compassPermissionDenied": "Kompastoestemming niet verleend. GPS-tracking gaat door, maar uw kijkrichting volgt het apparaat niet.",
+			"compassUnavailable": "Kompas niet beschikbaar. GPS-tracking gaat door, maar uw kijkrichting volgt het apparaat niet."
+		},
+		"command": {
+			"openFeaturePicker": "Kenmerkenmenu",
+			"openNearbyFeaturePicker": "Kenmerken in de Buurt",
+			"toggleBeacon": "Baken Aan/Uitzetten",
+			"reviewRoute": "Route Bekijken",
+			"focusNextRouteFeature": "Ga naar de volgende routestap",
+			"onFinalRouteStep": "U bent bij de laatste stap van de route.",
+			"toggleSpeech": "Schermlezer/TTS Aan/Uitzetten",
+			"stopSpeech": "Spraak stoppen",
+			"openSettings": "Instellingen",
+			"openFeatureCard": "Kenmerkkaart Openen",
+			"selectForHost": "Selecteren in Host-app",
+			"selectForHostNoHost": "Geen host-app om in te selecteren",
+			"selectForHostNothing": "Hier kan niets in de host-app worden geselecteerd",
+			"selectForHostFailed": "De host-app heeft niet op de selectie gereageerd",
+			"noFeaturesAvailable": "Geen kenmerken beschikbaar.",
+			"noDestinationSet": "Geen bestemming ingesteld.",
+			"beaconEnabled": "Baken ingeschakeld, volgt {{name}}",
+			"beaconDisabled": "Baken uitgeschakeld",
+			"arrivedAtDestination": "U bent op uw bestemming aangekomen.",
+			"notOnRoute": "U bevindt zich niet op een route.",
+			"toggleFullscreen": "Volledig scherm voor de hele pagina in- of uitschakelen",
+			"fullscreenEntered": "Volledig scherm modus geactiveerd",
+			"fullscreenExited": "Volledig scherm modus verlaten",
+			"fullscreenNotAvailable": "Volledig scherm niet beschikbaar"
+		},
+		"help": {
+			"keyboardHelp": "Toetsenbordhulp",
+			"speakerTest": "Luidsprekertest",
+			"openingKeyboardHelp": "Tutorial en Toetsenbordhulp"
+		},
+		"navigation": {
+			"nearbyScan": "Scannen",
+			"orientFeatureSelection": "Oriënteren op Kenmerk",
+			"announceLineDirectionality": "Lijnrichting aankondigen",
+			"followRoad": "Weg Volgen",
+			"followRoadLeft": "Weg Naar Links Volgen",
+			"followRoadRight": "Weg Naar Rechts Volgen",
+			"followRoadAhead": "Weg Rechtdoor Volgen",
+			"aroundMe": "Omgeving Aankondigen",
+			"announceDirections": "Routebeschrijving Aankondigen",
+			"changeBuildingLevel": "Gebouwniveau Wijzigen",
+			"showLayerSelector": "Laag Selector Tonen",
+			"toggleBorderMode": "Randmodus",
+			"filtersUpdated": "Filters bijgewerkt",
+			"destinationFilteredOut": "Routebeschrijvingen zijn niet langer beschikbaar omdat de bestemming is uitgefilterd.",
+			"landmarkNotFound": "Oriëntatiepunt {{landmark}} niet gevonden",
+			"landmarkSet": "Oriëntatiepunt {{landmark}} ingesteld op {{position}}",
+			"mapHasOneLevel": "Kaart heeft slechts één niveau.",
+			"mapHasOneSource": "Kaart heeft slechts één gegevensbron.",
+			"jumpToLandmarkLabel": "Spring naar Oriëntatiepunt {{index}}",
+			"setLandmarkLabel": "Stel Oriëntatiepunt {{index}} in",
+			"turningLeftOnto": "Links afslaan naar {{name}}",
+			"turningRightOnto": "Rechts afslaan naar {{name}}",
+			"continuingStraightOnto": "Rechtdoor rijden op {{name}}",
+			"orientToFeatureTitle": "Oriënteren op Kenmerk",
+			"noSurroundingFeatures": "Geen omringende kenmerken.",
+			"noLineFeatures": "Geen lijnkenmerken op uw huidige locatie.",
+			"selectLineForDirectionality": "Selecteer een lijn voor de richting",
+			"cannotOrientToPoint": "Kan niet oriënteren op {{name}} wat een punt is.",
+			"orientingToDirection": "Oriënteren op {{direction}}",
+			"borderModeOff": "Randmodus uit",
+			"borderModeOn": "Randmodus aan voor {{name}}",
+			"selectBorderModeObjectTitle": "Selecteer Randmodus Object",
+			"noSurroundingObjects": "Geen omringende objecten.",
+			"noDirectionsSet": "Geen routebeschrijving ingesteld, haal eerst een routebeschrijving op naar een item uit het menu."
+		},
+		"shapeCreation": {
+			"dropPoint": "Punt Plaatsen",
+			"deleteUserObject": "Object Verwijderen",
+			"onCompoundMenu": "Samengesteld Menu",
+			"switchView": "Weergave Wisselen",
+			"saveCustomLayer": "Aangepaste Laag Opslaan",
+			"onBuildShape": "Vorm Bouwen Starten",
+			"saveMapWithAnnouncement": "Kaart Opslaan",
+			"compoundMenuNotAvailable": "Samengesteld menu niet beschikbaar. Maak een samengestelde vorm vanuit het bouwmenu.",
+			"nowCreatingShape": "Vorm maken. Druk op Shift+D om punten te plaatsen",
+			"creatingCompoundShape": "Samengestelde vorm maken. Maak nieuwe vormen, kies dan samengestelde vorm opslaan om op te slaan.",
+			"noPointsAdded": "Geen punten toegevoegd",
+			"doneCreatingShape": "Vorm maken voltooid.",
+			"enterShapeDetails": "Voer vormdetails in voor nieuwe {{shapeType}}.",
+			"shapeCreated": "Vorm gemaakt.",
+			"notCreatingShape": "U bent momenteel geen vorm aan het maken.",
+			"stillCreatingShape": "Opslaan geannuleerd. Nog steeds vorm aan het creëren.",
+			"compoundShapeNeedsPolygons": "Elke vorm in een compound moet minimaal 3 punten hebben.",
+			"pointAlreadyExists": "Er bestaat daar al een punt",
+			"pointAdded": "Punt toegevoegd.",
+			"pointRemoved": "Punt {{point}} verwijderd.",
+			"switchedToView": "Overgeschakeld naar {{view}} weergave",
+			"statusNotBuilding": "Vorm niet aan het bouwen",
+			"noObjectsInLayer": "Geen objecten in deze laag.",
+			"enterLayerDetails": "Voer laagdetails in",
+			"nothingToDelete": "Niets te verwijderen.",
+			"savingMap": "Kaart opslaan...",
+			"mapSaved": "Kaart opgeslagen!",
+			"mapSaveFailed": "Het opslaan van de kaart is mislukt. Uw wijzigingen zijn niet opgeslagen.",
+			"layerCreated": "Laag gemaakt",
+			"nothingToEdit": "Er is hier geen vorm om te bewerken.",
+			"nowEditingShape": "Bewerk nu {{name}}. Verplaats punten en sla op als u klaar bent.",
+			"cannotEditShape": "Deze vorm kan niet worden bewerkt."
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "Omgevingsgeluiden Aan/Uitzetten",
+			"ambientVolumeUp": "Omgevingsvolume Verhogen",
+			"ambientVolumeDown": "Omgevingsvolume Verlagen",
+			"playingAmbientSounds": "Omgevingsgeluiden afspelen",
+			"stoppingAmbientSounds": "Omgevingsgeluiden stoppen"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "Polygoon",
+		"LineString": "Lijn",
+		"Point": "Punt",
+		"Compound": "Samengesteld"
+	},
+	"distance": {
+		"meters_one": "{{count}} meter",
+		"meters_other": "{{count}} meter",
+		"unknown": "een onbekende afstand",
+		"description": {
+			"nearBy": "Dichtbij",
+			"farOff": "Ver weg",
+			"veryFarOff": "heel ver weg"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}.",
+		"mapHeadingTyped": "{{type}}.",
+		"mapType": {
+			"standard": "Reiskaart",
+			"indoor": "Binnenkaart",
+			"heatmap": "Heatmap"
+		},
+		"meters_one": "{{count}} meter",
+		"meters_other": "{{count}} meter",
+		"dimensions": "Ongeveer {{eastWest}} van oost naar west en {{northSouth}} van noord naar zuid.",
+		"positionWithContext": "U bevindt zich bij {{context}}, gericht naar {{direction}}.",
+		"facingOnly": "U bent gericht naar {{direction}}.",
+		"featureCountLoaded_one": "{{count}} object geladen",
+		"featureCountLoaded_other": "{{count}} objecten geladen",
+		"featureCountWithStepSize": "{{features}}, {{distance}} per stap.",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} {{type}}",
+		"censusItem_other": "{{count}} {{type}}",
+		"censusOther_one": "{{count}} ander type",
+		"censusOther_other": "{{count}} andere typen",
+		"pointsOfInterest": "Bezienswaardigheden: {{list}}.",
+		"backgroundSummary": "Voornamelijk {{list}}.",
+		"levels_one": "{{count}} niveau.",
+		"levels_other": "{{count}} niveaus.",
+		"currentLevel": "Momenteel op {{level}}.",
+		"heatmapContext_one": "Toont {{statistic}} in {{count}} regio.",
+		"heatmapContext_other": "Toont {{statistic}} in {{count}} regio's.",
+		"landmarkBearing": "{{name}} richting {{direction}}.",
+		"landmarkBearingGrouped": "{{name}} richting {{list}}."
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "recht vooruit",
+			"aheadRight": "vooruit en naar rechts",
+			"directlyRight": "direct naar rechts",
+			"behindRight": "achter en naar rechts",
+			"directlyBehind": "recht achter",
+			"behindLeft": "achter en naar links",
+			"directlyLeft": "direct naar links",
+			"aheadLeft": "vooruit en naar links",
+			"unknown": "in een onbekende richting"
+		},
+		"angles": {
+			"errorProcessing": "Fout bij het verwerken van richtingen",
+			"short": {
+				"here": "{{name}} (hier)",
+				"distanceAngle": "{{name}} ({{distance}} {{angle}})"
+			},
+			"long": {
+				"here": "{{name}} is hier",
+				"distanceAnglePoint": "{{name}} is {{distance}} {{angle}}. De dichtstbijzijnde rand is op: {{point}}"
+			}
+		},
+		"cardinal": {
+			"north": "Noord",
+			"northeast": "Noordoost",
+			"east": "Oost",
+			"southeast": "Zuidoost",
+			"south": "Zuid",
+			"southwest": "Zuidwest",
+			"west": "West",
+			"northwest": "Noordwest"
+		},
+		"sonar": {
+			"ahead": "vooruit",
+			"right": "naar rechts",
+			"behind": "achter",
+			"left": "naar links",
+			"unknown": "onbekende richting"
+		},
+		"steps": {
+			"rightHere": "{{name}} is hier.",
+			"prefix": "{{name}} is ",
+			"connector": "",
+			"and": " en ",
+			"lateral_one": "{{count}} stap",
+			"lateral_other": "{{count}} stappen",
+			"forwardBackward_one": "{{count}} stap",
+			"forwardBackward_other": "{{count}} stappen",
+			"right": "rechts",
+			"left": "links",
+			"up": "omhoog",
+			"down": "omlaag",
+			"unreachable": " Onbereikbaar met huidige stapgrootte.",
+			"directionsReminder": "Druk op D voor bijgewerkte instructies."
+		}
+	},
+	"feature": {
+		"unnamed": "Naamloos",
+		"selection": {
+			"notInMap": "{{name}}, geselecteerd, niet in de audiokaart",
+			"accepted": "Selectie gewijzigd",
+			"rejected": "Selectie niet gewijzigd"
+		}
+	},
+	"level": {
+		"ground": "Begane grond",
+		"underground_one": "{{count}} verdieping ondergronds",
+		"underground_other": "{{count}} verdiepingen ondergronds",
+		"aboveGround": "{{floor}}e verdieping"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "Punt bestaat al",
+			"pointDoesNotExist": "Punt bestaat niet"
+		},
+		"pointLabel": "Punt {{index}}",
+		"pointAdded": "Punt toegevoegd.",
+		"rectangleCreated": "Rechthoek gemaakt.",
+		"rectangleComplete": "Rechthoek compleet. Bewaar of annuleer het vanuit het buildmenu.",
+		"surfaceLabel": "Oppervlak",
+		"compound": {
+			"noShapeAdded": "Geen vorm toegevoegd. Voeg een vorm toe vanuit het bouwmenu."
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "Selecteer Kenmerk",
+		"noFeatures": "Geen omringende kenmerken.",
+		"selected": "Geselecteerd {{name}}"
+	},
+	"processLayers": {
+		"boundaryName": "Kaartgrens",
+		"boundaryDescription": "Kaartgrens"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "Kruispunt: kies aftakking met alt-pijltjestoetsen.",
+			"sharpTurn": "Scherpe bocht gedetecteerd. Kies aftakking met alt-pijltjestoetsen.",
+			"followingActive": "Om opnieuw in te schakelen, schakel weg volgen uit."
+		},
+		"intersectionFound": "Kruispunt gevonden. Kies een aftakking met alt links/rechts pijl.",
+		"nextPointAt": "Volgend punt op: {{x}}, {{y}}",
+		"sharpTurnDetected": "Scherpe bocht gedetecteerd. Kies aftakking met alt-pijltjestoetsen.",
+		"walkedOffLine": "Van de lijn afgeweken. Afsluiten.",
+		"routeConcluded": "Route gevolgd tot conclusie. Volgen afsluiten.",
+		"endOfRoad": "Einde van de weg bereikt. Volgen gestopt.",
+		"followingOff": "Weg volgen uit.",
+		"noFollowableRoad": "Weg volgen niet mogelijk. Geen volgbare weg gevonden op huidige positie.",
+		"switchedFollowing": "Overgeschakeld naar volgen van {{name}}",
+		"nowFollowing": "Volgen van {{name}}",
+		"noValidDirection": "Geen geldige richting gevonden voor weg volgen. Afsluiten.",
+		"noValidTrackingPoint": "Kon geen geldig volgpunt bepalen. Afsluiten.",
+		"initialTrackingPoint": "Initieel volgpunt: {{x}}, {{y}}",
+		"turningOnto": "Afslaan naar {{name}}",
+		"noLeftBranch": "Geen linker aftakking beschikbaar.",
+		"noRightBranch": "Geen rechter aftakking beschikbaar.",
+		"alignedToPath": "Uitgelijnd op pad. Beweging ingeschakeld.",
+		"leftRoadsFound": "Linker wegen gevonden",
+		"noLeftRoads": "Geen linker wegen gevonden",
+		"rightRoadsFound": "Rechter wegen gevonden",
+		"noRightRoads": "Geen rechter wegen gevonden",
+		"continuingAhead": "Rechtdoor op huidige weg.",
+		"roadsAheadFound": "Wegen vooruit gevonden",
+		"noRoadsAhead": "Geen wegen vooruit gevonden",
+		"chooseLineTitle": "Kies een lijn om te volgen",
+		"sharpTurnPrompt": "De weg buigt naar {{direction}} af. Druk op {{key}} om verder te gaan.",
+		"intersectionPrompt": "{{name}}. Druk op {{left}} of {{right}} om af te slaan, of op {{ahead}} om verder te gaan.",
+		"noOtherRoadsHere": "Geen andere wegen hier. Verder op {{name}}.",
+		"notEnabled": "Wegvolgen is niet ingeschakeld.",
+		"noTurnPending": "Geen afslag nodig. Blijf langs {{name}} lopen."
+	},
+	"sidebar": {
+		"backTo": "Terug naar {{screen}}",
+		"ariaLabel": "Zijbalk",
+		"toggleButtonHide": "Menu's Verbergen",
+		"toggleButtonShow": "Menu's Tonen",
+		"filters": {
+			"modeScan": "Alleen menu's en scans",
+			"modeGlobal": "Hele kaart",
+			"modeTactile": "Alleen tactiel display",
+			"filterModeLabel": "Filtermodus",
+			"applyButton": "Toepassen",
+			"cancelButton": "Annuleren",
+			"dialogTitle": "Objecten filteren",
+			"selectAllLabel": "Alle filters selecteren",
+			"dataSelectionAll": "Alle waarden van {{column}}",
+			"dataSelectionTitle": "Gegevensselectie",
+			"dataSelectionHelp": "Kies welke tabelrijen meetellen. De kaart telt de gekozen rijen opnieuw op voor de hele kaart, dus waarden, kleuren, geluiden en de gegevenstabel veranderen samen. Plaatsen zonder gekozen rijen tonen 0, en punten zonder gekozen rijen verdwijnen van de kaart.",
+			"dataSelectionNone": "Kies ten minste één waarde van {{column}}.",
+			"dataSelectionApplying": "De gekozen rijen worden opgeteld.",
+			"dataSelectionApplied": "Gegevensselectie toegepast.",
+			"dataSelectionFailed": "De gegevensselectie kon niet worden toegepast."
+		},
+		"featureCards": {
+			"ariaLabel": "Kenmerkkaarten",
+			"showMore": "Toon {{count}} kenmerken meer ({{remaining}} niet getoond)"
+		},
+		"featureCard": {
+			"ariaLabel": "Functiekaart",
+			"nameLabel": "Naam:",
+			"otherProperties": "Andere Eigenschappen",
+			"noProperties": "Geen eigenschappen om weer te geven.",
+			"showFullValue": "Volledige waarde tonen",
+			"collapseValue": "Waarde inklappen",
+			"errorDisplayingValue": "Fout bij weergeven waarde"
+		},
+		"settings": {
+			"audioSettingsTitle": "Audio-instellingen",
+			"visualSettingsTitle": "Visuele Instellingen",
+			"soundVolumesLegend": "Geluidsvolumes",
+			"volumeGlobal": "Globaal",
+			"volumeTTS": "Tekst-naar-spraak",
+			"volumeUI": "Gebruikersinterface",
+			"volumeAmbient": "Omgeving",
+			"volumeEncounter": "Ontmoeting",
+			"voiceChanged": "Stem gewijzigd naar {{voiceName}}",
+			"chooseVoice": "Kies uw stem",
+			"voiceSelectHint": "Druk op Alt+Pijl omlaag om de opties met een schermlezer te bekijken",
+			"sonarSettingsLegend": "Sonar Instellingen",
+			"sonarScanDistanceLabel": "Sonar Bereik (stappen)",
+			"lineWidthLabel": "Lijnbreedte",
+			"borderWidthLabel": "Randbreedte",
+			"fillOpacityLabel": "Vuldekking",
+			"pixelsValue_one": "{{count}} pixel",
+			"pixelsValue_other": "{{count}} pixels",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "Gefilterde objecten op de kaart markeren"
+		},
+		"demo": {
+			"findLaserHarp": "U moet de laserharp vinden door op L te drukken en vervolgens op Enter. Dit is niet het juiste item.",
+			"findNewOrleansMarriott": "Je moet het New Orleans Marriott vinden door op N te drukken en vervolgens Enter. Dit is niet het juiste item."
+		},
+		"screens": {
+			"mainMenu": "Hoofdmenu",
+			"object": "Object",
+			"route": "Route",
+			"settings": "Instellingen"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "Geluiden inschakelen en naar kaart springen",
+		"skip": "Naar kaart springen"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "Hoe u zich verplaatst",
+			"grid": "Raster: na elke verplaatsing een bericht met uw locatie",
+			"firstPerson": "Eerste persoon: geluiden terwijl u beweegt, met berichten wanneer u een object binnengaat of verlaat"
+		},
+		"other": "anders",
+		"heatmap": {
+			"title": "Legenda",
+			"showLayer": "Toon {{layer}}",
+			"openDataTable": "Gegevenstabel openen",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": ", ",
+			"altTerminator": ".",
+			"continuousColors": "Doorlopende kleuren",
+			"continuousRange": "Doorlopende kleurenschaal voor {{statistic}}: {{minimum}} tot {{maximum}}.",
+			"colorScale": "Kleurenschaal",
+			"rangesMode": "Bereiken",
+			"continuousMode": "Doorlopend",
+			"patternRanges": "Patroonbereiken"
+		},
+		"travel": {
+			"levelsTitle": "Niveaus",
+			"sourcesTitle": "Databronnen",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}, geselecteerd",
+			"layerVisibleSpeech": "{{name}}, zichtbaar",
+			"layerHiddenSpeech": "{{name}}, verborgen",
+			"unboundSource": "{{name}}, niet in de audiokaart"
+		},
+		"vectorStyle": {
+			"showIllustrated": "Toon geïllustreerd",
+			"showPatterns": "Toon patronen",
+			"showColors": "Toon kleuren",
+			"viewAll": "Volledige legenda bekijken",
+			"fullTitle": "Legenda",
+			"fullDescription": "Volledige lijst van regeltypen met hun huidige kleur- en patroonstijlen.",
+			"back": "Terug naar compacte legenda",
+			"modeTogglesAria": "Schakelaars voor stijlmodus",
+			"modeTogglesDialogAria": "Dialoogvenster voor schakelaars voor stijlmodus",
+			"colors": {
+				"black": "zwart",
+				"white": "wit",
+				"gray": "grijs",
+				"red": "rood",
+				"orange": "oranje",
+				"yellow": "geel",
+				"green": "groen",
+				"cyan": "cyaan",
+				"blue": "blauw",
+				"purple": "paars",
+				"pink": "roze",
+				"brown": "bruin"
+			},
+			"patterns": {
+				"dots": "gestippeld patroon",
+				"squares": "vierkant patroon",
+				"grid": "rasterpatroon",
+				"diagonal": "diagonale streep",
+				"cross": "kruisarcering",
+				"chevron": "chevronpatroon",
+				"caret": "dakje-patroon",
+				"horizontal": "horizontale streep",
+				"vertical": "verticale streep",
+				"ring": "ringpatroon"
+			},
+			"items": {
+				"water": {
+					"label": "Water",
+					"description": "Meren, rivieren en watergerelateerde objecten"
+				},
+				"map_units": {
+					"label": "Kaarteenheden",
+					"description": "Geologische kaarteenheden en formaties"
+				},
+				"counties_territories": {
+					"label": "Provincies/Territoria",
+					"description": "Bestuurlijke en verdragsgrenzen"
+				},
+				"contacts_boundaries": {
+					"label": "Contacten/Grenzen",
+					"description": "Grens- en contactlijnen"
+				},
+				"walkways": {
+					"label": "Looproutes",
+					"description": "Gangen, corridors en circulatiezones"
+				},
+				"doors_openings": {
+					"label": "Deuren/Openingen",
+					"description": "Deuren, ingangen en uitgangen"
+				},
+				"rooms_office": {
+					"label": "Kamers/Kantoor",
+					"description": "Kamers, kantoren en afgesloten ruimtes"
+				},
+				"amenities": {
+					"label": "Voorzieningen",
+					"description": "Toiletten, liften, kiosken en faciliteiten"
+				},
+				"green_areas": {
+					"label": "Groene gebieden",
+					"description": "Parken, gras, bossen en recreatiegebieden"
+				},
+				"road_network": {
+					"label": "Wegennet",
+					"description": "Wegen, stoepen, paden en stoepranden"
+				},
+				"buildings_poi": {
+					"label": "Gebouwen/POI",
+					"description": "Gebouwen, stations, locaties en faciliteiten"
+				}
+			}
+		},
+		"displayType": {
+			"title": "Weergavetype",
+			"popup": "Popup",
+			"tooltip": "Tooltip"
+		},
+		"soundSetting": {
+			"mute": "Geluiden dempen ({{label}})",
+			"enable": "Geluiden inschakelen ({{label}})"
+		},
+		"speechMode": {
+			"title": "Spraakmodus",
+			"screenReader": "Schermlezer",
+			"tts": "Tekst-naar-spraak"
+		},
+		"unitSystem": {
+			"title": "Eenhedensysteem",
+			"metric": "Metrisch (meters, kilometers)",
+			"imperial": "Imperiaal (voet, mijl)"
+		},
+		"turnAngle": {
+			"label": "Draaihoek",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "Tekstafstand vergroten"
+		},
+		"borderWidth": {
+			"label": "Randbreedte",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "Statistiek"
+		},
+		"fillOpacity": {
+			"label": "Vuldekking",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "Tutorial en Toetsenbordhulp",
+		"tutorialLink": "Lees de Tutorial (link opent in nieuw venster)",
+		"stepSize": "De huidige stapgrootte is {{distance}}"
+	},
+	"tactileInput": {
+		"dots": "punten {{dots}}",
+		"allSix": "alle zes punten",
+		"then": " dan ",
+		"hint": "Op het DOT Pad, druk op {{keys}}.",
+		"menuHint": "Op het DOT Pad: punt 5 beweegt naar beneden, punt 2 beweegt naar boven, punt 6 opent het item, en een letter springt naar het volgende item dat met die letter begint.",
+		"movementHint": "Op het DOT Pad: punt 2 is omhoog, punt 5 is omlaag, punt 3 is links, en punt 6 is rechts. Punten 1-4 springen vooruit naar het volgende element, punten 1-3 links, en punten 4-6 rechts.",
+		"welcome": "DOT Pad verbonden. Dit bericht staat op het pinnengebied. Punt 5 gaat naar de volgende pagina, punt 2 naar de vorige pagina, en punt 3 sluit deze. Op de kaart beweegt punt 2 vooruit, punt 5 terug, punt 3 links, en punt 6 rechts. Houd een toets ingedrukt om te blijven bewegen. Brailleletters voeren opdrachten uit: s scant de omgeving, m toont een lijst met elementen, o richt u naar het huidige element. Druk op alle zes punten voor het opdrachtmenu. Punten 4-5-6 tonen het volgende deel van elk bericht op de tekstregel, en punten 4-5 het vorige deel. Druk op de letter h, punten 1-2-5, voor de volledige toetsenlijst.",
+		"helpTitle": "DOT Pad-toetsen",
+		"dotsColumn": "Punten",
+		"actions": {
+			"panLeft": "Schuift het tactiele display naar links",
+			"panRight": "Schuift het tactiele display naar rechts",
+			"commandMenu": "Opent het opdrachtmenu, of sluit elk menu wanneer één geopend is",
+			"nextChunk": "Toont het volgende deel van het bericht op de tekstrij",
+			"previousChunk": "Toont het vorige deel van het bericht op de tekstrij",
+			"numberSign": "Nummerteken. Druk op een letter van a tot j ernaast om naar bladwijzer 1 tot 0 te gaan",
+			"menuPrevious": "In een menu, gaat naar het vorige item",
+			"menuNext": "In een menu, gaat naar het volgende item",
+			"menuActivate": "In een menu, opent het gefocuste item",
+			"menuBack": "In een menu, gaat één niveau terug",
+			"menuCloseAll": "In een menu, sluit elk menu"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "Toets",
+		"descriptionColumn": "Beschrijving",
+		"jumpBookmark": "Naar bladwijzer 1-0 gaan",
+		"setBookmark": "Bladwijzer 1-0 instellen",
+		"keys": {
+			"Backslash": "Backslash",
+			"Space": "Spatie"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Control",
+			"Meta": "Command",
+			"Shift": "Shift"
+		},
+		"states": {
+			"pressed": "ingedrukt",
+			"released": "losgelaten"
+		}
+	},
+	"onboarding": {
+		"closeButton": "Sluiten",
+		"welcomeTitle": "Welkom bij Audiom!",
+		"descriptionNotDemo": "In Audiom kun je door de kaart bladeren zoals elke andere kaart door op interessante punten te klikken voor meer informatie. Je kunt ook de zoekfunctie gebruiken om specifieke locaties te vinden.",
+		"descriptionDemo": "Druk op de \"Geluiden Inschakelen en Naar Kaart Gaan\" knop en druk op een willekeurige toets of commando om te beginnen! Nadat je een toets hebt ingedrukt, luister aandachtig naar de audio-aanwijzingen en instructies.",
+		"keyboardPrompt": "Probeer de Audiokaart te activeren en op de pijltjestoetsen te drukken om te beginnen!",
+		"touchPrompt": "Probeer op de pijltjestoetsen te tikken om te beginnen!",
+		"tutorialButton": "Bekijk Interactieve Tutorial",
+		"newWindowHint": "(Opent in nieuw venster)",
+		"openMainMenuButton": "Hoofdmenu openen",
+		"openCommandMenuButton": "Commandmenu openen"
+	},
+	"loading": {
+		"text": "Audiom laden...",
+		"resources": "Geluiden en onderdelen laden…",
+		"map": "Kaartgegevens voorbereiden…",
+		"controls": "Kaartbediening instellen…",
+		"stage": "Stap {{current}} van {{total}}"
+	},
+	"globalSoundToggle": {
+		"mute": "Globale Geluiden Dempen",
+		"enable": "Globale Geluiden Inschakelen"
+	},
+	"themeToggle": {
+		"switchToLight": "Schakel over naar de lichtmodus",
+		"switchToDark": "Schakel over naar de donkere modus"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "Demo Modus Beëindigen",
+			"openCommandMenu": "Commandmenu Openen",
+			"openMainMenu": "Hoofdmenu Openen",
+			"openMapsMenu": "Kaartenmenu Openen",
+			"speechHistoryPreviousMessage": "Vorig Spraakbericht",
+			"speechHistoryNextMessage": "Volgend Spraakbericht",
+			"speechHistoryFirstMessage": "Eerste Spraakbericht",
+			"speechHistoryLastMessage": "Laatste Spraakbericht",
+			"toggleDebugDialog": "Functie Debug Dialoog Wisselen",
+			"replayOrientationBriefing": "Oriëntatiebeschrijving opnieuw afspelen"
+		},
+		"commandMenuTitle": "Commandmenu",
+		"mapHeading": "Audiokaart",
+		"skipToVisualMap": "Ga naar de visuele kaart",
+		"enterMapFullscreen": "Kaart op volledig scherm weergeven",
+		"exitMapFullscreen": "Volledig scherm voor de kaart verlaten",
+		"poweredBy": "Mogelijk gemaakt door",
+		"opensInNewWindow": "(opent in nieuw venster)",
+		"featureCountLoadedSingular": "{{count}} object geladen",
+		"featureCountLoadedPlural": "{{count}} objecten geladen",
+		"featureCountWithStepSize": "{{features}}, {{distance}} per stap",
+		"assetError": {
+			"baselayer": "De visuele basislaag kon niet worden geladen. De audiofuncties van de kaart blijven werken.",
+			"soundpack": "Het geselecteerde geluidspakket kon niet worden geladen. Waar mogelijk worden standaardgeluiden gebruikt.",
+			"audio": "De geluiden van de kaart konden niet worden geladen, dus de kaart is stil. Spraak werkt nog steeds. Zet het geluid uit en weer aan om het opnieuw te proberen.",
+			"basemapStyle": "De Esri-kaartstijl kon niet worden geladen, daarom wordt de standaardstijl getoond. De audiofuncties van de kaart werken nog steeds.",
+			"renderer": "De kaartbediening kon niet worden geladen. Probeer het opnieuw. Als het probleem aanhoudt, laad de pagina opnieuw."
+		},
+		"invalidNavigationFrame": "Ongeldige navigatiereferentie. Gebruik map of cameraBearing.",
+		"cameraBearingNeedsVisualMap": "Navigatie ten opzichte van de camera heeft een visuele kaart nodig. Deze kaart gebruikt richtingen ten opzichte van de kaart zelf."
+	},
+	"createObject": {
+		"dialogTitle": "Object Maken",
+		"nameLabel": "Objectnaam",
+		"descriptionLabel": "Beschrijving",
+		"passableLabel": "Begaanbaar",
+		"detectedShapeType": "Vormtype:{{type}}",
+		"propertiesLabel": "Bewerkbare Eigenschappen",
+		"saveButton": "Nieuw object opslaan",
+		"validation": {
+			"nameRequired": "Objectnaam is vereist."
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "Alle objecten",
+		"noFeaturesAvailable": "Geen objecten beschikbaar",
+		"showingOnGoogleMaps": "Weergeven op Google Maps",
+		"downloadMap": "Kaart Downloaden",
+		"showOnGoogleMaps": "Weergeven op Google Maps (opent in nieuw tabblad)",
+		"openInMapsApp": "Navigeren in kaarten-app",
+		"openingInMapsApp": "Openen in kaarten-app",
+		"layers": "Lagen",
+		"levels": "Niveaus",
+		"displayOptions": {
+			"title": "Opties voor kaartweergave",
+			"layoutGroup": "Schermindeling",
+			"responsiveLayout": "Automatische indeling",
+			"desktopLayout": "Desktopindeling",
+			"mobileLayout": "Mobiele indeling",
+			"graphicGroup": "Grafische kaartweergave",
+			"mapDisplayGroup": "Kaartweergave",
+			"stylingGroup": "Visuele stijl",
+			"mapStyleLabel": "Kleurstijl",
+			"elementsGroup": "Kaartelementen",
+			"hideGraphicMap": "Kaartweergave verbergen",
+			"showGraphicMap": "Kaartweergave tonen",
+			"outdoorStyle": "Buiten",
+			"indoorStyle": "Binnen",
+			"illustrationLayer": "Illustratielaag",
+			"patterns": "Patronen",
+			"colors": "Kleuren",
+			"pointMarkers": "Puntmarkeringen",
+			"objectLabels": "Objectlabels",
+			"tactilePinView": "Foutopsporingsweergave voor tactiele pinnen",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "DOT Pad verbinden via USB",
+				"connectBle": "DOT Pad verbinden via Bluetooth",
+				"disconnect": "DOT Pad loskoppelen",
+				"cancel": "Verbinding met DOT Pad annuleren",
+				"disconnected": "DOT Pad losgekoppeld.",
+				"connectingUsb": "Verbinding maken met DOT Pad via USB.",
+				"connectingBle": "Verbinding maken met DOT Pad via Bluetooth.",
+				"connectedX": "Verbonden met DOT Pad X. Vernieuwingstijd: {{refreshTime}} milliseconden.",
+				"connectedGen1": "Verbonden met DOT Pad van de eerste generatie. Vernieuwingstijd: {{refreshTime}} milliseconden.",
+				"error": "DOT Pad-fout: {{message}}",
+				"genOneUpdate": "Til uw handen op terwijl de DOT Pad wordt bijgewerkt.",
+				"zoomIn": "Tactiele weergave inzoomen",
+				"zoomOut": "Tactiele weergave uitzoomen",
+				"tactileScale": "Tactiele schaal: {{distance}} per pin"
+			},
+			"tactileLegend": {
+				"avatar": "Avatar",
+				"heading": "Richting",
+				"blockedBoundary": "Geblokkeerde grens",
+				"destination": "Bestemming",
+				"route": "Route"
+			},
+			"unavailable": "Niet beschikbaar",
+			"mapDisplayRequired": "Schakel kaartweergave in om dit bedieningselement te gebruiken.",
+			"mapDisplayControlledByUrl": "Kaartweergave wordt door deze link beheerd en kan hier niet worden ingeschakeld.",
+			"illustrationBlocksStyles": "Verberg de illustratielaag om de vectorstijl te bewerken.",
+			"colorsRequired": "Schakel Kleuren in om Binnen of Buiten te kiezen.",
+			"visualStyleRequired": "Kies Binnen of Buiten om objectlabels te tonen.",
+			"illustrationMissing": "Deze kaart heeft geen illustratielaag.",
+			"pointsMissing": "Deze kaart bevat geen puntobjecten.",
+			"labelsBlockedByIllustration": "Verberg de illustratielaag om objectlabels te tonen."
+		},
+		"learnSounds": "Geluiden Leren",
+		"language": "Taal"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "Dit geluid is niet beschikbaar",
+		"categories": {
+			"uiSounds": "Interface Geluiden",
+			"navigationSounds": "Navigatie Geluiden",
+			"featureSounds": "Object Geluiden"
+		},
+		"ui": {
+			"menuOpen": "Menu openen",
+			"menuClose": "Menu sluiten",
+			"menuSelect": "Menu selectie",
+			"subMenuOpen": "Submenu openen",
+			"subMenuClose": "Submenu sluiten",
+			"dialogOpen": "Dialoog openen",
+			"dialogClose": "Dialoog sluiten",
+			"success": "Succes",
+			"error": "Fout",
+			"loading": "Laden",
+			"loadingDone": "Laden voltooid",
+			"emptyGrid": "Leeg raster",
+			"boundaryHit": "Grens bereikt",
+			"volumeCue": "Volume signaal",
+			"routeProgress": "Route voortgang",
+			"recall": "Oproepen",
+			"miscDown": "Diversen - omlaag",
+			"miscUp": "Diversen - omhoog"
+		},
+		"navigation": {
+			"radar": "Radar ping",
+			"radarDoor": "Radar deurdetectie",
+			"radarWall": "Radar muurdetectie",
+			"followingStart": "Volgen starten",
+			"followingNext": "Volgen - volgende stap",
+			"followingStop": "Volgen stoppen",
+			"directionsProgress": "Routebeschrijving voortgang"
+		},
+		"features": {
+			"noFeatureSounds": "Geen objectgeluiden beschikbaar op deze kaart",
+			"playingShort": "Kort geluid afspelen: {{name}}",
+			"playingAmbient": "Omgevingsgeluid afspelen: {{name}}"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "Adres zoeken",
+		"covidHeatmap": "COVID-19 Warmtekaart",
+		"closingMenu": "Menu sluiten"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "Naar specifieke objecten gaan is uitgeschakeld in de demo. Kies in plaats daarvan richtingen.",
+		"goDisabledBorder": "Schakel eerst de randmodus uit.",
+		"descriptionDisabledDemo": "Beschrijvingen zijn uitgeschakeld in de demo. Kies in plaats daarvan richtingen.",
+		"listenDisabledDemo": "Luisteren is uitgeschakeld in de demo. Kies in plaats daarvan richtingen.",
+		"objectCardDisabledDemo": "De objectkaart is uitgeschakeld in de demo. Kies in plaats daarvan richtingen.",
+		"noAssociatedSound": "{{name}} heeft geen bijbehorend geluid",
+		"directions": "Routebeschrijving",
+		"stoppedTracking": "Volgen van {{name}} gestopt",
+		"tracking": "Volgen van {{name}}",
+		"arrivedAtDestination": "Je bent aangekomen bij {{name}}",
+		"routeDisabledDemo": "Routering is uitgeschakeld in de demo. Kies in plaats daarvan richtingen.",
+		"calculatingRoute": "Route berekenen...",
+		"routeCalculationFailed": "Routeberekening mislukt",
+		"go": "Ga",
+		"description": "Beschrijving",
+		"objectCard": "Objectkaart",
+		"listen": "Luister",
+		"untrack": "Niet meer volgen",
+		"track": "Volgen",
+		"routeTo": "Route naar"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "Berichtengeschiedenis"
+	},
+	"orientationDialog": {
+		"title": "Oriëntatie instellen",
+		"label": "Oriëntatie (graden)",
+		"helperText": "Voer een getal in van 0 tot 360 (decimalen toegestaan). 0 = Noord, 90 = Oost, 180 = Zuid, 270 = West.",
+		"submitButton": "Oriëntatie instellen",
+		"validation": {
+			"required": "Oriëntatie is vereist.",
+			"invalidFormat": "Oriëntatie moet een geldig getal zijn.",
+			"outOfRange": "Oriëntatie moet tussen 0 en 360 liggen."
+		}
+	},
+	"coordinateDialog": {
+		"title": "Ga Naar",
+		"actionToolbar": {
+			"go": "Ga",
+			"listen": "Luister",
+			"description": "Beschrijving",
+			"directions": "Routebeschrijving",
+			"noSound": "{{name}} heeft geen bijbehorend geluid.",
+			"noDescription": "{{name}} heeft geen beschrijving beschikbaar."
+		},
+		"searchTab": {
+			"tabName": "Zoeken",
+			"comboboxLabel": "Object",
+			"comboboxDescription": "Deze kaart heeft meer dan 100 objecten, zoek op objectnaam om de resultaten te verfijnen.",
+			"unnamedObject": "Naamloos",
+			"noResults": "Geen resultaten gevonden."
+		},
+		"coordinateTab": {
+			"tabName": "Coördinaat",
+			"coordinatesLabel": "Coördinaten (x, y)",
+			"coordinatesHelperText": "Voer coördinaten in het formaat x,y in.",
+			"coordinateSystemLabel": "Coördinatensysteem",
+			"coordinateSystemInternal": "Intern",
+			"coordinateSystemExternal": "Extern",
+			"submitButton": "Verzenden",
+			"validation": {
+				"invalidOrOutOfBounds": "Coördinaten zijn ongeldig of buiten bereik.",
+				"required": "Coördinaten zijn vereist.",
+				"invalidFormat": "Coördinaten moeten twee getallen zijn in het formaat 'x, y'."
+			}
+		},
+		"addressTab": {
+			"tabName": "Adres",
+			"comboboxLabel": "Adres",
+			"prompt": "Typ een adres.",
+			"searching": "Zoeken…",
+			"noResults": "Geen adressen gevonden.",
+			"unavailable": "Adres zoeken is niet beschikbaar.",
+			"go": "Ga",
+			"poweredBy": "Mogelijk gemaakt door Esri",
+			"outOfBounds": "{{address}} ligt buiten deze kaart.",
+			"loading": "{{address}} laden…",
+			"stillLoading": "{{address}} wordt nog geladen."
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "Start Audiokaart",
+		"audioMapOn": "Audiokaart is aan",
+		"keyboardInstruction": "Gebruik het toetsenbord om te bewegen wanneer de avatar is geactiveerd!",
+		"tutorialReady": "Tutorial gereed. Druk op een willekeurige toets om te beginnen."
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "Naam",
+			"totalCases": "Totaal Aantal Gevallen",
+			"casesPerOneMillion": "Gevallen Per Miljoen",
+			"casesToday": "Gevallen Vandaag",
+			"totalDeaths": "Totaal Aantal Sterfgevallen",
+			"deathsToday": "Sterfgevallen Vandaag",
+			"deathsPerOneMillion": "Sterfgevallen Per Miljoen",
+			"totalTests": "Totaal Aantal Tests",
+			"testsPerOneMillion": "Tests Per Miljoen"
+		},
+		"messages": {
+			"exportingData": "Gegevens exporteren naar csv",
+			"switchToNonTextColumn": "Schakel over naar een niet-tekstkolom voor audiosignaal",
+			"rangeInfo": "minimum: {{min}}, maximum: {{max}}",
+			"instrumentInfo": "Afspelen met {{instrument}}"
+		},
+		"speech": {
+			"columnHeader": "{{value}} kolomkop rij 1 kolom {{column}}",
+			"rowHeader": "{{value}} rijkop rij {{row}} {{columnTitle}} kolom 1",
+			"dataCell": "{{value}} {{rowTitle}} rij {{row}} {{columnTitle}} kolom {{column}}",
+			"noData": "geen gegevens",
+			"unknownRow": "onbekend"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "Gebruik van uw schermlezer",
+			"usingWebTTS": "Gebruik van web tekst-naar-spraak",
+			"ttsVolumeSet": "Tekst-naar-spraakvolume ingesteld op {{volume}} procent."
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "Dit is uitgeschakeld in de tutorial",
+		"creationMenu": {
+			"freehand": "Vrije hand",
+			"rectangleCreator": "Rechthoek Maker",
+			"compoundShape": "Samengestelde Vorm",
+			"editExisting": "Bewerk deze vorm",
+			"alreadyBuildingCompound": "Bezig met het bouwen van een samengestelde vorm."
+		},
+		"editMenu": {
+			"addRing": "Ring toevoegen (vrije hand punten)",
+			"editBoundary": "Grens bewerken",
+			"viewMode": "Weergave: {{mode}}",
+			"save": "Opslaan",
+			"cancel": "Annuleren",
+			"noShapeCreated": "Geen vorm gemaakt.",
+			"buildingCancelled": "Bouwen geannuleerd."
+		},
+		"deleteMenu": {
+			"deletedObject": "Object {{name}} verwijderd"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "Selecteer Kenmerk",
+			"defaultEmptyMessage": "Geen omringende objecten."
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "Filteren van objecten is uitgeschakeld in de demo.",
+			"filterObjects": "Objecten filteren",
+			"objectTypes": "Objecttypen"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "Ongecategoriseerd",
+			"noTypes": "Geen objecttypen beschikbaar"
+		},
+		"routeFeatureMenu": {
+			"go": "Ga",
+			"directions": "Routebeschrijving"
+		},
+		"routeMenu": {
+			"completed": "Voltooid",
+			"noRouteFound": "Geen route gevonden.",
+			"calculatingRoute": "Route berekenen..."
+		},
+		"compoundMenu": {
+			"title": "Opties Samengestelde Vorm",
+			"shapeWithIndex": "Vorm {{index}}",
+			"saveCompoundShape": "Samengestelde Vorm Opslaan",
+			"cancel": "Annuleren"
+		},
+		"commandCategories": {
+			"explore": "Verkennen",
+			"navigation": "Navigatie",
+			"movement": "Draaien en bewegen",
+			"adjustments": "Aanpassingen",
+			"audio": "Audio",
+			"bookmarks": "Bladwijzers",
+			"building": "Kaart bouwen",
+			"menus": "Menu’s en hulp"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "Sluiten"
+	},
+	"dataDialog": {
+		"defaultTitle": "Gegevensoverzicht",
+		"csvExported": "CSV geëxporteerd"
+	},
+	"debug": {
+		"title": "Debug Feature Raster",
+		"csvExported": "Feature-gegevens geëxporteerd naar CSV"
+	},
+	"toast": {
+		"actionAvailable": ". Actie beschikbaar: {{label}}."
+	},
+	"layerForm": {
+		"createLayer": "Laag maken",
+		"name": "Naam",
+		"nameRequired": "Naam is verplicht.",
+		"description": "Beschrijving",
+		"descriptionRequired": "Beschrijving is verplicht.",
+		"submit": "Verzenden"
+	},
+	"speechLog": {
+		"pauseSubtitles": "Ondertiteling pauzeren",
+		"subtitles": "Kaartondertiteling",
+		"title": "Berichtengeschiedenis",
+		"empty": "Nog geen berichten gelogd.",
+		"messageLog": "Berichtengeschiedenis",
+		"activateHint": "Activeer de audiokaart om gelogde berichten te bekijken."
+	},
+	"keyValueCell": {
+		"noResults": "Geen resultaten gevonden.",
+		"edit": "Bewerken",
+		"key": "Sleutel",
+		"value": "Waarde",
+		"addProperty": "Nieuwe eigenschap toevoegen"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "Maximaal volume van de gebruikersinterface.",
+			"maximumEncounterVolume": "Maximaal ontmoetingsvolume."
+		},
+		"tagSearch": {
+			"label": "Gebruikers of organisaties zoeken",
+			"placeholder": "Gebruiker of organisatie",
+			"user": "Gebruiker",
+			"organization": "Organisatie"
+		},
+		"mapDebug": {
+			"noFeatures": "Geen kaartobjecten beschikbaar voor foutopsporing.",
+			"opening": "Debugraster met {{count}} objecten wordt geopend.",
+			"closing": "Debugraster wordt gesloten.",
+			"navigatingTo": "Navigeren naar {{name}}."
+		},
+		"whereOperators": {
+			"equals": "is gelijk aan (=)",
+			"notEquals": "is niet gelijk aan (≠)",
+			"greaterThan": "groter dan (>)",
+			"lessThan": "kleiner dan (<)",
+			"matchesPattern": "komt overeen met patroon (LIKE)"
+		},
+		"filterJson": {
+			"label": "Filter-JSON",
+			"parseError": "JSON-parsefout: {{message}}"
+		},
+		"propertyTypes": {
+			"text": "Tekst",
+			"number": "Getal",
+			"bool": "Booleaans",
+			"color": "Kleur",
+			"expression": "Expressie"
+		},
+		"rulesetList": {
+			"open": "Openen",
+			"clone": "Klonen",
+			"delete": "Verwijderen",
+			"cloneFailed": "Klonen mislukt: {{message}}",
+			"deleteFailed": "Verwijderen mislukt: {{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "Nieuwe regel met vooraf ingesteld filter toegevoegd. Filtereditor geopend."
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}: {{degrees}} graden",
+			"turnKeys": {
+				"ahead": "alt+shift+pijl omhoog",
+				"left": "Alt+Shift+Pijl links",
+				"right": "Alt+Shift+Pijl rechts"
+			},
+			"routeTurnPrompt": "Scherpe bocht gedetecteerd. Druk op {{key}} om door te gaan.",
+			"wrongTurn": "Deze bocht gaat {{direction}}. Druk op {{key}} om door te gaan.",
+			"routeFallback": "de route",
+			"continuingDirection": "Doorgaan {{direction}} langs {{routeName}}.",
+			"noLeftTurn": "Linksaf slaan is niet nodig.",
+			"noRightTurn": "Rechtsaf slaan is niet nodig.",
+			"continuingOnRoad": "Rechtdoor op de huidige weg."
+		},
+		"keymapCommands": {
+			"up": "Vooruit bewegen starten",
+			"up_release": "Vooruit bewegen stoppen",
+			"down": "Achteruit bewegen starten",
+			"down_release": "Achteruit bewegen stoppen",
+			"left": "Naar links bewegen of draaien starten",
+			"left_release": "Naar links bewegen of draaien stoppen",
+			"right": "Naar rechts bewegen of draaien starten",
+			"right_release": "Naar rechts bewegen of draaien stoppen",
+			"turnOrStrafeLeft": "In rasterweergave naar links draaien. In eerstepersoonsweergave zijwaarts naar links bewegen starten",
+			"turnOrStrafeRight": "In rasterweergave naar rechts draaien. In eerstepersoonsweergave zijwaarts naar rechts bewegen starten",
+			"strafeLeft_release": "Zijwaarts naar links bewegen stoppen",
+			"strafeRight_release": "Zijwaarts naar rechts bewegen stoppen",
+			"focusNextRouteFeature": "Naar het volgende routeobject gaan",
+			"resetDemo": "Demo opnieuw instellen",
+			"replayOrientationBriefing": "Speelt de volledige oriëntatiebeschrijving met kaarttype, afmetingen, beginpositie en kijkrichting opnieuw af"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "Ja",
+			"no": "Nee"
+		},
+		"rulesetHeaders": {
+			"name": "Naam",
+			"slug": "Slug",
+			"id": "ID",
+			"ownerOrg": "Eigenaarorganisatie",
+			"orgFallback": "Organisatie #{{id}}",
+			"visibility": "Zichtbaarheid",
+			"updated": "Bijgewerkt",
+			"actions": "Acties"
+		},
+		"featureDebug": {
+			"unknown": "Onbekend",
+			"id": "ID",
+			"name": "Naam",
+			"ruleType": "Regeltype",
+			"geometry": "Geometrie",
+			"level": "Niveau",
+			"displayable": "Weergeefbaar",
+			"hasAudio": "Audio beschikbaar",
+			"sourceName": "Bronnaam",
+			"exportCsv": "CSV exporteren",
+			"summary": "{{featureCount}} objecten · {{columnCount}} kolommen · Selecteer een object om erheen te navigeren"
+		},
+		"filterEditor": {
+			"filterTabs": "Tabblad filtereditor",
+			"expressionTabs": "Tabblad expressie-editor",
+			"filterInvalid": "Filter is ongeldig",
+			"expressionInvalid": "Expressie is ongeldig",
+			"editFilter": "Filter bewerken —",
+			"editExpression": "Expressie output.{{field}} bewerken —",
+			"visual": "Visueel",
+			"pickFromDataset": "Kiezen uit dataset",
+			"save": "Opslaan",
+			"cancel": "Annuleren"
+		},
+		"polygonErrors": {
+			"invalidJson": "Ongeldige JSON",
+			"emptyCollection": "De FeatureCollection bevat geen objecten",
+			"expectedPolygon": "Een GeoJSON Polygon, Feature of FeatureCollection werd verwacht ({{type}} ontvangen)",
+			"geometryMustBePolygon": "De geometrie moet een Polygon zijn",
+			"minimumPositions": "De Polygon-ring moet minstens 4 posities bevatten",
+			"ringMustClose": "De Polygon-ring moet gesloten zijn",
+			"hint": "Plak een GeoJSON Polygon, Feature of FeatureCollection."
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "Naam is verplicht",
+			"latitudeRequired": "Breedtegraad is verplicht",
+			"latitudeRange": "De breedtegraad moet tussen -90 en 90 liggen",
+			"longitudeRequired": "Lengtegraad is verplicht",
+			"longitudeRange": "De lengtegraad moet tussen -180 en 180 liggen",
+			"zoomRequired": "Zoomniveau is verplicht",
+			"sourceNameRequired": "Bronnaam is verplicht",
+			"sourceTypeRequired": "Brontype is verplicht",
+			"urlRequired": "URL is verplicht"
+		},
+		"previewFixtures": {
+			"primaryRoad": "Hoofdweg",
+			"secondaryRoad": "Secundaire weg",
+			"pedestrianCrossing": "Voetgangersoversteekplaats",
+			"building": "Gebouw",
+			"park": "Park"
+		},
+		"movementTiers": {
+			"0": "Interieur / detail",
+			"1": "Kamer / gebouw",
+			"2": "Blok / buurt",
+			"3": "Stad / regio",
+			"4": "Land / continent"
+		},
+		"route": {
+			"destination": "bestemming",
+			"finalStep": "{{step}}. Ga {{distance}} meter richting {{direction}} naar {{destination}}."
+		},
+		"mapPage": {
+			"saveErrorGeneric": "De kaartdefinitie kon niet worden opgeslagen.",
+			"visibilityLabel": "Zichtbaarheid",
+			"savingButton": "Opslaan...",
+			"saveDefinitionButton": "Opslaan als kaartdefinitie",
+			"saveErrorPrefix": "De kaartdefinitie kon niet worden opgeslagen:",
+			"updateFailed": "De kaartdefinitie kon niet worden bijgewerkt",
+			"createFailed": "De kaartdefinitie kon niet worden gemaakt",
+			"sourcePreview": "Bronvoorbeeld"
+		},
+		"rulesPage": {
+			"rulesetFallback": "Regelset"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "Audiom instellen",
+		"stepAnnouncement": "Stap {{current}} van {{total}}, {{title}}",
+		"nextButton": "Volgende",
+		"backButton": "Vorige",
+		"finishButton": "Voltooien",
+		"cancelButton": "Annuleren",
+		"openButton": "Audiom instellen…",
+		"prompt": {
+			"heading": "Stel Audiom in zoals u het nodig hebt",
+			"description": "Beantwoord één vraag over hoe u leest en navigeert, en Audiom stelt zichzelf daarop in. Het duurt ongeveer een minuut en u kunt alles later aanpassen.",
+			"returningHeading": "Aanpassen hoe Audiom voor u werkt",
+			"returningDescription": "Audiom is al voor u ingesteld. U kunt de wizard altijd opnieuw starten om aan te passen hoe het leest en navigeert — uw huidige instellingen blijven staan tot u klaar bent.",
+			"rerunButton": "Installatiewizard opnieuw starten…"
+		},
+		"completion": {
+			"title": "Alles is ingesteld",
+			"thanks": "Audiom is nu ingesteld op de manier waarop u leest en navigeert. Uw instellingen zijn opgeslagen.",
+			"reopen": "U kunt dit altijd aanpassen: druk op Control plus komma, of kies Instellingen in het hoofdmenu.",
+			"rerun": "U kunt deze wizard ook opnieuw starten via het hoofdmenu.",
+			"tutorialButton": "Interactieve tutorial starten",
+			"closeButton": "Sluiten"
+		},
+		"audienceStep": {
+			"title": "Hoe gebruikt u Audiom?",
+			"description": "Uw antwoord stemt Audiom op u af. U kunt alles later aanpassen via het hoofdmenu.",
+			"types": {
+				"screenReader": {
+					"label": "Ik gebruik een schermlezer",
+					"description": "Kies dit of u nu wel of geen brailleleesregel gebruikt, zolang u geluid wilt. Audiom stuurt wat het zegt naar uw schermlezer, en u kunt de geluiden aanpassen."
+				},
+				"braille": {
+					"label": "Ik gebruik een brailleleesregel en wil geen geluid",
+					"description": "Audiom stuurt wat het zegt naar uw schermlezer en zet alle geluiden op stil."
+				},
+				"lowVision": {
+					"label": "Ik ben slechtziend",
+					"description": "Audiom spreekt met zijn eigen stem, en u kunt aanpassen hoe de kaart eruitziet."
+				},
+				"sighted": {
+					"label": "Ik ben ziend",
+					"description": "Audiom spreekt met zijn eigen stem en behoudt zijn gebruikelijke uiterlijk."
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "Spraak, geluid en verplaatsing",
+				"braille": "Verplaatsing",
+				"lowVision": "Hoe de kaart eruitziet",
+				"sighted": "Instellingen"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "Berichtengeschiedenis tonen",
+			"previewVoice": "Deze stem beluisteren",
+			"voiceSample": "Zo gaat Audiom klinken.",
+			"descriptions": {
+				"showSpeechLog": "Toont een doorlopend logboek van alles wat Audiom heeft gezegd, zodat u gemiste berichten kunt teruglezen.",
+				"volumes": "Hoe luid elk soort geluid is. Globaal omvat alles; de rest is spraak, interfacegeluiden, achtergrondsfeer en objecten die u tegenkomt.",
+				"ttsConfig": "De stem die Audiom gebruikt wanneer het zelf spreekt in plaats van via uw schermlezer.",
+				"sonarConfig": "Hoeveel stappen ver de sonar, in te schakelen met Shift plus E, naar objecten zoekt. Bij 10 meldt hij objecten tot 10 stappen van u vandaan.",
+				"interactionParadigm": "Hoe verplaatsen werkt en wat Audiom u onderweg vertelt.",
+				"movementConfig": "Of afstanden in meters of in voet worden aangekondigd.",
+				"turnAngle": "Hoe ver u draait wanneer u in de eerstepersoonsmodus op de pijl naar links of rechts drukt.",
+				"popupDisplayType": "Of objectinformatie in een pop-up of in een tooltip verschijnt.",
+				"visualStyles": "Hoe dik lijnen en randen worden getekend en hoe dekkend gevulde gebieden zijn.",
+				"vectorStyleMode": "Of objecten worden onderscheiden op kleur, op patroon, of op beide.",
+				"highlightFilteredFeatures": "Markeert objecten die aan uw huidige filter voldoen.",
+				"textSpacingEnabled": "Vergroot de ruimte tussen letters, woorden en regels zodat tekst makkelijker leesbaar is."
+			},
+			"vectorStyleMode": "Hoe objecten worden onderscheiden",
+			"styleColors": "Kleuren",
+			"stylePatterns": "Patronen",
+			"styleBoth": "Kleuren en patronen",
+			"styleNone": "Geen van beide"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "Zoom in om objecten in het zichtbare kaartgebied te laden.",
+		"noLoadedFeatures": "Geen geladen kaartobjecten in de buurt",
+		"loading": "De omgeving wordt geladen voor {{name}}. U kunt blijven bewegen.",
+		"loaded": "Gegevens uit de omgeving zijn geladen voor {{name}}.",
+		"failed": "De omgeving kon niet volledig worden geladen voor {{name}}.",
+		"esriKeyMissing": "{{name}} kan niet worden geladen, omdat deze site geen Esri-API-sleutel heeft.",
+		"not-loaded": "De omgeving om u heen is nog niet doorzocht voor {{name}}.",
+		"loadedOnly": "Zoeken en exporteren omvatten alleen de gegevens die momenteel geladen zijn.",
+		"trackingUnloaded": "Volgen van {{name}} gestopt omdat het buiten het geladen gebied ligt."
+	},
+	"sheetJoin": {
+		"targetRefused": "De kolommen van {{sheet}} konden niet worden toegevoegd: een laag van {{target}} kan geen spreadsheetkolommen bevatten.",
+		"joinAgainFailed": "De kolommen van het blad konden niet worden gewijzigd. Probeer de schakelaar opnieuw.",
+		"unmatchedRows": "{{count}} rijen in {{sheet}} komen met geen enkele vorm overeen. Voorbeelden: {{examples}}.",
+		"featuresWithoutData": "{{count}} vormen hebben geen rij in {{sheet}}.",
+		"conflicts": "{{sheet}}: deze kolommen hielden de eigen waarde van de vorm, omdat de naam al in gebruik was: {{columns}}.",
+		"blankKeys": "{{count}} vormen hebben een lege sleutel, dus {{sheet}} kan ze niet koppelen.",
+		"leadingZeroHint": "Nog {{count}} rijen van {{sheet}} zouden overeenkomen als voorloopnullen werden genegeerd. Controleer of het blad zijn voorloopnullen behoudt.",
+		"joinFailed": "De kolommen van {{sheet}} konden niet worden toegevoegd: {{message}}",
+		"readFailed": "{{sheet}} kon hier niet worden gelezen. De site staat andere websites misschien niet toe het te lezen, of hij is offline.",
+		"targetMissing": "{{sheet}} koppelt aan een laag die niet in deze kaart staat, dus de kolommen worden niet toegevoegd.",
+		"urlSwitchFailed": "De link zet {{sheet}} aan of uit, maar de laag kon niet opnieuw worden geladen. De laag toont de opgeslagen instelling. Gebruik de schakelaar om het opnieuw te proberen.",
+		"sheetBlankKeys": "{{count}} rijen in {{sheet}} hebben een lege sleutel en zijn overgeslagen.",
+		"duplicateKeys": "{{count}} rijen in {{sheet}} herhalen een eerdere sleutel. Alleen de eerste rij van elke sleutel wordt gebruikt. Voorbeelden: {{examples}}. Behoud één rij per sleutel; filter zo nodig de waarnemingen."
+	},
+	"geoMapTag": {
+		"map": "Kaart",
+		"untitledMap": "Naamloze kaart"
+	},
+	"mapExport": {
+		"character": "Personage tonen",
+		"images": "Afbeeldingen",
+		"geodata": "Geografische gegevens",
+		"documents": "Documenten en afdrukken",
+		"editorOpen": "Kaart openen in editor",
+		"editorOpenError": "De kaart kon niet in de editor worden geopend. Sta nieuwe tabbladen toe en probeer opnieuw.",
+		"editorHelp": "Exporteer zichtbare lagen met hun huidige volgorde en stijl. SVG behoudt bewerkbare vormen en een apart data-*-attribuut per eigenschap. Selectiegrenzen snijden de tekening bij; geografische formaten behouden volledige overlappende objecten.",
+		"editorGeographic": "Deze kaart heeft een geografische referentie. KML en KMZ behouden de lengte- en breedtegraden.",
+		"editorLocal": "Deze plattegrond gebruikt lokale coördinaten zonder bevestigde geografische referentie. KML en KMZ zijn niet beschikbaar.",
+		"format": "Formaat",
+		"area": "Gebied",
+		"selectionBounds": "Grenzen van geselecteerde objecten",
+		"includeLabels": "Objectnamen opnemen",
+		"includeImages": "Zichtbare bronafbeelding en overlappende afbeeldingen opnemen",
+		"close": "Sluiten",
+		"svg": "SVG Exporteren",
+		"png": "PNG Exporteren",
+		"jpeg": "JPEG Exporteren",
+		"webp": "WebP Exporteren",
+		"kml": "KML Exporteren",
+		"kmz": "KMZ Exporteren",
+		"vectorHelp": "SVG is een bewerkbare vectortekening van kaartobjecten en labels met objecteigenschappen. De achtergrondkaart wordt weggelaten en de stijl vereenvoudigd. PNG, JPEG, WebP en PDF behouden de weergegeven vormgeving.",
+		"geographicHelp": "KML en KMZ behouden geografische objecten en eigenschappen. Ze vereisen een kaart met geografische referentie; KMZ is gecomprimeerde KML.",
+		"title": "Kaart exporteren",
+		"description": "Exporteer de huidige lagen, filters en verdieping. Standaard is de hele kaart geselecteerd.",
+		"drawingHelp": "Open de tekengereedschappen, kies het rechthoekgereedschap en plaats twee tegenoverliggende hoeken. Keer hier terug en kies de tekengrenzen. GeoJSON bevat volledige objecten die het gebied raken.",
+		"entire": "Hele kaart",
+		"drawing": "Tekengrenzen",
+		"draw": "Tekengereedschappen openen",
+		"cursor": "Personage tonen",
+		"geojson": "GeoJSON exporteren",
+		"pdf": "PDF exporteren (kaartafbeelding)",
+		"print": "Kaart afdrukken",
+		"preparing": "Kaart voorbereiden…",
+		"ready": "Kaartexport gereed.",
+		"error": "De kaart kon niet worden geëxporteerd. Controleer of kaartafbeeldingen zijn geladen en pop-ups zijn toegestaan en probeer het opnieuw."
+	}
+}

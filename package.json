@@ -1,0 +1,17 @@
+{
+	"name": "audiom-matlab-generate",
+	"private": true,
+	"description": "Pins the Audiom packages the MATLAB toolbox is generated from. npm run generate rewrites the generated classes in toolbox/+audiom/, tests/ContractExamplesTest.m and toolbox/sdk/. npm test tests toolbox/sdk/matlab.html in a browser.",
+	"type": "module",
+	"scripts": {
+		"generate": "node scripts/generate.mjs",
+		"test": "node --test tests/page/matlab-page.test.mjs"
+	},
+	"dependencies": {
+		"playwright": "1.65.1"
+	},
+	"devDependencies": {
+		"@xrnavigation/audiom-runtime": "0.3.9",
+		"@xrnavigation/audiom-sdk": "0.3.9"
+	}
+}

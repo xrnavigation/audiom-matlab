@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Audiom contract demo</title>
+	</head>
+	<body>
+		<h1>Audiom contract demo</h1>
+		<p>
+			This page is plain HTML. It hosts Audiom through the runtime contract: it
+			sends the map's records and rules as messages, and answers the events the
+			runtime sends back.
+		</p>
+		<h2>Host page state</h2>
+		<p id="host-status" role="status">Loading the runtime.</p>
+		<p id="host-avatar"></p>
+		<p>
+			<button id="host-step" type="button">Host: step the avatar north</button>
+			<button id="host-focus" type="button">Host: focus the audio map</button>
+			<button id="host-sound" type="button">Host: turn on sound</button>
+		</p>
+		<h2>Audio map</h2>
+		<div id="audiom" style="height: 480px"></div>
+		<h2>Calls to the runtime and their answers</h2>
+		<ol id="host-calls"></ol>
+		<h2>Events from the runtime</h2>
+		<ol id="host-events"></ol>
+		<script type="module">
+			import { CONTRACT_VERSION, createInProcessRuntime } from './audiom.js';
+			// The records and rules this host sends; read them there.
+			import { center, rules, source } from './demo-park.js';
+
+			const show = (id, text) => {
+				document.getElementById(id).textContent = text;
+			};
+			const fail = (error) =>
+				show('host-status', `Runtime failed: ${error.code ?? 'error'}: ${error.message}`);
+			const log = (id, name, payload) => {
+				const item = document.createElement('li');
+				item.textContent = `${name}: ${JSON.stringify(payload)}`;
+				document.getElementById(id).append(item);
+			};
+
+			// Every call and every answer travels in this envelope. The sequence only goes up.
+			const sessionId = 'contract-demo';
+			let sequence = 0;
+			const message = (payload) => ({
+				sessionId,
+				hostViewGeneration: 0,
+				sequence: sequence++,
+				payload,
+			});
+
+			// What this host does with each event, and the result it answers.
+			const applied = { status: 'applied' };
+			const answers = {
+				onAvatarChanged: ({ position }) => {
+					showAvatar(position).catch(fail);
+					return applied;
+				},
+				// Move your own map's camera to `center` here.
+				requestViewpoint: () => applied,
+				// The browser is holding sound back: offer a button that calls resumeAudio.
+				onActivationRequired: () => applied,
+				onRuntimeStatus: () => applied,
+				onRuntimeError: (error) => {
+					fail(error);
+					return applied;
+				},
+				onRuntimeErrorCleared: () => applied,
+				onFocusChanged: () => applied,
+				onFeatureEntered: () => applied,
+				onFeatureExited: () => applied,
+				// Add onStyleChanged only if you paint Audiom's colours, patterns and labels on
+				// your own map: with it, the viewer shows the controls for them.
+				// This page has no map of its own to focus, and keeps no selection.
+				requestHostFocus: () => ({ status: 'blocked' }),
+				requestSelection: () => ({ status: 'rejected', selectionRevision: 0 }),
+			};
+			const events = [];
+			const host = {};
+			for (const [event, answer] of Object.entries(answers))
+				host[event] = async ({ payload }) => {
+					events.push({ event, payload });
+					log('host-events', event, payload);
+					return message(answer(payload));
+				};
+
+			// Called for `url` and `managed` references. The rules pushed below never come here.
+			const resolveRules = async (rulesRef) => {
+				const url =
+					rulesRef.type === 'url'
+						? rulesRef.url
+						: `https://www.audiom.net/rules/id/${rulesRef.id}.json`;
+				const response = await fetch(url);
+				if (!response.ok) throw new Error(`No rules at ${url}`);
+				return response.json();
+			};
+
+			const runtime = createInProcessRuntime(
+				{
+					sessionId,
+					container: document.getElementById('audiom'),
+					options: {
+						assetBase: new URL('.', import.meta.url).href,
+						hideWelcome: true,
+						locales: ['en', 'de'],
+						customStepSize: 5,
+					},
+					resolveRules,
+					start: center,
+				},
+				host,
+			);
+
+			const calls = [];
+			const call = async (method, payload) => {
+				const answer = await runtime[method](message(payload));
+				calls.push({ method, payload: answer.payload });
+				log('host-calls', method, answer.payload);
+				return answer.payload;
+			};
+
+			const showAvatar = async (position) => {
+				const { features } = await call('describePoint', { position });
+				const inside = features.map((feature) => feature.name).join(', ');
+				show(
+					'host-avatar',
+					`Avatar at ${position[0].toFixed(5)}, ${position[1].toFixed(5)}. Inside: ${inside || 'nothing'}.`,
+				);
+			};
+
+			const stepNorth = () =>
+				call('moveAvatar', { move: { type: 'step', direction: 'up' } });
+
+			window.audiomContractDemo = { call, calls, events };
+			try {
+				await call('hello', {
+					product: 'Contract demo',
+					version: '1.0',
+					// The contract version your host is written for; this page ships with its runtime.
+					contractVersion: CONTRACT_VERSION,
+					capabilities: [],
+				});
+				await call('setRules', { name: 'demo-park', rules });
+				await call('replaceSources', { snapshot: { sources: [source] }, stateRevision: 1 });
+				await stepNorth();
+				for (const [id, action] of [
+					['host-step', stepNorth],
+					['host-focus', () => call('focusRuntime', { target: 'map' })],
+					['host-sound', () => call('resumeAudio', {})],
+				])
+					document
+						.getElementById(id)
+						.addEventListener('click', () => action().catch(fail));
+				show('host-status', 'Runtime ready.');
+			} catch (error) {
+				fail(error);
+				throw error;
+			}
+		</script>
+	</body>
+</html>

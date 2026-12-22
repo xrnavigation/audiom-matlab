@@ -1,0 +1,1444 @@
+{
+	"lazyLayers": {
+		"loading": "正在加载{{name}}。",
+		"loaded": "已加载{{name}}。",
+		"failed": "无法加载{{name}}。请重试。",
+		"status": {
+			"not-loaded": "未加载",
+			"loading": "加载中",
+			"loaded": "已加载",
+			"failed": "失败"
+		},
+		"retry": "重试"
+	},
+	"audio": {
+		"synthesizerLoadError": "无法加载合成器。请重试。"
+	},
+	"avatar": {
+		"emptySpace": "空白区域",
+		"nothingAround": "周围什么都没有",
+		"errors": {
+			"turningDisabled": "转向当前已禁用。{{reason}}",
+			"movementDisabled": "移动当前已禁用。{{reason}}",
+			"unprojectableMove": "无法完成该移动，因为此位置超出了地图可以投影的区域。您没有被移动。"
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "已选择：{{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "活动筛选器",
+			"uncategorizedLabel": "未分类",
+			"searchLabel": "搜索对象类型",
+			"searchPrompt": "输入以搜索对象类型...",
+			"noResults": "未找到结果。"
+		}
+	},
+	"instructions": {
+		"configurePrompt": "初次使用 Audiom？根据您的阅读和导航方式进行设置。",
+		"buttonLabel": "使用说明",
+		"disclosureAriaLabel": "使用说明",
+		"step1": {
+			"reviewCommands": "如果您有视力，可以像使用其他地图一样浏览（点击或轻触地点以了解更多信息）。您也可以按\"启用声音并跳转到地图\"来启动音频地图。要查看音频地图命令列表，请按下方的\"命令列表\"按钮。",
+			"commandsButton": "命令列表"
+		},
+		"step2": {
+			"checkHeadphones": "播放此短音频片段，确保您的耳机连接正确。"
+		},
+		"step3": {
+			"useAudioMap": "音频地图需要获得焦点才能执行命令。点击地图外部（例如语音日志）会将焦点移离音频地图。如果发生这种情况，请再次按“启用声音并跳转到地图”按钮。如果使用屏幕阅读器，请按反斜杠键以使用您自己的屏幕阅读器。按方向键移动。如果顶部功能键（如 F2）不起作用，请按地图下方的“打开命令菜单”并选择命令。",
+			"touchInstructions": "触摸屏说明：可通过按屏幕上的按钮在触摸屏设备上使用地图。按一次方向按钮移动一步（使用屏幕阅读器时双击），长按任意方向按钮可持续朝该方向移动。按\"菜单\"查看完整命令列表，按\"输入命令\"以文字方式输入特定按键命令。",
+			"jumpButton": "启用声音并跳转到地图"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "获取坐标",
+			"openCoordinateDialog": "前往对话框",
+			"announceExternalCoordinates": "获取经纬度",
+			"activateFirstPersonView": "第一人称视角",
+			"activateGridView": "网格视图",
+			"largerStep": "增大步长",
+			"smallerStep": "减小步长",
+			"increaseStepSpeed": "加快步速",
+			"decreaseStepSpeed": "减慢步速",
+			"snapTurnLeft": "快速左转",
+			"snapTurnRight": "快速右转",
+			"turnLeft": "左转",
+			"turnRight": "右转",
+			"strafeLeft": "向左侧移",
+			"strafeRight": "向右侧移",
+			"encounterVolumeUp": "提高遭遇音量",
+			"encounterVolumeDown": "降低遭遇音量",
+			"announceOrientation": "获取方向",
+			"openOrientationDialog": "设置朝向",
+			"recall": "返回",
+			"rotate180": "旋转 180 度",
+			"nextForward": "前方下一个",
+			"nextRight": "右侧下一个",
+			"nextLeft": "左侧下一个",
+			"nextBackward": "后方下一个",
+			"tierUp": "下一移动级别",
+			"tierDown": "上一移动级别",
+			"toggleUnits": "切换单位",
+			"bumpedInto": "碰到了 {{name}}",
+			"blockedByBorder": "被边界阻挡",
+			"recalling": "正在返回...",
+			"gridMovementNotSupported": "跟随道路时当前不支持网格移动，请先禁用道路跟随。",
+			"gridModeActive": "网格模式",
+			"firstPersonModeActive": "第一人称模式",
+			"stepSizeSet": "每步 {{distance}}",
+			"openingStepMoved": "以每步 {{distance}} 打开；此地图在 {{authored}} 时听不到任何内容。",
+			"layerHiddenBelow": "{{name}} 在每步 {{max}} 或更小时可用。",
+			"layerHiddenAbove": "{{name}} 在每步 {{min}} 或更大时可用。",
+			"layerHiddenBetween": "每步在 {{min}} 和 {{max}} 之间时，{{name}} 可用。",
+			"layerBack": "{{name}} 已恢复。",
+			"smallestStepReached": "已达到最小步长，每步 {{distance}}。按 ctrl+减号可切换到更小级别。",
+			"largestStepReached": "已达到最大步长，每步 {{distance}}。按 ctrl+加号可切换到更大级别。",
+			"cannotGoFaster": "无法再加快。",
+			"stepSpeedSet": "每步 {{speed}} 秒。",
+			"cannotGoSlower": "无法再减慢。",
+			"encounterVolumeSet": "遭遇音量已设为 {{volume}}%",
+			"noObjectInDirection": "该方向没有对象",
+			"locationWithCoords": "{{location}}：东 {{x}}，北 {{y}}",
+			"enteringFeatures": "进入 {{features}}。",
+			"leavingFeatures": "离开 {{features}}。",
+			"coordinatesReport": "东 {{x}}，北 {{y}}",
+			"noLatLonAssociated": "此位置没有关联的经纬度",
+			"latLonReport": "{{lat}} 纬度，{{long}} 经度",
+			"orientationReport": "{{direction}}：{{degrees}} 度",
+			"jumped": "向 {{direction}} 跳跃了 {{distance}}，到达 {{destination}}",
+			"tierChanged": "{{tier}} 级：每步 {{distance}}",
+			"largestTierReached": "已达到最大移动级别",
+			"smallestTierReached": "已达到最小移动级别",
+			"unitsChanged": "单位已更改为 {{units}}：每步 {{distance}}",
+			"units": {
+				"inch_one": "{{value}} 英寸",
+				"inch_other": "{{value}} 英寸",
+				"foot_one": "{{value}} 英尺",
+				"foot_other": "{{value}} 英尺",
+				"mile_one": "{{value}} 英里",
+				"mile_other": "{{value}} 英里",
+				"centimeter_one": "{{value}} 厘米",
+				"centimeter_other": "{{value}} 厘米",
+				"meter_one": "{{value}} 米",
+				"meter_other": "{{value}} 米",
+				"kilometer_one": "{{value}} 千米",
+				"kilometer_other": "{{value}} 千米"
+			},
+			"unitSystem": {
+				"metric": "公制",
+				"imperial": "英制"
+			}
+		},
+		"data": {
+			"openDataGrid": "打开数据表格",
+			"reportSort": "获取排序",
+			"playContextCue": "播放场景提示音",
+			"speakContextCue": "朗读场景提示",
+			"noDataToDisplay": "没有可显示的数据",
+			"openingDataView": "正在打开数据视图",
+			"closingDataView": "正在关闭数据视图",
+			"tableFilterActive": "表格筛选仍然生效。匹配的行数：{{count}}。",
+			"viewingByStatistic": "当前按 {{statistic}} 查看。{{description}}",
+			"inFirstPersonView": "在第一人称视角中",
+			"inGridView": "在网格视图中",
+			"reportSortComplete": "{{message}}（{{interaction}}）",
+			"contextCueReport": "最小值：{{min}}，当前值：{{current}}，最大值：{{max}}",
+			"instrumentChanged": "乐器已更改为 {{instrument}}"
+		},
+		"sonar": {
+			"toggleSonar": "切换声呐",
+			"sonarScanDistanceUp": "增加声呐范围",
+			"sonarScanDistanceDown": "减小声呐范围",
+			"sonarEnabled": "声呐已启用",
+			"sonarDisabled": "声呐已禁用",
+			"scanDistanceSet": "声呐范围：{{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "跳转到 GPS 位置",
+			"enableGeolocation": "启用地理定位",
+			"outsideMapBounds": "您在此地图的范围之外。",
+			"permissionDenied": "未获得权限，无法将您的当前位置添加到地图。",
+			"unavailable": "地理定位当前不可用，请稍后重试。",
+			"genericError": "无法获取地理位置。",
+			"compassPermissionDenied": "未获得指南针权限。GPS 跟踪仍在继续，但您的朝向不会跟随设备。",
+			"compassUnavailable": "指南针不可用。GPS 跟踪仍在继续，但您的朝向不会跟随设备。"
+		},
+		"command": {
+			"openFeaturePicker": "功能菜单",
+			"openNearbyFeaturePicker": "附近的功能",
+			"toggleBeacon": "切换信标",
+			"reviewRoute": "查看路线",
+			"focusNextRouteFeature": "前往下一个路线步骤",
+			"onFinalRouteStep": "您已处于路线的最后一步。",
+			"toggleSpeech": "切换屏幕阅读器/语音合成",
+			"stopSpeech": "停止朗读",
+			"openSettings": "设置",
+			"openFeatureCard": "打开功能卡",
+			"selectForHost": "在宿主应用中选择",
+			"selectForHostNoHost": "没有可供选择的宿主应用",
+			"selectForHostNothing": "此处没有可在宿主应用中选择的内容",
+			"selectForHostFailed": "宿主应用未响应该选择",
+			"noFeaturesAvailable": "没有可用的功能。",
+			"noDestinationSet": "未设置目的地。",
+			"beaconEnabled": "信标已启用，正在追踪 {{name}}",
+			"beaconDisabled": "信标已禁用",
+			"arrivedAtDestination": "您已到达目的地。",
+			"notOnRoute": "您不在路线上。",
+			"toggleFullscreen": "切换整个页面的全屏模式",
+			"fullscreenEntered": "已进入全屏模式",
+			"fullscreenExited": "已退出全屏模式",
+			"fullscreenNotAvailable": "全屏不可用"
+		},
+		"help": {
+			"keyboardHelp": "键盘帮助",
+			"speakerTest": "扬声器测试",
+			"openingKeyboardHelp": "教程与键盘帮助"
+		},
+		"navigation": {
+			"nearbyScan": "扫描",
+			"orientFeatureSelection": "朝向功能",
+			"announceLineDirectionality": "播报线段方向性",
+			"followRoad": "跟随道路",
+			"followRoadLeft": "跟随左侧道路",
+			"followRoadRight": "跟随右侧道路",
+			"followRoadAhead": "跟随前方道路",
+			"aroundMe": "播报周围环境",
+			"announceDirections": "播报方向",
+			"changeBuildingLevel": "更改楼层",
+			"showLayerSelector": "显示图层选择器",
+			"toggleBorderMode": "边界模式",
+			"filtersUpdated": "筛选器已更新",
+			"destinationFilteredOut": "由于目的地已被筛选掉，方向不再可用。",
+			"landmarkNotFound": "未找到地标 {{landmark}}",
+			"landmarkSet": "地标 {{landmark}} 已设置在 {{position}}",
+			"mapHasOneLevel": "地图仅有一个楼层。",
+			"mapHasOneSource": "地图仅有一个数据源。",
+			"jumpToLandmarkLabel": "跳转到地标 {{index}}",
+			"setLandmarkLabel": "设置地标 {{index}}",
+			"turningLeftOnto": "左转进入 {{name}}",
+			"turningRightOnto": "右转进入 {{name}}",
+			"continuingStraightOnto": "直行进入 {{name}}",
+			"orientToFeatureTitle": "朝向功能",
+			"noSurroundingFeatures": "周围没有功能。",
+			"noLineFeatures": "您当前位置没有线段功能。",
+			"selectLineForDirectionality": "选择一条线以获取方向性",
+			"cannotOrientToPoint": "无法朝向点类型的 {{name}}。",
+			"orientingToDirection": "正在朝向 {{direction}}",
+			"borderModeOff": "边界模式已关闭",
+			"borderModeOn": "{{name}} 的边界模式已开启",
+			"selectBorderModeObjectTitle": "选择边界模式对象",
+			"noSurroundingObjects": "周围没有对象。",
+			"noDirectionsSet": "未设置方向，请先从菜单中获取到某个项目的方向。"
+		},
+		"shapeCreation": {
+			"dropPoint": "放置点",
+			"deleteUserObject": "删除对象",
+			"onCompoundMenu": "复合菜单",
+			"switchView": "切换视图",
+			"saveCustomLayer": "保存自定义图层",
+			"onBuildShape": "开始构建形状",
+			"saveMapWithAnnouncement": "保存地图",
+			"compoundMenuNotAvailable": "复合菜单不可用，请从构建菜单中创建复合形状。",
+			"nowCreatingShape": "正在创建形状。按 Shift+D 放置点",
+			"creatingCompoundShape": "正在创建复合形状。创建新形状后选择保存复合形状以保存。",
+			"noPointsAdded": "未添加点",
+			"doneCreatingShape": "形状创建完成。",
+			"enterShapeDetails": "输入新 {{shapeType}} 的形状详情。",
+			"shapeCreated": "形状已创建。",
+			"notCreatingShape": "您当前未在创建形状。",
+			"stillCreatingShape": "保存已取消。仍在塑造形状。",
+			"compoundShapeNeedsPolygons": "复合中的每个形状必须至少有 3 个点。",
+			"pointAlreadyExists": "该处已有一个点",
+			"pointAdded": "点已添加。",
+			"pointRemoved": "点 {{point}} 已删除。",
+			"switchedToView": "已切换到 {{view}} 视图",
+			"statusNotBuilding": "未在构建形状",
+			"noObjectsInLayer": "此图层中没有对象。",
+			"enterLayerDetails": "输入图层详情",
+			"nothingToDelete": "没有可删除的内容。",
+			"savingMap": "正在保存地图...",
+			"mapSaved": "地图已保存！",
+			"mapSaveFailed": "保存地图失败。您的更改未保存。",
+			"layerCreated": "图层已创建",
+			"nothingToEdit": "这里没有要编辑的形状。",
+			"nowEditingShape": "现在正在编辑{{name}}。移动点并在完成后保存。",
+			"cannotEditShape": "该形状无法编辑。"
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "切换环境音效",
+			"ambientVolumeUp": "提高环境音量",
+			"ambientVolumeDown": "降低环境音量",
+			"playingAmbientSounds": "正在播放环境音效",
+			"stoppingAmbientSounds": "正在停止环境音效"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "多边形",
+		"LineString": "线段",
+		"Point": "点",
+		"Compound": "复合形状"
+	},
+	"distance": {
+		"meters_other": "{{count}} 米",
+		"unknown": "未知距离",
+		"description": {
+			"nearBy": "附近",
+			"farOff": "较远",
+			"veryFarOff": "很远"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}。",
+		"mapHeadingTyped": "{{type}}。",
+		"mapType": {
+			"standard": "出行地图",
+			"indoor": "室内地图",
+			"heatmap": "热力图"
+		},
+		"meters_one": "{{count}} 米",
+		"meters_other": "{{count}} 米",
+		"dimensions": "东西方向约 {{eastWest}}，南北方向约 {{northSouth}}。",
+		"positionWithContext": "您位于 {{context}}，面向 {{direction}}。",
+		"facingOnly": "您面向 {{direction}}。",
+		"featureCountLoaded_one": "已加载 {{count}} 个要素",
+		"featureCountLoaded_other": "已加载 {{count}} 个要素",
+		"featureCountWithStepSize": "{{features}}，每步 {{distance}}。",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} 个{{type}}",
+		"censusItem_other": "{{count}} 个{{type}}",
+		"censusOther_one": "{{count}} 个其他类型",
+		"censusOther_other": "{{count}} 个其他类型",
+		"pointsOfInterest": "兴趣点：{{list}}。",
+		"backgroundSummary": "主要为 {{list}}。",
+		"levels_one": "{{count}} 层。",
+		"levels_other": "{{count}} 层。",
+		"currentLevel": "当前位于 {{level}}。",
+		"heatmapContext_one": "显示 {{count}} 个区域的 {{statistic}}。",
+		"heatmapContext_other": "显示 {{count}} 个区域的 {{statistic}}。",
+		"landmarkBearing": "{{name}} 位于您的 {{direction}}。",
+		"landmarkBearingGrouped": "{{name}} 位于您的 {{list}}。"
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "正前方",
+			"aheadRight": "前方偏右",
+			"directlyRight": "正右方",
+			"behindRight": "后方偏右",
+			"directlyBehind": "正后方",
+			"behindLeft": "后方偏左",
+			"directlyLeft": "正左方",
+			"aheadLeft": "前方偏左",
+			"unknown": "未知方向"
+		},
+		"angles": {
+			"errorProcessing": "处理方向时出错",
+			"short": {
+				"here": "{{name}}（此处）",
+				"distanceAngle": "{{name}}（{{distance}} {{angle}}）"
+			},
+			"long": {
+				"here": "{{name}} 就在这里",
+				"distanceAnglePoint": "{{name}} 在 {{distance}} {{angle}}，最近边缘位于：{{point}}"
+			}
+		},
+		"cardinal": {
+			"north": "北",
+			"northeast": "东北",
+			"east": "东",
+			"southeast": "东南",
+			"south": "南",
+			"southwest": "西南",
+			"west": "西",
+			"northwest": "西北"
+		},
+		"sonar": {
+			"ahead": "前方",
+			"right": "右侧",
+			"behind": "后方",
+			"left": "左侧",
+			"unknown": "未知方向"
+		},
+		"steps": {
+			"rightHere": "{{name}} 就在这里。",
+			"prefix": "{{name}} 在",
+			"connector": "",
+			"and": "和",
+			"lateral_other": "{{count}} 步",
+			"forwardBackward_other": "{{count}} 步",
+			"right": "右",
+			"left": "左",
+			"up": "上",
+			"down": "下",
+			"unreachable": " 当前步长无法到达。",
+			"directionsReminder": " 按 D 获取最新方向。"
+		}
+	},
+	"feature": {
+		"unnamed": "未命名",
+		"selection": {
+			"notInMap": "{{name}}，已选中，不在音频地图中",
+			"accepted": "选择已更改",
+			"rejected": "选择未更改"
+		}
+	},
+	"level": {
+		"ground": "地面",
+		"underground_other": "地下 {{count}} 层",
+		"aboveGround": "第 {{floor}} 层"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "点已存在",
+			"pointDoesNotExist": "点不存在"
+		},
+		"pointLabel": "点 {{index}}",
+		"pointAdded": "点已添加。",
+		"rectangleCreated": "矩形已创建。",
+		"rectangleComplete": "长方形完成。从构建菜单中保存或取消它。",
+		"surfaceLabel": "表面",
+		"compound": {
+			"noShapeAdded": "未添加形状，请从构建菜单中添加形状。"
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "选择功能",
+		"noFeatures": "周围没有功能。",
+		"selected": "已选择 {{name}}"
+	},
+	"processLayers": {
+		"boundaryName": "地图边界",
+		"boundaryDescription": "地图边界"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "交叉口：使用 Alt 方向键选择分支。",
+			"sharpTurn": "检测到急转弯，请使用 Alt 方向键选择分支。",
+			"followingActive": "如需重新启用，请禁用道路跟随。"
+		},
+		"intersectionFound": "发现交叉口，请使用 Alt 左/右方向键选择分支。",
+		"nextPointAt": "下一个点位于：{{x}}，{{y}}",
+		"sharpTurnDetected": "检测到急转弯，请使用 Alt 方向键选择分支。",
+		"walkedOffLine": "走出了线段，正在退出。",
+		"routeConcluded": "路线已跟随到终点，正在退出跟随。",
+		"endOfRoad": "已到达道路尽头，停止跟随。",
+		"followingOff": "道路跟随已关闭。",
+		"noFollowableRoad": "无法跟随道路，当前位置未找到可跟随的道路。",
+		"switchedFollowing": "已切换到跟随 {{name}}",
+		"nowFollowing": "正在跟随 {{name}}",
+		"noValidDirection": "未找到道路跟随的有效方向，正在退出。",
+		"noValidTrackingPoint": "无法确定有效的追踪点，正在退出。",
+		"initialTrackingPoint": "初始追踪点：{{x}}，{{y}}",
+		"turningOnto": "转入 {{name}}",
+		"noLeftBranch": "没有可用的左侧分支。",
+		"noRightBranch": "没有可用的右侧分支。",
+		"alignedToPath": "已对齐路径，移动已启用。",
+		"leftRoadsFound": "找到左侧道路",
+		"noLeftRoads": "未找到左侧道路",
+		"rightRoadsFound": "找到右侧道路",
+		"noRightRoads": "未找到右侧道路",
+		"continuingAhead": "继续沿当前道路前行。",
+		"roadsAheadFound": "找到前方道路",
+		"noRoadsAhead": "未找到前方道路",
+		"chooseLineTitle": "选择要跟随的线路",
+		"sharpTurnPrompt": "道路向{{direction}}转弯。按 {{key}} 继续。",
+		"intersectionPrompt": "{{name}}。按 {{left}} 或 {{right}} 转弯，或按 {{ahead}} 继续。",
+		"noOtherRoadsHere": "此处没有其他道路。继续沿 {{name}} 前行。",
+		"notEnabled": "道路跟随未启用。",
+		"noTurnPending": "无需转弯。继续沿 {{name}} 行走。"
+	},
+	"sidebar": {
+		"backTo": "返回{{screen}}",
+		"ariaLabel": "侧边栏",
+		"toggleButtonHide": "隐藏菜单",
+		"toggleButtonShow": "显示菜单",
+		"filters": {
+			"modeScan": "仅菜单和扫描",
+			"modeGlobal": "整张地图",
+			"modeTactile": "仅触觉显示",
+			"filterModeLabel": "筛选模式",
+			"applyButton": "应用",
+			"cancelButton": "取消",
+			"dialogTitle": "筛选对象",
+			"selectAllLabel": "选择所有筛选器",
+			"dataSelectionAll": "{{column}} 的所有值",
+			"dataSelectionTitle": "数据选择",
+			"dataSelectionHelp": "选择要计入的表格行。地图会为整张地图重新汇总所选的行，因此数值、颜色、声音和数据表会一起变化。没有所选行的地点显示 0，没有所选行的点会从地图上消失。",
+			"dataSelectionNone": "请至少选择 {{column}} 的一个值。",
+			"dataSelectionApplying": "正在汇总所选的行。",
+			"dataSelectionApplied": "已应用数据选择。",
+			"dataSelectionFailed": "无法应用数据选择。"
+		},
+		"featureCards": {
+			"ariaLabel": "功能卡",
+			"showMore": "再显示 {{count}} 个（还有 {{remaining}} 个未显示）"
+		},
+		"featureCard": {
+			"ariaLabel": "功能卡",
+			"nameLabel": "名称：",
+			"otherProperties": "其他属性",
+			"noProperties": "没有可显示的属性。",
+			"showFullValue": "显示完整值",
+			"collapseValue": "收起值",
+			"errorDisplayingValue": "显示值时出错"
+		},
+		"settings": {
+			"audioSettingsTitle": "音频设置",
+			"visualSettingsTitle": "视觉设置",
+			"soundVolumesLegend": "音量",
+			"volumeGlobal": "全局",
+			"volumeTTS": "语音合成",
+			"volumeUI": "用户界面",
+			"volumeAmbient": "环境音",
+			"volumeEncounter": "遭遇音",
+			"voiceChanged": "语音已更改为 {{voiceName}}",
+			"chooseVoice": "选择语音",
+			"voiceSelectHint": "使用屏幕阅读器时，按 Alt+向下箭头查看选项",
+			"sonarSettingsLegend": "声呐设置",
+			"sonarScanDistanceLabel": "声呐范围（步数）",
+			"lineWidthLabel": "线宽",
+			"borderWidthLabel": "边框宽度",
+			"fillOpacityLabel": "填充不透明度",
+			"pixelsValue_other": "{{count}} 像素",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "在地图上高亮显示已筛选的功能"
+		},
+		"demo": {
+			"findLaserHarp": "您需要按 L 然后回车来找到激光竖琴，这不是正确的项目。",
+			"findNewOrleansMarriott": "您需要按 N 然后回车来找到新奥尔良万豪酒店，这不是正确的项目。"
+		},
+		"screens": {
+			"mainMenu": "主菜单",
+			"object": "对象",
+			"route": "路线",
+			"settings": "设置"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "启用声音并跳转到地图",
+		"skip": "跳转到地图"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "您的移动方式",
+			"grid": "网格：每次移动后都会播报您所在的位置",
+			"firstPerson": "第一人称：移动时播放声音，进入或离开要素时播报消息"
+		},
+		"other": "其他",
+		"heatmap": {
+			"title": "图例",
+			"showLayer": "显示 {{layer}}",
+			"openDataTable": "打开数据表",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": "，",
+			"altTerminator": "。",
+			"continuousColors": "连续颜色",
+			"continuousRange": "{{statistic}} 的连续色阶：从 {{minimum}} 到 {{maximum}}。",
+			"colorScale": "色阶",
+			"rangesMode": "分段",
+			"continuousMode": "连续",
+			"patternRanges": "图案区间"
+		},
+		"travel": {
+			"levelsTitle": "楼层",
+			"sourcesTitle": "数据源",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}，已选择",
+			"layerVisibleSpeech": "{{name}}，可见",
+			"layerHiddenSpeech": "{{name}}，已隐藏",
+			"unboundSource": "{{name}}，不在音频地图中"
+		},
+		"vectorStyle": {
+			"showIllustrated": "显示插图",
+			"showPatterns": "显示图案",
+			"showColors": "显示颜色",
+			"viewAll": "查看完整图例",
+			"fullTitle": "图例",
+			"fullDescription": "所有规则类型及其当前颜色和图案样式的完整列表。",
+			"back": "返回简洁图例",
+			"modeTogglesAria": "样式模式切换",
+			"modeTogglesDialogAria": "样式模式切换对话框",
+			"colors": {
+				"black": "黑色",
+				"white": "白色",
+				"gray": "灰色",
+				"red": "红色",
+				"orange": "橙色",
+				"yellow": "黄色",
+				"green": "绿色",
+				"cyan": "青色",
+				"blue": "蓝色",
+				"purple": "紫色",
+				"pink": "粉色",
+				"brown": "棕色"
+			},
+			"patterns": {
+				"dots": "点状图案",
+				"squares": "方格图案",
+				"grid": "网格图案",
+				"diagonal": "对角条纹图案",
+				"cross": "交叉线图案",
+				"chevron": "人字形图案",
+				"caret": "箭头形图案",
+				"horizontal": "横条纹图案",
+				"vertical": "竖条纹图案",
+				"ring": "圆环图案"
+			},
+			"items": {
+				"water": {
+					"label": "水域",
+					"description": "湖泊、河流及水相关单元"
+				},
+				"map_units": {
+					"label": "地图单元",
+					"description": "地质地图单元和地层"
+				},
+				"counties_territories": {
+					"label": "县/地区",
+					"description": "行政和条约边界"
+				},
+				"contacts_boundaries": {
+					"label": "接触/边界线",
+					"description": "边界和接触线"
+				},
+				"walkways": {
+					"label": "步行道",
+					"description": "走廊、通道和流通区域"
+				},
+				"doors_openings": {
+					"label": "门/出入口",
+					"description": "门、入口和出口"
+				},
+				"rooms_office": {
+					"label": "房间/办公室",
+					"description": "房间、办公室和封闭空间"
+				},
+				"amenities": {
+					"label": "设施",
+					"description": "卫生间、电梯、服务台及公共设施"
+				},
+				"green_areas": {
+					"label": "绿地",
+					"description": "公园、草坪、森林和休闲区域"
+				},
+				"road_network": {
+					"label": "道路网络",
+					"description": "道路、人行道、小径和路缘"
+				},
+				"buildings_poi": {
+					"label": "建筑/兴趣点",
+					"description": "建筑物、站点、场馆和设施"
+				}
+			}
+		},
+		"displayType": {
+			"title": "显示类型",
+			"popup": "弹出框",
+			"tooltip": "工具提示"
+		},
+		"soundSetting": {
+			"mute": "静音（{{label}}）",
+			"enable": "启用声音（{{label}}）"
+		},
+		"speechMode": {
+			"title": "语音模式",
+			"screenReader": "屏幕阅读器",
+			"tts": "语音合成"
+		},
+		"unitSystem": {
+			"title": "单位制",
+			"metric": "公制（米、千米）",
+			"imperial": "英制（英尺、英里）"
+		},
+		"turnAngle": {
+			"label": "转向角度",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "增加文字间距"
+		},
+		"borderWidth": {
+			"label": "边框宽度",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "统计指标"
+		},
+		"fillOpacity": {
+			"label": "填充不透明度",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "教程与键盘帮助",
+		"tutorialLink": "阅读教程（链接将在新窗口中打开）",
+		"stepSize": "当前步长为 {{distance}}"
+	},
+	"tactileInput": {
+		"dots": "点 {{dots}}",
+		"allSix": "所有六个点",
+		"then": "，然后 ",
+		"hint": "在 DOT Pad 上，按 {{keys}}。",
+		"menuHint": "在 DOT Pad 上，点 5 向下移动列表，点 2 向上移动，点 6 打开项目，字母跳转到下一个以该字母开头的项目。",
+		"movementHint": "在 DOT Pad 上，点 2 是上，点 5 是下，点 3 是左，点 6 是右。点 1-4 向前跳转到下一个地物，点 1-3 向左，点 4-6 向右。",
+		"welcome": "DOT Pad 已连接。该消息写在点阵区域上。点 5 转到下一页，点 2 转到上一页，点 3 关闭它。在地图上，点 2 向前移动，点 5 向后，点 3 向左，点 6 向右。按住一个键以继续移动。盲文字母运行命令：s 扫描，m 列出地物，o 面向当前地物。按所有六个点打开命令菜单。点 4-5-6 显示文本行上任何消息的下一部分，点 4-5 显示前一部分。按字母 h（点 1-2-5）查看完整的按键列表。",
+		"helpTitle": "DOT Pad 按键",
+		"dotsColumn": "点",
+		"actions": {
+			"panLeft": "将触觉显示向左平移",
+			"panRight": "将触觉显示向右平移",
+			"commandMenu": "打开命令菜单，或在打开一个菜单时关闭每个菜单",
+			"nextChunk": "在文本行上显示消息的下一部分",
+			"previousChunk": "在文本行上显示消息的前一部分",
+			"numberSign": "数字符号。按旁边的字母 a 到 j 跳转到书签 1 到 0",
+			"menuPrevious": "在菜单中，移动到前一项",
+			"menuNext": "在菜单中，移动到下一项",
+			"menuActivate": "在菜单中，打开焦点项",
+			"menuBack": "在菜单中，后退一级",
+			"menuCloseAll": "在菜单中，关闭每个菜单"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "按键",
+		"descriptionColumn": "描述",
+		"jumpBookmark": "跳到书签 1-0",
+		"setBookmark": "设置书签 1-0",
+		"keys": {
+			"Backslash": "反斜杠",
+			"Space": "空格"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Control",
+			"Meta": "Command",
+			"Shift": "Shift"
+		},
+		"states": {
+			"pressed": "已按下",
+			"released": "已释放"
+		}
+	},
+	"onboarding": {
+		"closeButton": "关闭",
+		"welcomeTitle": "欢迎使用 Audiom！",
+		"descriptionNotDemo": "在 Audiom 中，您可以像使用其他地图一样浏览（点击兴趣点获取更多信息），也可以按头像按钮启动音频地图，像玩视频游戏一样控制您的视觉头像，然后输入有效的键盘命令。如果按键命令失效，请重新激活头像或再次按\"启用声音并跳转到地图\"按钮。如果功能键（如 F2）不起作用，请关闭此对话框，按出现的\"打开命令菜单\"，然后在菜单中选择所需命令。",
+		"descriptionDemo": "按\"启用声音并跳转到地图\"按钮，然后按任意键或命令开始！完成演示后，您可以像使用其他地图一样浏览（点击或轻触兴趣点获取更多信息），也可以按头像按钮启动音频地图，像玩视频游戏一样控制您的视觉头像，然后输入有效命令。",
+		"keyboardPrompt": "尝试激活\"启用声音并跳转到地图\"按钮，然后按方向键开始！如果按键命令失效，请再次按\"启用声音并跳转到地图\"按钮。如果功能键（如 F2）不起作用，请关闭此对话框，按出现的\"打开命令菜单\"，然后在菜单中选择所需命令。",
+		"touchPrompt": "尝试点击\"启用声音并跳转到地图\"按钮，然后点击方向键开始！演示是为键盘使用而设计的，但所有命令都在\"菜单\"和/或\"输入命令\"按钮中。",
+		"tutorialButton": "查看互动教程",
+		"newWindowHint": "（将在新窗口中打开）",
+		"openMainMenuButton": "关闭",
+		"openCommandMenuButton": "打开命令菜单"
+	},
+	"loading": {
+		"text": "正在加载 Audiom...",
+		"resources": "正在加载声音和组件…",
+		"map": "正在准备地图数据…",
+		"controls": "正在设置地图控件…",
+		"stage": "第 {{current}} 步，共 {{total}} 步"
+	},
+	"globalSoundToggle": {
+		"mute": "静音全局声音",
+		"enable": "启用全局声音"
+	},
+	"themeToggle": {
+		"switchToLight": "切换到灯光模式",
+		"switchToDark": "切换到深色模式"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "结束演示模式",
+			"openCommandMenu": "打开命令菜单",
+			"openMainMenu": "打开主菜单",
+			"openMapsMenu": "打开地图菜单",
+			"speechHistoryPreviousMessage": "上一条语音消息",
+			"speechHistoryNextMessage": "下一条语音消息",
+			"speechHistoryFirstMessage": "第一条语音消息",
+			"speechHistoryLastMessage": "最后一条语音消息",
+			"toggleDebugDialog": "切换功能调试对话框",
+			"replayOrientationBriefing": "重新播放方向概述"
+		},
+		"commandMenuTitle": "命令菜单",
+		"mapHeading": "音频地图",
+		"skipToVisualMap": "跳转到可视地图",
+		"enterMapFullscreen": "全屏显示地图",
+		"exitMapFullscreen": "退出地图全屏模式",
+		"poweredBy": "由以下提供支持",
+		"opensInNewWindow": "（将在新窗口中打开）",
+		"featureCountLoadedSingular": "已加载 {{count}} 个功能",
+		"featureCountLoadedPlural": "已加载 {{count}} 个功能",
+		"featureCountWithStepSize": "{{features}}，每步 {{distance}}",
+		"assetError": {
+			"baselayer": "无法加载视觉底图层。地图的音频功能仍可使用。",
+			"soundpack": "无法加载所选声音包。将尽可能使用默认声音。",
+			"audio": "无法加载地图的声音，因此地图没有声音。语音仍可使用。如需重试，请先关闭声音，然后重新开启。",
+			"basemapStyle": "无法加载 Esri 地图样式，因此显示默认样式。地图的音频功能仍然可用。",
+			"renderer": "无法加载地图控件。请重试。如果问题仍然存在，请刷新页面。"
+		},
+		"invalidNavigationFrame": "导航参照无效。请使用 map 或 cameraBearing。",
+		"cameraBearingNeedsVisualMap": "相对于相机的导航需要视觉地图。此地图使用相对于地图本身的方向。"
+	},
+	"createObject": {
+		"dialogTitle": "创建对象",
+		"nameLabel": "对象名称",
+		"descriptionLabel": "描述",
+		"passableLabel": "可通行",
+		"detectedShapeType": "形状类型：{{type}}",
+		"propertiesLabel": "可编辑属性",
+		"saveButton": "保存新对象",
+		"validation": {
+			"nameRequired": "对象名称为必填项。"
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "所有功能",
+		"noFeaturesAvailable": "没有可用的功能",
+		"showingOnGoogleMaps": "正在 Google 地图上显示",
+		"downloadMap": "下载地图",
+		"showOnGoogleMaps": "在 Google 地图上显示（将在新标签页中打开）",
+		"openInMapsApp": "在地图应用中导航",
+		"openingInMapsApp": "正在地图应用中打开",
+		"layers": "图层",
+		"levels": "楼层",
+		"displayOptions": {
+			"title": "地图显示选项",
+			"layoutGroup": "屏幕布局",
+			"responsiveLayout": "自动布局",
+			"desktopLayout": "桌面布局",
+			"mobileLayout": "移动布局",
+			"graphicGroup": "图形地图显示",
+			"mapDisplayGroup": "地图显示",
+			"stylingGroup": "视觉样式",
+			"mapStyleLabel": "颜色样式",
+			"elementsGroup": "地图元素",
+			"hideGraphicMap": "隐藏地图显示",
+			"showGraphicMap": "显示地图",
+			"outdoorStyle": "室外",
+			"indoorStyle": "室内",
+			"illustrationLayer": "插图图层",
+			"patterns": "图案",
+			"colors": "颜色",
+			"pointMarkers": "点标记",
+			"objectLabels": "对象标签",
+			"tactilePinView": "触觉点阵调试视图",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "通过 USB 连接 DOT Pad",
+				"connectBle": "通过蓝牙连接 DOT Pad",
+				"disconnect": "断开 DOT Pad",
+				"cancel": "取消 DOT Pad 连接",
+				"disconnected": "DOT Pad 已断开连接。",
+				"connectingUsb": "正在通过 USB 连接 DOT Pad。",
+				"connectingBle": "正在通过蓝牙连接 DOT Pad。",
+				"connectedX": "已连接 DOT Pad X。刷新时间：{{refreshTime}} 毫秒。",
+				"connectedGen1": "已连接第一代 DOT Pad。刷新时间：{{refreshTime}} 毫秒。",
+				"error": "DOT Pad 错误：{{message}}",
+				"genOneUpdate": "DOT Pad 更新时请抬起双手。",
+				"zoomIn": "放大触觉视图",
+				"zoomOut": "缩小触觉视图",
+				"tactileScale": "触觉比例：每个点 {{distance}}"
+			},
+			"tactileLegend": {
+				"avatar": "虚拟角色",
+				"heading": "朝向",
+				"blockedBoundary": "受阻边界",
+				"destination": "目的地",
+				"route": "路线"
+			},
+			"unavailable": "不可用",
+			"mapDisplayRequired": "开启地图显示以使用此控件。",
+			"mapDisplayControlledByUrl": "地图显示由此链接控制，不能在这里开启。",
+			"illustrationBlocksStyles": "隐藏插图图层以编辑矢量样式。",
+			"colorsRequired": "开启颜色以选择室内或室外。",
+			"visualStyleRequired": "选择室内或室外以显示对象标签。",
+			"illustrationMissing": "此地图没有插图图层。",
+			"pointsMissing": "此地图没有点对象。",
+			"labelsBlockedByIllustration": "隐藏插图图层以显示对象标签。"
+		},
+		"learnSounds": "学习声音",
+		"language": "语言"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "此声音不可用",
+		"categories": {
+			"uiSounds": "界面声音",
+			"navigationSounds": "导航声音",
+			"featureSounds": "功能声音"
+		},
+		"ui": {
+			"menuOpen": "菜单打开 - 菜单打开时播放",
+			"menuClose": "菜单关闭 - 菜单关闭时播放",
+			"menuSelect": "菜单选择 - 选择菜单项时播放",
+			"subMenuOpen": "子菜单打开 - 子菜单打开时播放",
+			"subMenuClose": "子菜单关闭 - 子菜单关闭时播放",
+			"dialogOpen": "对话框打开 - 对话框打开时播放",
+			"dialogClose": "对话框关闭 - 对话框关闭时播放",
+			"success": "成功 - 操作成功时播放",
+			"error": "错误 - 发生错误时播放",
+			"loading": "加载中 - 加载期间播放",
+			"loadingDone": "加载完成 - 加载完成时播放",
+			"emptyGrid": "空白网格 - 踩到空白区域时播放",
+			"boundaryHit": "边界碰撞 - 碰到地图边界时播放",
+			"volumeCue": "音量提示 - 调整音量时播放",
+			"routeProgress": "路线进度 - 沿路线前进时播放",
+			"recall": "返回 - 使用返回功能时播放",
+			"miscDown": "向下杂项 - 通用向下声音",
+			"miscUp": "向上杂项 - 通用向上声音"
+		},
+		"navigation": {
+			"radar": "雷达扫描 - 基础声呐扫描声音",
+			"radarDoor": "雷达门 - 指示门或入口",
+			"radarWall": "雷达墙 - 指示前方有墙",
+			"followingStart": "道路跟随开始 - 开始道路导航",
+			"followingNext": "道路跟随下一步 - 到达下一个航点",
+			"followingStop": "道路跟随停止 - 道路导航结束",
+			"directionsProgress": "方向进度 - 沿方向前进"
+		},
+		"features": {
+			"noFeatureSounds": "此地图上没有功能声音",
+			"playingShort": "正在播放 {{name}} 声音",
+			"playingAmbient": "正在播放 {{name}} 环境声音"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "搜索地址",
+		"covidHeatmap": "COVID-19 热力图",
+		"closingMenu": "正在关闭菜单"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "演示模式中禁用跳转到特定对象，请改为选择方向。",
+		"goDisabledBorder": "请先禁用边界模式。",
+		"descriptionDisabledDemo": "演示模式中禁用描述，请改为选择方向。",
+		"listenDisabledDemo": "演示模式中禁用收听，请改为选择方向。",
+		"objectCardDisabledDemo": "演示模式中禁用对象卡，请改为选择方向。",
+		"noAssociatedSound": "{{name}} 没有关联声音",
+		"directions": "方向",
+		"stoppedTracking": "已停止追踪 {{name}}",
+		"tracking": "正在追踪 {{name}}。按\"R\"或\"切换信标\"停止。",
+		"arrivedAtDestination": "您已到达 {{name}}",
+		"routeDisabledDemo": "演示模式中禁用路线规划，请改为选择方向。",
+		"calculatingRoute": "正在计算路线...",
+		"routeCalculationFailed": "路线计算失败",
+		"go": "前往",
+		"description": "描述",
+		"objectCard": "对象卡",
+		"listen": "收听",
+		"untrack": "取消追踪",
+		"track": "追踪",
+		"routeTo": "规划路线"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "消息历史"
+	},
+	"orientationDialog": {
+		"title": "设置朝向",
+		"label": "朝向（度）",
+		"helperText": "输入 0 到 360 之间的数字（允许小数）。0 = 北，90 = 东，180 = 南，270 = 西。",
+		"submitButton": "设置朝向",
+		"validation": {
+			"required": "朝向为必填项。",
+			"invalidFormat": "朝向必须是有效数字。",
+			"outOfRange": "朝向必须在 0 到 360 之间。"
+		}
+	},
+	"coordinateDialog": {
+		"title": "前往",
+		"actionToolbar": {
+			"go": "前往",
+			"listen": "收听",
+			"description": "描述",
+			"directions": "方向",
+			"noSound": "{{name}} 没有关联声音。",
+			"noDescription": "{{name}} 没有可用的描述。"
+		},
+		"searchTab": {
+			"tabName": "搜索",
+			"comboboxLabel": "对象",
+			"comboboxDescription": "此地图有超过 100 个对象，请按对象名称搜索以缩小结果范围。",
+			"unnamedObject": "未命名",
+			"noResults": "未找到结果。"
+		},
+		"coordinateTab": {
+			"tabName": "坐标",
+			"coordinatesLabel": "坐标（x, y）",
+			"coordinatesHelperText": "以 x,y 格式输入坐标。",
+			"coordinateSystemLabel": "坐标系",
+			"coordinateSystemInternal": "内部",
+			"coordinateSystemExternal": "外部",
+			"submitButton": "提交",
+			"validation": {
+				"invalidOrOutOfBounds": "坐标无效或超出范围。",
+				"required": "坐标为必填项。",
+				"invalidFormat": "坐标必须是\"x, y\"格式的两个数字。"
+			}
+		},
+		"addressTab": {
+			"tabName": "地址",
+			"comboboxLabel": "地址",
+			"prompt": "请输入地址。",
+			"searching": "正在搜索…",
+			"noResults": "未找到地址。",
+			"unavailable": "地址搜索不可用。",
+			"go": "前往",
+			"poweredBy": "由 Esri 提供支持",
+			"outOfBounds": "{{address}} 不在此地图范围内。",
+			"loading": "正在加载 {{address}}…",
+			"stillLoading": "{{address}} 仍在加载。"
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "启动音频地图",
+		"audioMapOn": "音频地图已开启",
+		"keyboardInstruction": "激活头像后请使用键盘移动！",
+		"tutorialReady": "教程已就绪。按任意键开始。"
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "名称",
+			"totalCases": "总病例数",
+			"casesPerOneMillion": "每百万人病例数",
+			"casesToday": "今日病例数",
+			"totalDeaths": "总死亡数",
+			"deathsToday": "今日死亡数",
+			"deathsPerOneMillion": "每百万人死亡数",
+			"totalTests": "总检测数",
+			"testsPerOneMillion": "每百万人检测数"
+		},
+		"messages": {
+			"exportingData": "正在导出数据到 CSV",
+			"switchToNonTextColumn": "请切换到非文本列以使用音频提示",
+			"rangeInfo": "最小值：{{min}}，最大值：{{max}}",
+			"instrumentInfo": "正在用 {{instrument}} 演奏"
+		},
+		"speech": {
+			"columnHeader": "{{value}} 列标题 第1行 第{{column}}列",
+			"rowHeader": "{{value}} 行标题 第{{row}}行 {{columnTitle}} 第1列",
+			"dataCell": "{{value}} {{rowTitle}} 第{{row}}行 {{columnTitle}} 第{{column}}列",
+			"noData": "无数据",
+			"unknownRow": "未知"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "正在使用您的屏幕阅读器",
+			"usingWebTTS": "正在使用网页语音合成",
+			"ttsVolumeSet": "语音合成音量已设为 {{volume}}%。"
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "教程中已禁用此功能",
+		"creationMenu": {
+			"freehand": "自由绘制",
+			"rectangleCreator": "矩形创建器",
+			"compoundShape": "复合形状",
+			"editExisting": "编辑此形状",
+			"alreadyBuildingCompound": "已在构建复合形状。"
+		},
+		"editMenu": {
+			"addRing": "添加环（自由绘制点）",
+			"editBoundary": "编辑边界",
+			"viewMode": "视图：{{mode}}",
+			"save": "保存",
+			"cancel": "取消",
+			"noShapeCreated": "未创建形状。",
+			"buildingCancelled": "构建已取消。"
+		},
+		"deleteMenu": {
+			"deletedObject": "已删除对象 {{name}}"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "选择功能",
+			"defaultEmptyMessage": "周围没有对象。"
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "演示模式中禁用对象筛选。",
+			"filterObjects": "筛选对象",
+			"objectTypes": "对象类型"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "未分类",
+			"noTypes": "没有可用的对象类型"
+		},
+		"routeFeatureMenu": {
+			"go": "前往",
+			"directions": "方向"
+		},
+		"routeMenu": {
+			"completed": "已完成",
+			"noRouteFound": "未找到路线。",
+			"calculatingRoute": "正在计算路线..."
+		},
+		"compoundMenu": {
+			"title": "复合形状选项",
+			"shapeWithIndex": "形状 {{index}}",
+			"saveCompoundShape": "保存复合形状",
+			"cancel": "取消"
+		},
+		"commandCategories": {
+			"explore": "探索",
+			"navigation": "导航",
+			"movement": "转向和移动",
+			"adjustments": "调整",
+			"audio": "音频",
+			"bookmarks": "书签",
+			"building": "地图构建",
+			"menus": "菜单和帮助"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "关闭"
+	},
+	"dataDialog": {
+		"defaultTitle": "数据概览",
+		"csvExported": "CSV 已导出"
+	},
+	"debug": {
+		"title": "调试功能网格",
+		"csvExported": "功能数据已导出到 CSV"
+	},
+	"toast": {
+		"actionAvailable": "。可用操作：{{label}}。"
+	},
+	"layerForm": {
+		"createLayer": "创建图层",
+		"name": "名称",
+		"nameRequired": "名称为必填项。",
+		"description": "描述",
+		"descriptionRequired": "描述为必填项。",
+		"submit": "提交"
+	},
+	"speechLog": {
+		"pauseSubtitles": "暂停字幕",
+		"subtitles": "地图字幕",
+		"title": "消息历史",
+		"empty": "尚未记录消息。",
+		"messageLog": "消息历史",
+		"activateHint": "激活音频地图以查看已记录的消息。"
+	},
+	"keyValueCell": {
+		"noResults": "未找到结果。",
+		"edit": "编辑",
+		"key": "键",
+		"value": "值",
+		"addProperty": "添加新属性"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "用户界面音量已达到最大值。",
+			"maximumEncounterVolume": "环境交互音量已达到最大值。"
+		},
+		"tagSearch": {
+			"label": "查找用户或组织",
+			"placeholder": "用户或组织",
+			"user": "用户",
+			"organization": "组织"
+		},
+		"mapDebug": {
+			"noFeatures": "没有可供调试的地图要素。",
+			"opening": "正在打开包含 {{count}} 个要素的调试表格。",
+			"closing": "正在关闭调试表格。",
+			"navigatingTo": "正在导航到 {{name}}。"
+		},
+		"whereOperators": {
+			"equals": "等于 (=)",
+			"notEquals": "不等于 (≠)",
+			"greaterThan": "大于 (>)",
+			"lessThan": "小于 (<)",
+			"matchesPattern": "匹配模式 (LIKE)"
+		},
+		"filterJson": {
+			"label": "筛选器 JSON",
+			"parseError": "JSON 解析错误：{{message}}"
+		},
+		"propertyTypes": {
+			"text": "文本",
+			"number": "数字",
+			"bool": "布尔值",
+			"color": "颜色",
+			"expression": "表达式"
+		},
+		"rulesetList": {
+			"open": "打开",
+			"clone": "克隆",
+			"delete": "删除",
+			"cloneFailed": "克隆失败：{{message}}",
+			"deleteFailed": "删除失败：{{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "已添加带预设筛选器的新规则。筛选器编辑器已打开。"
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}：{{degrees}} 度",
+			"turnKeys": {
+				"ahead": "alt+shift+上箭头",
+				"left": "Alt+Shift+左箭头",
+				"right": "Alt+Shift+右箭头"
+			},
+			"routeTurnPrompt": "检测到急转弯。按 {{key}} 继续。",
+			"wrongTurn": "此转弯方向为{{direction}}。按 {{key}} 继续。",
+			"routeFallback": "路线",
+			"continuingDirection": "沿 {{routeName}} 向{{direction}}继续。",
+			"noLeftTurn": "无需左转。",
+			"noRightTurn": "无需右转。",
+			"continuingOnRoad": "沿当前道路继续直行。"
+		},
+		"keymapCommands": {
+			"up": "开始向前移动",
+			"up_release": "停止向前移动",
+			"down": "开始向后移动",
+			"down_release": "停止向后移动",
+			"left": "开始向左移动或转向",
+			"left_release": "停止向左移动或转向",
+			"right": "开始向右移动或转向",
+			"right_release": "停止向右移动或转向",
+			"turnOrStrafeLeft": "在网格视图中向左转。在第一人称视角中开始向左侧移",
+			"turnOrStrafeRight": "在网格视图中向右转。在第一人称视角中开始向右侧移",
+			"strafeLeft_release": "停止向左侧移",
+			"strafeRight_release": "停止向右侧移",
+			"focusNextRouteFeature": "移至下一个路线要素",
+			"resetDemo": "重置演示",
+			"replayOrientationBriefing": "重新播放完整的方向概述，其中包含地图类型、尺寸以及您的起始位置和朝向"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "是",
+			"no": "否"
+		},
+		"rulesetHeaders": {
+			"name": "名称",
+			"slug": "标识符",
+			"id": "ID",
+			"ownerOrg": "所属组织",
+			"orgFallback": "组织 #{{id}}",
+			"visibility": "可见性",
+			"updated": "更新时间",
+			"actions": "操作"
+		},
+		"featureDebug": {
+			"unknown": "未知",
+			"id": "ID",
+			"name": "名称",
+			"ruleType": "规则类型",
+			"geometry": "几何图形",
+			"level": "楼层",
+			"displayable": "可显示",
+			"hasAudio": "音频可用",
+			"sourceName": "数据源名称",
+			"exportCsv": "导出 CSV",
+			"summary": "{{featureCount}} 个要素 · {{columnCount}} 列 · 选择要素以导航至该位置"
+		},
+		"filterEditor": {
+			"filterTabs": "筛选器编辑器标签页",
+			"expressionTabs": "表达式编辑器标签页",
+			"filterInvalid": "筛选器无效",
+			"expressionInvalid": "表达式无效",
+			"editFilter": "编辑筛选器 —",
+			"editExpression": "编辑 output.{{field}} 表达式 —",
+			"visual": "可视化",
+			"pickFromDataset": "从数据集中选择",
+			"save": "保存",
+			"cancel": "取消"
+		},
+		"polygonErrors": {
+			"invalidJson": "JSON 无效",
+			"emptyCollection": "FeatureCollection 中没有要素",
+			"expectedPolygon": "应为 GeoJSON Polygon、Feature 或 FeatureCollection（收到 {{type}}）",
+			"geometryMustBePolygon": "几何图形必须是 Polygon",
+			"minimumPositions": "Polygon 环必须至少包含 4 个位置",
+			"ringMustClose": "Polygon 环必须闭合",
+			"hint": "粘贴 GeoJSON Polygon、Feature 或 FeatureCollection。"
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "名称为必填项",
+			"latitudeRequired": "纬度为必填项",
+			"latitudeRange": "纬度必须介于 -90 和 90 之间",
+			"longitudeRequired": "经度为必填项",
+			"longitudeRange": "经度必须介于 -180 和 180 之间",
+			"zoomRequired": "缩放级别为必填项",
+			"sourceNameRequired": "数据源名称为必填项",
+			"sourceTypeRequired": "数据源类型为必填项",
+			"urlRequired": "URL 为必填项"
+		},
+		"previewFixtures": {
+			"primaryRoad": "主干道",
+			"secondaryRoad": "次干道",
+			"pedestrianCrossing": "人行横道",
+			"building": "建筑物",
+			"park": "公园"
+		},
+		"movementTiers": {
+			"0": "室内 / 细节",
+			"1": "房间 / 建筑物",
+			"2": "街区 / 社区",
+			"3": "城市 / 地区",
+			"4": "国家 / 大洲"
+		},
+		"route": {
+			"destination": "目的地",
+			"finalStep": "{{step}}. 朝{{direction}}方向前进 {{distance}} 米到达{{destination}}。"
+		},
+		"mapPage": {
+			"saveErrorGeneric": "无法保存地图定义。",
+			"visibilityLabel": "可见性",
+			"savingButton": "正在保存...",
+			"saveDefinitionButton": "另存为地图定义",
+			"saveErrorPrefix": "无法保存地图定义：",
+			"updateFailed": "无法更新地图定义",
+			"createFailed": "无法创建地图定义",
+			"sourcePreview": "数据源预览"
+		},
+		"rulesPage": {
+			"rulesetFallback": "规则集"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "配置 Audiom",
+		"stepAnnouncement": "第 {{current}} 步，共 {{total}} 步，{{title}}",
+		"nextButton": "下一步",
+		"backButton": "上一步",
+		"finishButton": "完成",
+		"cancelButton": "取消",
+		"openButton": "配置 Audiom…",
+		"prompt": {
+			"heading": "按您的需要设置 Audiom",
+			"description": "回答一个关于您如何阅读和导航的问题，Audiom 就会据此完成配置。大约需要一分钟，之后您可以随时更改。",
+			"returningHeading": "更改 Audiom 的工作方式",
+			"returningDescription": "Audiom 已为您完成配置。您可以随时重新运行向导来更改它的阅读和导航方式——在您完成之前，当前设置保持不变。",
+			"rerunButton": "重新运行设置向导…"
+		},
+		"completion": {
+			"title": "设置完成",
+			"thanks": "Audiom 已按照您的阅读和导航方式完成配置，您的设置已保存。",
+			"reopen": "您可以随时更改这些设置：按 Control 加逗号，或在主菜单中选择“设置”。",
+			"rerun": "您也可以从主菜单重新运行此向导。",
+			"tutorialButton": "开始互动教程",
+			"closeButton": "关闭"
+		},
+		"audienceStep": {
+			"title": "您如何使用 Audiom？",
+			"description": "您的回答会让 Audiom 适合您。之后您可以随时从主菜单更改。",
+			"types": {
+				"screenReader": {
+					"label": "我使用屏幕阅读器",
+					"description": "无论您是否使用盲文显示器，只要您需要声音，都请选择此项。Audiom 会把播报内容发送给您的屏幕阅读器，您可以调整它的声音。"
+				},
+				"braille": {
+					"label": "我使用盲文显示器，且不需要声音",
+					"description": "Audiom 会把播报内容发送给您的屏幕阅读器，并将所有音量调至静音。"
+				},
+				"lowVision": {
+					"label": "我是低视力用户",
+					"description": "Audiom 会用自带语音播报，您可以调整地图的外观。"
+				},
+				"sighted": {
+					"label": "我是视力正常用户",
+					"description": "Audiom 会用自带语音播报，并保持其常规外观。"
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "语音、声音和移动",
+				"braille": "移动",
+				"lowVision": "地图外观",
+				"sighted": "设置"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "显示消息历史",
+			"previewVoice": "试听该语音",
+			"voiceSample": "Audiom 听起来就是这样。",
+			"descriptions": {
+				"showSpeechLog": "显示 Audiom 播报过的全部内容记录，方便您回看错过的消息。",
+				"volumes": "各类声音的音量。全局涵盖所有声音；其余分别是语音、界面音效、背景环境音和遇到的物体。",
+				"ttsConfig": "Audiom 使用自带语音播报（而非屏幕阅读器）时所用的声音。",
+				"sonarConfig": "用 Shift 加 E 开启的声纳搜索物体的步数范围。设为 10 时，它会播报距离您 10 步以内的物体。",
+				"interactionParadigm": "移动的工作方式，以及移动过程中 Audiom 会告诉您什么。",
+				"movementConfig": "距离以米还是以英尺播报。",
+				"turnAngle": "在第一人称模式下按左右方向键时转动的角度。",
+				"popupDisplayType": "要素信息显示为弹出窗口还是工具提示。",
+				"visualStyles": "线条和边框的粗细，以及填充区域的不透明度。",
+				"vectorStyleMode": "要素通过颜色、图案，还是两者同时来区分。",
+				"highlightFilteredFeatures": "突出显示与当前筛选条件匹配的要素。",
+				"textSpacingEnabled": "增加字母、单词和行之间的间距，使文本更易阅读。"
+			},
+			"vectorStyleMode": "如何区分要素",
+			"styleColors": "颜色",
+			"stylePatterns": "图案",
+			"styleBoth": "颜色和图案",
+			"styleNone": "都不使用"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "请放大地图以加载可见区域内的要素。",
+		"noLoadedFeatures": "附近没有已加载的地图要素",
+		"loading": "正在加载 {{name}} 的附近区域。您可以继续移动。",
+		"loaded": "已加载 {{name}} 的附近数据。",
+		"failed": "未能完成加载 {{name}} 的附近区域。",
+		"esriKeyMissing": "无法加载 {{name}}，因为本网站没有 Esri API 密钥。",
+		"not-loaded": "尚未搜索 {{name}} 中您周围的区域。",
+		"loadedOnly": "搜索和导出仅包含当前已加载的数据。",
+		"trackingUnloaded": "已停止追踪 {{name}}，因为它位于已加载区域之外。"
+	},
+	"sheetJoin": {
+		"targetRefused": "无法添加 {{sheet}} 的列：{{target}} 图层不支持添加电子表格列。",
+		"joinAgainFailed": "无法更改表格的列。请再试一次该开关。",
+		"unmatchedRows": "{{sheet}} 中有 {{count}} 行没有匹配任何形状。示例：{{examples}}。",
+		"featuresWithoutData": "有 {{count}} 个形状在 {{sheet}} 中没有对应的行。",
+		"conflicts": "{{sheet}}：由于名称已被使用，这些列保留了形状自身的值：{{columns}}。",
+		"blankKeys": "有 {{count}} 个形状的键为空，因此 {{sheet}} 无法与它们匹配。",
+		"leadingZeroHint": "如果忽略前导零，{{sheet}} 还有 {{count}} 行可以匹配。请检查表格是否保留了前导零。",
+		"joinFailed": "无法添加 {{sheet}} 的列：{{message}}",
+		"readFailed": "无法在此读取 {{sheet}}。该网站可能不允许其他网站读取它，或者它可能处于离线状态。",
+		"targetMissing": "{{sheet}} 连接的图层不在此地图中，因此不会添加其列。",
+		"urlSwitchFailed": "链接会打开或关闭 {{sheet}}，但无法重新加载其图层。图层显示已保存的设置。请使用开关重试。",
+		"sheetBlankKeys": "{{sheet}} 中有 {{count}} 行的键为空，已被跳过。",
+		"duplicateKeys": "{{sheet}} 中有 {{count}} 行重复了之前出现过的键。每个键只使用第一行。示例：{{examples}}。 每个键仅保留一行；必要时筛选观测记录。"
+	},
+	"geoMapTag": {
+		"map": "地图",
+		"untitledMap": "未命名地图"
+	},
+	"mapExport": {
+		"character": "显示角色",
+		"images": "图像",
+		"geodata": "地理数据",
+		"documents": "文档和打印",
+		"editorOpen": "在编辑器中打开地图",
+		"editorOpenError": "无法在编辑器中打开地图。请允许打开新标签页后重试。",
+		"editorHelp": "按当前顺序和样式导出可见图层。SVG 保留可编辑形状，并为每个属性提供独立的 data-* 属性。选择边界会裁剪图像；地理格式保留与区域相交的完整要素。",
+		"editorGeographic": "此地图具有地理参考。KML 和 KMZ 保留其经度和纬度。",
+		"editorLocal": "此平面图使用本地坐标，尚无经过验证的地理参考。KML 和 KMZ 不可用。",
+		"format": "格式",
+		"area": "区域",
+		"selectionBounds": "所选对象的边界",
+		"includeLabels": "包含对象名称",
+		"includeImages": "包含可见的源图像和叠加图像",
+		"close": "关闭",
+		"svg": "导出 SVG",
+		"png": "导出 PNG",
+		"jpeg": "导出 JPEG",
+		"webp": "导出 WebP",
+		"kml": "导出 KML",
+		"kmz": "导出 KMZ",
+		"vectorHelp": "SVG 是可编辑的矢量图，包含地图要素、标签和对象属性。它不包含底图，样式经过简化。PNG、JPEG、WebP 和 PDF 保留渲染后的外观。",
+		"geographicHelp": "KML 和 KMZ 保留地理要素及其属性，需要具有地理参考的地图；KMZ 是压缩的 KML。",
+		"title": "导出地图",
+		"description": "导出当前图层、筛选条件和楼层。默认选择整个地图边界。",
+		"drawingHelp": "要选择区域，请打开绘图工具，选择矩形创建器并放置两个对角点。返回此处并选择绘图边界。GeoJSON 包含与该区域相交的完整要素。",
+		"entire": "整个地图",
+		"drawing": "绘图边界",
+		"draw": "打开绘图工具",
+		"cursor": "显示角色",
+		"geojson": "导出 GeoJSON",
+		"pdf": "导出 PDF（地图图像）",
+		"print": "打印地图",
+		"preparing": "正在准备地图…",
+		"ready": "地图导出已就绪。",
+		"error": "无法导出地图。请确认地图图像已加载且允许弹出窗口，然后重试。"
+	}
+}

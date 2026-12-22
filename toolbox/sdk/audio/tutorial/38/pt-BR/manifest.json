@@ -1,0 +1,50 @@
+{
+	"files": [
+		{
+			"path": "v01.mp3",
+			"size": 501596,
+			"lastModified": 1747418054576.3774
+		},
+		{
+			"path": "v02.mp3",
+			"size": 184782,
+			"lastModified": 1747418056397.4387
+		},
+		{
+			"path": "v03.mp3",
+			"size": 160959,
+			"lastModified": 1747418059029.0671
+		},
+		{
+			"path": "v04.mp3",
+			"size": 169318,
+			"lastModified": 1747418061830.3408
+		},
+		{
+			"path": "v05.mp3",
+			"size": 181021,
+			"lastModified": 1747418063762.54
+		},
+		{
+			"path": "v06.mp3",
+			"size": 184365,
+			"lastModified": 1747418065663.9978
+		},
+		{
+			"path": "v07.mp3",
+			"size": 160541,
+			"lastModified": 1747418067329.1118
+		},
+		{
+			"path": "v08.mp3",
+			"size": 181857,
+			"lastModified": 1747418069111.3457
+		},
+		{
+			"path": "v09.mp3",
+			"size": 114983,
+			"lastModified": 1747418070416.5728
+		}
+	],
+	"version": 1
+}

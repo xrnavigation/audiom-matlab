@@ -1,0 +1,2 @@
+import{c as f}from"./chunk-FDIPAS7S.js";import{a as v}from"./chunk-AU5IABP6.js";v();function l(r,t){t===void 0&&(t={});var o=Number(r[0]),e=Number(r[1]),a=Number(r[2]),i=Number(r[3]);if(r.length===6)throw new Error("@turf/bbox-polygon does not support BBox with 6 positions");var u=[o,e],n=[o,i],p=[a,i],h=[a,e];return f([[u,h,p,n,u]],t.properties,{bbox:r,id:t.id})}export{l as a};
+//# sourceMappingURL=chunk-BK7EAHTK.js.map

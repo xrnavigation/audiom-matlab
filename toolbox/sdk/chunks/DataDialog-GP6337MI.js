@@ -1,0 +1,2 @@
+import{a as i,e as f}from"./chunk-GE2DLDQH.js";import{b as r}from"./chunk-52QR5L6R.js";import{K as d,g as t,h as n,j as a}from"./chunk-J5NZ53D4.js";import{a as o}from"./chunk-AU5IABP6.js";import"./chunk-OXBF2PUY.js";o();d();var D=i(()=>import("./DataDialogBody-3LXOW4D5.js").then(e=>({default:e.DataDialogBody}))),c=D.Component;function q(e){let{t:l}=r(),[m,u]=n(e.open);return a(()=>{e.open&&u(!0)},[e.open]),!m&&!e.open?null:t(f,{name:e.title||l("dataDialog.defaultTitle"),children:t(c,{...e})})}export{q as DataDialog};
+//# sourceMappingURL=DataDialog-GP6337MI.js.map

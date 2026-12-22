@@ -1,0 +1,1449 @@
+{
+	"lazyLayers": {
+		"loading": "{{name}} लोड हो रहा है।",
+		"loaded": "{{name}} लोड हो गया।",
+		"failed": "{{name}} लोड नहीं हो सका। फिर कोशिश करें।",
+		"status": {
+			"not-loaded": "लोड नहीं हुआ",
+			"loading": "लोड हो रहा है",
+			"loaded": "लोड हो गया",
+			"failed": "विफल"
+		},
+		"retry": "फिर कोशिश करें"
+	},
+	"audio": {
+		"synthesizerLoadError": "सिंथेसाइज़र लोड नहीं हो सका। कृपया फिर से कोशिश करें।"
+	},
+	"avatar": {
+		"emptySpace": "खाली जगह",
+		"nothingAround": "आसपास कुछ भी नहीं है",
+		"errors": {
+			"turningDisabled": "मोड़ना वर्तमान में अक्षम है। {{reason}}",
+			"movementDisabled": "आंदोलन वर्तमान में अक्षम है। {{reason}}",
+			"unprojectableMove": "यह चाल पूरी नहीं हो सकती क्योंकि यह स्थिति उस क्षेत्र से बाहर है जिसे मैप प्रक्षेपित कर सकता है। आपको नहीं हिलाया गया है।"
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "चयनित: {{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "सक्रिय फ़िल्टर",
+			"uncategorizedLabel": "अवर्गीकृत",
+			"searchLabel": "वस्तु प्रकार खोजें",
+			"searchPrompt": "वस्तु प्रकार खोजने के लिए टाइप करें...",
+			"noResults": "कोई परिणाम नहीं मिला।"
+		}
+	},
+	"instructions": {
+		"configurePrompt": "Audiom पर नए हैं? इसे अपने पढ़ने और नेविगेट करने के तरीके के अनुसार सेट करें।",
+		"buttonLabel": "निर्देश",
+		"disclosureAriaLabel": "निर्देश",
+		"step1": {
+			"reviewCommands": "कमांड सूची की समीक्षा करें। आप ऑडियो मैप सक्रिय होने पर \"h\" कुंजी दबाकर कमांड सूची तक पहुँच सकते हैं।",
+			"commandsButton": "कमांड"
+		},
+		"step2": {
+			"checkHeadphones": "सुनिश्चित करें कि आपके हेडफ़ोन इस छोटे ऑडियो क्लिप को चलाकर सही ढंग से जुड़े हुए हैं।"
+		},
+		"step3": {
+			"useAudioMap": "कमांड काम करने के लिए ऑडियो मैप पर फ़ोकस होना चाहिए। मैप के बाहर, जैसे स्पीच लॉग पर, क्लिक करने से फ़ोकस ऑडियो मैप से हट जाएगा। यदि ऐसा होता है, तो \"ध्वनियाँ सक्षम करें और मैप पर जाएँ\" बटन फिर से दबाएँ। यदि आप स्क्रीन रीडर का उपयोग कर रहे हैं, तो अपना स्क्रीन रीडर उपयोग करने के लिए बैकस्लैश दबाएँ। चलने के लिए तीर कुंजियाँ दबाएँ। यदि ऊपर की फ़ंक्शन कुंजियाँ (जैसे F2) काम नहीं करती हैं, तो मैप के नीचे \"कमांड मेनू खोलें\" दबाएँ और कोई कमांड चुनें।",
+			"touchInstructions": "नक्शे का उपयोग टच डिवाइस के साथ स्क्रीन पर बटन दबाकर किया जा सकता है। एक दिशा में लगातार चलने के लिए किसी भी तीर बटन को सक्रिय करें और दबाए रखें। कमांड की पूरी सूची के लिए \"मेनू\" दबाएं, और एक विशिष्ट कमांड टाइप करने के लिए टेक्स्ट इनपुट के लिए \"कमांड टाइप करें\" दबाएं।",
+			"jumpButton": "ऑडियो मैप पर जाएं"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "निर्देशांक प्राप्त करें",
+			"openCoordinateDialog": "संवाद पर जाएं",
+			"announceExternalCoordinates": "अक्षांश और देशांतर प्राप्त करें",
+			"activateFirstPersonView": "प्रथम-व्यक्ति दृश्य",
+			"activateGridView": "ग्रिड दृश्य",
+			"largerStep": "बड़ा कदम",
+			"smallerStep": "छोटा कदम",
+			"increaseStepSpeed": "कदम की गति बढ़ाएं",
+			"decreaseStepSpeed": "कदम की गति घटाएं",
+			"snapTurnLeft": "तेजी से बाएं मुड़ें",
+			"snapTurnRight": "तेजी से दाएं मुड़ें",
+			"turnLeft": "बाएं मुड़ें",
+			"turnRight": "दाएं मुड़ें",
+			"strafeLeft": "बाईं ओर खिसकें",
+			"strafeRight": "दाईं ओर खिसकें",
+			"encounterVolumeUp": "मुठभेड़ वॉल्यूम बढ़ाएं",
+			"encounterVolumeDown": "मुठभेड़ वॉल्यूम घटाएं",
+			"announceOrientation": "दिशा प्राप्त करें",
+			"openOrientationDialog": "दिशा सेट करें",
+			"recall": "याद करें",
+			"rotate180": "180 डिग्री घुमाएं",
+			"nextForward": "अगला आगे",
+			"nextRight": "अगला दाएं",
+			"nextLeft": "अगला बाएं",
+			"nextBackward": "अगला पीछे",
+			"tierUp": "अगला गति स्तर",
+			"tierDown": "पिछला गति स्तर",
+			"toggleUnits": "इकाइयाँ बदलें",
+			"bumpedInto": "{{name}} से टकराया",
+			"blockedByBorder": "सीमा द्वारा अवरुद्ध",
+			"recalling": "याद कर रहा हूँ...",
+			"gridMovementNotSupported": "सड़कों का अनुसरण करते समय ग्रिड मूवमेंट वर्तमान में समर्थित नहीं है। कृपया पहले सड़क अनुसरण अक्षम करें।",
+			"gridModeActive": "ग्रिड मोड",
+			"firstPersonModeActive": "प्रथम-व्यक्ति मोड",
+			"stepSizeSet": "प्रत्येक कदम {{distance}}",
+			"openingStepMoved": "प्रत्येक कदम {{distance}} पर खुल रहा है; इस मानचित्र पर {{authored}} पर कुछ भी सुना नहीं जा सकता।",
+			"layerHiddenBelow": "{{name}} {{max}} या उससे छोटे कदम पर उपलब्ध है।",
+			"layerHiddenAbove": "{{name}} {{min}} या उससे बड़े कदम पर उपलब्ध है।",
+			"layerHiddenBetween": "{{name}} {{min}} और {{max}} के बीच के कदम पर उपलब्ध है।",
+			"layerBack": "{{name}} फिर से उपलब्ध है।",
+			"smallestStepReached": "सबसे छोटा कदम पहुँच गया है। प्रत्येक कदम {{distance}} है। छोटे स्तर पर जाने के लिए Ctrl+minus दबाएँ।",
+			"largestStepReached": "सबसे बड़ा कदम पहुँच गया है। प्रत्येक कदम {{distance}} है। बड़े स्तर पर जाने के लिए Ctrl+plus दबाएँ।",
+			"cannotGoFaster": "तेज नहीं जा सकता।",
+			"stepSpeedSet": "{{speed}} सेकंड प्रति कदम।",
+			"cannotGoSlower": "धीमा नहीं जा सकता।",
+			"encounterVolumeSet": "मुठभेड़ वॉल्यूम {{volume}} प्रतिशत पर सेट करें",
+			"noObjectInDirection": "उस दिशा में कोई वस्तु नहीं",
+			"locationWithCoords": "{{location}}: {{x}}, {{y}}",
+			"enteringFeatures": "{{features}} में प्रवेश कर रहा है। ",
+			"leavingFeatures": "{{features}} से बाहर निकल रहा है। ",
+			"coordinatesReport": "{{x}}, {{y}}",
+			"noLatLonAssociated": "इस स्थान से कोई अक्षांश और देशांतर संबद्ध नहीं है",
+			"latLonReport": "{{lat}}, {{long}}",
+			"orientationReport": "{{direction}}: {{degrees}} डिग्री",
+			"jumped": "{{destination}} की ओर {{direction}} में {{distance}} कूदे",
+			"tierChanged": "{{tier}} स्तर: प्रत्येक कदम {{distance}}",
+			"largestTierReached": "सबसे बड़े गति स्तर पर पहुँचे",
+			"smallestTierReached": "सबसे छोटे गति स्तर पर पहुँचे",
+			"unitsChanged": "इकाइयाँ {{units}} में बदली गईं: प्रत्येक कदम {{distance}}",
+			"units": {
+				"inch_one": "{{value}} इंच",
+				"inch_other": "{{value}} इंच",
+				"foot_one": "{{value}} फुट",
+				"foot_other": "{{value}} फुट",
+				"mile_one": "{{value}} मील",
+				"mile_other": "{{value}} मील",
+				"centimeter_one": "{{value}} सेंटीमीटर",
+				"centimeter_other": "{{value}} सेंटीमीटर",
+				"meter_one": "{{value}} मीटर",
+				"meter_other": "{{value}} मीटर",
+				"kilometer_one": "{{value}} किलोमीटर",
+				"kilometer_other": "{{value}} किलोमीटर"
+			},
+			"unitSystem": {
+				"metric": "मीट्रिक",
+				"imperial": "इंपीरियल"
+			}
+		},
+		"data": {
+			"openDataGrid": "डेटा ग्रिड खोलें",
+			"reportSort": "सॉर्ट प्राप्त करें",
+			"playContextCue": "संदर्भ क्यू ध्वनि चलाएं",
+			"speakContextCue": "संदर्भ क्यू बोलें",
+			"noDataToDisplay": "प्रदर्शित करने के लिए कोई डेटा नहीं",
+			"openingDataView": "डेटा दृश्य खोल रहा है",
+			"closingDataView": "डेटा दृश्य बंद कर रहा है",
+			"tableFilterActive": "तालिका का फ़िल्टर सक्रिय है। मेल खाने वाली पंक्तियाँ: {{count}}।",
+			"viewingByStatistic": "वर्तमान में {{statistic}} द्वारा देख रहे हैं। {{description}}",
+			"inFirstPersonView": "प्रथम-व्यक्ति दृश्य में",
+			"inGridView": "ग्रिड दृश्य में",
+			"reportSortComplete": "{{message}} ({{interaction}})",
+			"contextCueReport": "न्यूनतम: {{min}}, वर्तमान: {{current}}, अधिकतम: {{max}}",
+			"instrumentChanged": "वाद्य {{instrument}} में बदल गया"
+		},
+		"sonar": {
+			"toggleSonar": "सोनार टॉगल करें",
+			"sonarScanDistanceUp": "सोनार सीमा बढ़ाएं",
+			"sonarScanDistanceDown": "सोनार सीमा घटाएं",
+			"sonarEnabled": "सोनार अब सक्षम है",
+			"sonarDisabled": "सोनार अब अक्षम है",
+			"scanDistanceSet": "सोनार सीमा: {{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "जीपीएस स्थान पर जाएं",
+			"enableGeolocation": "जियोलोकेशन सक्षम करें",
+			"outsideMapBounds": "आप इस नक्शे की सीमाओं से बाहर हैं।",
+			"permissionDenied": "अनुमति नहीं दी गई, आपकी वर्तमान स्थिति को नक्शे में जोड़ने में असमर्थ।",
+			"unavailable": "जियोलोकेशन वर्तमान में अनुपलब्ध है, कृपया बाद में पुनः प्रयास करें।",
+			"genericError": "जियोलोकेशन प्राप्त नहीं हो सका।",
+			"compassPermissionDenied": "कम्पास की अनुमति नहीं दी गई। GPS ट्रैकिंग जारी है, लेकिन आपकी सामने की दिशा डिवाइस के साथ नहीं बदलेगी।",
+			"compassUnavailable": "कम्पास उपलब्ध नहीं है। GPS ट्रैकिंग जारी है, लेकिन आपकी सामने की दिशा डिवाइस के साथ नहीं बदलेगी।"
+		},
+		"command": {
+			"openFeaturePicker": "सुविधाएँ मेनू",
+			"openNearbyFeaturePicker": "आस-पास की सुविधाएँ",
+			"toggleBeacon": "बीकन टॉगल करें",
+			"reviewRoute": "मार्ग की समीक्षा करें",
+			"focusNextRouteFeature": "अगले मार्ग चरण पर जाएँ",
+			"onFinalRouteStep": "आप मार्ग के अंतिम चरण पर हैं।",
+			"toggleSpeech": "स्क्रीन रीडर/टीटीएस टॉगल करें",
+			"stopSpeech": "वाणी बंद करें",
+			"openSettings": "सेटिंग्स",
+			"openFeatureCard": "फ़ीचर कार्ड खोलें",
+			"selectForHost": "होस्ट ऐप में चुनें",
+			"selectForHostNoHost": "चुनने के लिए कोई होस्ट ऐप नहीं है",
+			"selectForHostNothing": "यहाँ की किसी भी चीज़ को होस्ट ऐप में नहीं चुना जा सकता",
+			"selectForHostFailed": "होस्ट ऐप ने चयन का उत्तर नहीं दिया",
+			"noFeaturesAvailable": "कोई सुविधा उपलब्ध नहीं है।",
+			"noDestinationSet": "कोई गंतव्य निर्धारित नहीं है।",
+			"beaconEnabled": "बीकन सक्षम, {{name}} को ट्रैक कर रहा है",
+			"beaconDisabled": "बीकन अक्षम",
+			"arrivedAtDestination": "आप अपने गंतव्य पर पहुँच गए हैं।",
+			"notOnRoute": "आप मार्ग पर नहीं हैं।",
+			"toggleFullscreen": "पूरे पेज का फ़ुलस्क्रीन मोड बदलें",
+			"fullscreenEntered": "फ़ुलस्क्रीन मोड में प्रवेश किया",
+			"fullscreenExited": "फ़ुलस्क्रीन मोड से बाहर निकला",
+			"fullscreenNotAvailable": "फ़ुलस्क्रीन उपलब्ध नहीं है"
+		},
+		"help": {
+			"keyboardHelp": "कीबोर्ड सहायता",
+			"speakerTest": "स्पीकर परीक्षण",
+			"openingKeyboardHelp": "ट्यूटोरियल और कीबोर्ड सहायता"
+		},
+		"navigation": {
+			"nearbyScan": "स्कैन करें",
+			"orientFeatureSelection": "फ़ीचर पर ओरिएंट करें",
+			"announceLineDirectionality": "लाइन की दिशा की घोषणा करें",
+			"followRoad": "सड़क का अनुसरण करें",
+			"followRoadLeft": "बाईं ओर सड़क का अनुसरण करें",
+			"followRoadRight": "दाईं ओर सड़क का अनुसरण करें",
+			"followRoadAhead": "आगे सड़क का अनुसरण करें",
+			"aroundMe": "आसपास की घोषणा करें",
+			"announceDirections": "दिशाओं की घोषणा करें",
+			"changeBuildingLevel": "भवन स्तर बदलें",
+			"showLayerSelector": "परत चयनकर्ता दिखाएं",
+			"toggleBorderMode": "सीमा मोड",
+			"filtersUpdated": "फ़िल्टर अपडेट किए गए",
+			"destinationFilteredOut": "दिशाएँ अब उपलब्ध नहीं हैं क्योंकि गंतव्य को फ़िल्टर कर दिया गया है।",
+			"landmarkNotFound": "लैंडमार्क {{landmark}} नहीं मिला",
+			"landmarkSet": "लैंडमार्क {{landmark}} {{position}} पर सेट करें",
+			"mapHasOneLevel": "नक्शे का केवल एक स्तर है।",
+			"mapHasOneSource": "नक्शे का केवल एक डेटा स्रोत है।",
+			"jumpToLandmarkLabel": "लैंडमार्क {{index}} पर जाएं",
+			"setLandmarkLabel": "लैंडमार्क {{index}} सेट करें",
+			"turningLeftOnto": "{{name}} पर बाएं मुड़ रहा है",
+			"turningRightOnto": "{{name}} पर दाएं मुड़ रहा है",
+			"continuingStraightOnto": "{{name}} पर सीधे जारी है",
+			"orientToFeatureTitle": "फ़ीचर पर ओरिएंट करें",
+			"noSurroundingFeatures": "कोई आसपास की सुविधाएँ नहीं।",
+			"noLineFeatures": "आपके वर्तमान स्थान पर कोई लाइन सुविधा नहीं है।",
+			"selectLineForDirectionality": "दिशा जानने के लिए एक लाइन चुनें",
+			"cannotOrientToPoint": "{{name}} पर ओरिएंट नहीं किया जा सकता जो एक बिंदु है।",
+			"orientingToDirection": "{{direction}} पर ओरिएंट कर रहा है",
+			"borderModeOff": "सीमा मोड बंद",
+			"borderModeOn": "{{name}} के लिए सीमा मोड चालू",
+			"selectBorderModeObjectTitle": "सीमा मोड ऑब्जेक्ट चुनें",
+			"noSurroundingObjects": "कोई आसपास की वस्तुएँ नहीं।",
+			"noDirectionsSet": "कोई दिशा निर्धारित नहीं है, कृपया पहले मेनू से किसी आइटम के लिए दिशाएँ प्राप्त करें।"
+		},
+		"shapeCreation": {
+			"dropPoint": "बिंदु छोड़ें",
+			"deleteUserObject": "वस्तु हटाएं",
+			"onCompoundMenu": "यौगिक मेनू",
+			"switchView": "दृश्य बदलें",
+			"saveCustomLayer": "कस्टम परत सहेजें",
+			"onBuildShape": "आकार बनाना शुरू करें",
+			"saveMapWithAnnouncement": "नक्शा सहेजें",
+			"compoundMenuNotAvailable": "यौगिक मेनू उपलब्ध नहीं है। कृपया बिल्ड मेनू से एक यौगिक आकार बनाएं।",
+			"nowCreatingShape": "अब आकार बना रहा है। बिंदु छोड़ने के लिए Shift+D दबाएं",
+			"creatingCompoundShape": "यौगिक आकार बना रहा है। नए आकार बनाएं, फिर सहेजने के लिए यौगिक आकार सहेजें चुनें।",
+			"noPointsAdded": "कोई बिंदु नहीं जोड़ा गया",
+			"doneCreatingShape": "आकार बनाना समाप्त।",
+			"enterShapeDetails": "नए {{shapeType}} के लिए आकार विवरण दर्ज करें।",
+			"shapeCreated": "आकार बनाया गया।",
+			"notCreatingShape": "आप वर्तमान में आकार नहीं बना रहे हैं।",
+			"stillCreatingShape": "सहेजें रद्द. अभी भी आकार बना रहा है.",
+			"compoundShapeNeedsPolygons": "किसी यौगिक में प्रत्येक आकृति में कम से कम 3 बिंदु होने चाहिए।",
+			"pointAlreadyExists": "वहाँ पहले से ही एक बिंदु है",
+			"pointAdded": "बिंदु जोड़ा गया।",
+			"pointRemoved": "बिंदु {{point}} हटाया गया।",
+			"switchedToView": "{{view}} दृश्य पर स्विच किया गया",
+			"statusNotBuilding": "आकार नहीं बना रहा है",
+			"noObjectsInLayer": "इस परत में कोई वस्तु नहीं है।",
+			"enterLayerDetails": "परत विवरण दर्ज करें",
+			"nothingToDelete": "हटाने के लिए कुछ नहीं।",
+			"savingMap": "नक्शा सहेज रहा है...",
+			"mapSaved": "नक्शा सहेजा गया!",
+			"mapSaveFailed": "मानचित्र सहेजना विफल रहा. आपके परिवर्तन सहेजे नहीं गए.",
+			"layerCreated": "परत बनाई गई",
+			"nothingToEdit": "यहां संपादित करने के लिए कोई आकार नहीं है.",
+			"nowEditingShape": "अब {{name}} का संपादन कर रहा हूँ। बिंदुओं को स्थानांतरित करें और पूरा होने पर सहेजें।",
+			"cannotEditShape": "इस आकृति को संपादित नहीं किया जा सकता."
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "परिवेश ध्वनियों को टॉगल करें",
+			"ambientVolumeUp": "परिवेश वॉल्यूम बढ़ाएं",
+			"ambientVolumeDown": "परिवेश वॉल्यूम घटाएं",
+			"playingAmbientSounds": "परिवेश ध्वनियाँ बज रही हैं",
+			"stoppingAmbientSounds": "परिवेश ध्वनियाँ बंद हो रही हैं"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "बहुभुज",
+		"LineString": "रेखा",
+		"Point": "बिंदु",
+		"Compound": "यौगिक"
+	},
+	"distance": {
+		"meters_one": "{{count}} मीटर",
+		"meters_other": "{{count}} मीटर",
+		"unknown": "एक अज्ञात दूरी",
+		"description": {
+			"nearBy": "पास में",
+			"farOff": "दूर",
+			"veryFarOff": "बहुत दूर"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}.",
+		"mapHeadingTyped": "{{type}}.",
+		"mapType": {
+			"standard": "यात्रा मैप",
+			"indoor": "इनडोर मैप",
+			"heatmap": "हीटमैप"
+		},
+		"meters_one": "{{count}} मीटर",
+		"meters_other": "{{count}} मीटर",
+		"dimensions": "पूर्व से पश्चिम लगभग {{eastWest}}, उत्तर से दक्षिण {{northSouth}}।",
+		"positionWithContext": "आप {{context}} पर हैं और {{direction}} की ओर देख रहे हैं।",
+		"facingOnly": "आप {{direction}} की ओर देख रहे हैं।",
+		"featureCountLoaded_one": "{{count}} फ़ीचर लोड हुआ",
+		"featureCountLoaded_other": "{{count}} फ़ीचर लोड हुए",
+		"featureCountWithStepSize": "{{features}}, प्रति कदम {{distance}}।",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} {{type}}",
+		"censusItem_other": "{{count}} {{type}}",
+		"censusOther_one": "{{count}} अन्य प्रकार",
+		"censusOther_other": "{{count}} अन्य प्रकार",
+		"pointsOfInterest": "रुचि के स्थान: {{list}}।",
+		"backgroundSummary": "मुख्यतः {{list}}।",
+		"levels_one": "{{count}} स्तर।",
+		"levels_other": "{{count}} स्तर।",
+		"currentLevel": "अभी {{level}} पर।",
+		"heatmapContext_one": "{{count}} क्षेत्र में {{statistic}} दिखाया जा रहा है।",
+		"heatmapContext_other": "{{count}} क्षेत्रों में {{statistic}} दिखाया जा रहा है।",
+		"landmarkBearing": "{{name}} आपके {{direction}} में है।",
+		"landmarkBearingGrouped": "{{name}} आपके {{list}} में है।"
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "सीधे आगे",
+			"aheadRight": "आगे और दाईं ओर",
+			"directlyRight": "सीधे दाईं ओर",
+			"behindRight": "पीछे और दाईं ओर",
+			"directlyBehind": "सीधे पीछे",
+			"behindLeft": "पीछे और बाईं ओर",
+			"directlyLeft": "सीधे बाईं ओर",
+			"aheadLeft": "आगे और बाईं ओर",
+			"unknown": "एक अज्ञात दिशा में"
+		},
+		"angles": {
+			"errorProcessing": "दिशाओं को संसाधित करने में त्रुटि",
+			"short": {
+				"here": "{{name}} (यहाँ)",
+				"distanceAngle": "{{name}} ({{distance}} {{angle}})"
+			},
+			"long": {
+				"here": "{{name}} यहीं है",
+				"distanceAnglePoint": "{{name}} {{distance}} {{angle}} पर है। निकटतम किनारा {{point}} पर है"
+			}
+		},
+		"cardinal": {
+			"north": "उत्तर",
+			"northeast": "उत्तर-पूर्व",
+			"east": "पूर्व",
+			"southeast": "दक्षिण-पूर्व",
+			"south": "दक्षिण",
+			"southwest": "दक्षिण-पश्चिम",
+			"west": "पश्चिम",
+			"northwest": "उत्तर-पश्चिम"
+		},
+		"sonar": {
+			"ahead": "आगे",
+			"right": "दाईं ओर",
+			"behind": "पीछे",
+			"left": "बाईं ओर",
+			"unknown": "अज्ञात दिशा"
+		},
+		"steps": {
+			"rightHere": "{{name}} यहीं है।",
+			"prefix": "{{name}} है ",
+			"connector": "",
+			"and": " और ",
+			"lateral_one": "{{count}} कदम",
+			"lateral_other": "{{count}} कदम",
+			"forwardBackward_one": "{{count}} कदम",
+			"forwardBackward_other": "{{count}} कदम",
+			"right": "दाएं",
+			"left": "बाएं",
+			"up": "ऊपर",
+			"down": "नीचे",
+			"unreachable": " वर्तमान कदम आकार के साथ अप्राप्य।",
+			"directionsReminder": " अपडेटेड दिशा-निर्देशों के लिए D दबाएँ।"
+		}
+	},
+	"feature": {
+		"unnamed": "अनाम",
+		"selection": {
+			"notInMap": "{{name}}, चयनित, ऑडियो मैप में नहीं है",
+			"accepted": "चयन बदल गया",
+			"rejected": "चयन नहीं बदला"
+		}
+	},
+	"level": {
+		"ground": "भूतल",
+		"underground_one": "{{count}} मंजिल भूमिगत",
+		"underground_other": "{{count}} मंजिलें भूमिगत",
+		"aboveGround": "{{floor}} मंजिल"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "बिंदु पहले से मौजूद है",
+			"pointDoesNotExist": "बिंदु मौजूद नहीं है"
+		},
+		"pointLabel": "बिंदु {{index}}",
+		"pointAdded": "बिंदु जोड़ा गया।",
+		"rectangleCreated": "आयत बनाया गया।",
+		"rectangleComplete": "आयत पूर्ण. इसे बिल्ड मेनू से सहेजें या रद्द करें।",
+		"surfaceLabel": "सतह",
+		"compound": {
+			"noShapeAdded": "कोई आकार नहीं जोड़ा गया। कृपया बिल्ड मेनू से एक आकार जोड़ें।"
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "फ़ीचर चुनें",
+		"noFeatures": "कोई आसपास की सुविधाएँ नहीं।",
+		"selected": "{{name}} चयनित"
+	},
+	"processLayers": {
+		"boundaryName": "नक्शा सीमा",
+		"boundaryDescription": "नक्शा सीमा"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "चौराहा: ऑल्ट तीर कुंजियों का उपयोग करके शाखा चुनें।",
+			"sharpTurn": "तेज मोड़ का पता चला। कृपया ऑल्ट तीर कुंजियों का उपयोग करके शाखा चुनें।",
+			"followingActive": "पुनः सक्षम करने के लिए, सड़क अनुसरण अक्षम करें।"
+		},
+		"intersectionFound": "चौराहा मिला। कृपया ऑल्ट बाएं/दाएं तीर का उपयोग करके एक शाखा चुनें।",
+		"nextPointAt": "अगला बिंदु: {{x}}, {{y}}",
+		"sharpTurnDetected": "तेज मोड़ का पता चला। कृपया ऑल्ट तीर कुंजियों का उपयोग करके शाखा चुनें।",
+		"walkedOffLine": "लाइन से हट गया। बाहर निकल रहा है।",
+		"routeConcluded": "मार्ग निष्कर्ष तक पहुँचा। अनुसरण से बाहर निकल रहा है।",
+		"endOfRoad": "सड़क के अंत तक पहुँच गया। अनुसरण बंद हो गया।",
+		"followingOff": "सड़क अनुसरण बंद।",
+		"noFollowableRoad": "सड़क अनुसरण संभव नहीं है। वर्तमान स्थिति में कोई अनुसरण करने योग्य सड़क नहीं मिली।",
+		"switchedFollowing": "{{name}} का अनुसरण करने के लिए स्विच किया गया",
+		"nowFollowing": "{{name}} का अनुसरण कर रहा है",
+		"noValidDirection": "सड़क अनुसरण के लिए कोई मान्य दिशा नहीं मिली। बाहर निकल रहा है।",
+		"noValidTrackingPoint": "एक मान्य ट्रैकिंग बिंदु निर्धारित नहीं किया जा सका। बाहर निकल रहा है।",
+		"initialTrackingPoint": "प्रारंभिक ट्रैकिंग बिंदु: {{x}}, {{y}}",
+		"turningOnto": "{{name}} पर मुड़ रहा है",
+		"noLeftBranch": "कोई बाईं शाखा उपलब्ध नहीं है।",
+		"noRightBranch": "कोई दाईं शाखा उपलब्ध नहीं है।",
+		"alignedToPath": "पथ पर संरेखित। आंदोलन सक्षम।",
+		"leftRoadsFound": "बाईं सड़कें मिलीं",
+		"noLeftRoads": "कोई बाईं सड़कें नहीं मिलीं",
+		"rightRoadsFound": "दाईं सड़कें मिलीं",
+		"noRightRoads": "कोई दाईं सड़कें नहीं मिलीं",
+		"continuingAhead": "वर्तमान सड़क पर सीधे जारी है।",
+		"roadsAheadFound": "आगे सड़कें मिलीं",
+		"noRoadsAhead": "आगे कोई सड़कें नहीं मिलीं",
+		"chooseLineTitle": "अनुसरण के लिए एक रेखा चुनें",
+		"sharpTurnPrompt": "सड़क {{direction}} मुड़ती है। जारी रखने के लिए {{key}} दबाएँ।",
+		"intersectionPrompt": "{{name}}। मुड़ने के लिए {{left}} या {{right}} दबाएँ, या जारी रखने के लिए {{ahead}} दबाएँ।",
+		"noOtherRoadsHere": "यहाँ कोई अन्य सड़क नहीं है। {{name}} पर जारी।",
+		"notEnabled": "सड़क अनुसरण सक्षम नहीं है।",
+		"noTurnPending": "मुड़ने की आवश्यकता नहीं है। {{name}} के साथ चलते रहें।"
+	},
+	"sidebar": {
+		"backTo": "{{screen}} पर वापस जाएँ",
+		"ariaLabel": "साइडबार",
+		"toggleButtonHide": "मेनू छिपाएं",
+		"toggleButtonShow": "मेनू दिखाएं",
+		"filters": {
+			"modeScan": "केवल मेनू और स्कैन",
+			"modeGlobal": "पूरा नक्शा",
+			"modeTactile": "केवल स्पर्श डिस्प्ले",
+			"filterModeLabel": "फ़िल्टर मोड",
+			"applyButton": "लागू करें",
+			"cancelButton": "रद्द करें",
+			"dialogTitle": "वस्तुओं को फ़िल्टर करें",
+			"selectAllLabel": "सभी फ़िल्टर चुनें",
+			"dataSelectionAll": "{{column}} के सभी मान",
+			"dataSelectionTitle": "डेटा चयन",
+			"dataSelectionHelp": "चुनें कि तालिका की कौन सी पंक्तियाँ गिनी जाएँ। मानचित्र पूरे मानचित्र के लिए चुनी गई पंक्तियों को फिर से जोड़ता है, इसलिए मान, रंग, ध्वनियाँ और डेटा तालिका साथ में बदलते हैं। बिना चुनी गई पंक्तियों वाले स्थान 0 दिखाते हैं, और बिना चुनी गई पंक्तियों वाले बिंदु मानचित्र से हट जाते हैं।",
+			"dataSelectionNone": "{{column}} का कम से कम एक मान चुनें।",
+			"dataSelectionApplying": "चुनी गई पंक्तियाँ जोड़ी जा रही हैं।",
+			"dataSelectionApplied": "डेटा चयन लागू किया गया।",
+			"dataSelectionFailed": "डेटा चयन लागू नहीं किया जा सका।"
+		},
+		"featureCards": {
+			"ariaLabel": "फ़ीचर कार्ड",
+			"showMore": "{{count}} और फ़ीचर दिखाएँ ({{remaining}} नहीं दिखाए गए)"
+		},
+		"featureCard": {
+			"ariaLabel": "फ़ीचर कार्ड",
+			"nameLabel": "नाम:",
+			"otherProperties": "अन्य विशेषताएँ",
+			"noProperties": "प्रदर्शित करने के लिए कोई विशेषताएँ नहीं हैं।",
+			"showFullValue": "पूरा मान दिखाएँ",
+			"collapseValue": "मान संक्षिप्त करें",
+			"errorDisplayingValue": "मान प्रदर्शित करने में त्रुटि"
+		},
+		"settings": {
+			"audioSettingsTitle": "ऑडियो सेटिंग्स",
+			"visualSettingsTitle": "दृश्य सेटिंग्स",
+			"soundVolumesLegend": "ध्वनि वॉल्यूम",
+			"volumeGlobal": "वैश्विक",
+			"volumeTTS": "टेक्स्ट-टू-स्पीच",
+			"volumeUI": "उपयोगकर्ता इंटरफ़ेस",
+			"volumeAmbient": "परिवेश",
+			"volumeEncounter": "मुठभेड़",
+			"voiceChanged": "आवाज़ {{voiceName}} में बदल गई",
+			"chooseVoice": "अपनी आवाज़ चुनें",
+			"voiceSelectHint": "स्क्रीन रीडर का उपयोग करते समय विकल्प देखने के लिए Alt+नीचे तीर दबाएँ",
+			"sonarSettingsLegend": "सोनार सेटिंग्स",
+			"sonarScanDistanceLabel": "सोनार सीमा (कदम)",
+			"lineWidthLabel": "रेखा चौड़ाई",
+			"borderWidthLabel": "सीमा चौड़ाई",
+			"fillOpacityLabel": "भरण अपारदर्शिता",
+			"pixelsValue_one": "{{count}} पिक्सेल",
+			"pixelsValue_other": "{{count}} पिक्सेल",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "मानचित्र पर फ़िल्टर किए गए फीचर हाइलाइट करें"
+		},
+		"demo": {
+			"findLaserHarp": "आपको L दबाकर फिर Enter दबाकर लेजर हार्प ढूंढना होगा। यह सही आइटम नहीं है।",
+			"findNewOrleansMarriott": "आपको N दबाकर फिर Enter दबाकर न्यू ऑरलियन्स मैरियट खोजना होगा। यह सही आइटम नहीं है।"
+		},
+		"screens": {
+			"mainMenu": "मुख्य मेनू",
+			"object": "वस्तु",
+			"route": "मार्ग",
+			"settings": "सेटिंग्स"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "ध्वनियाँ सक्षम करें और नक्शे पर जाएं",
+		"skip": "नक्शे पर जाएं"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "आप कैसे चलते हैं",
+			"grid": "ग्रिड: हर बार चलने के बाद आपकी स्थिति बताने वाला संदेश",
+			"firstPerson": "प्रथम पुरुष: चलते समय ध्वनियाँ, और किसी वस्तु में प्रवेश करने या छोड़ने पर संदेश"
+		},
+		"other": "अन्य",
+		"heatmap": {
+			"title": "लेजेंड",
+			"showLayer": "{{layer}} दिखाएँ",
+			"openDataTable": "डेटा तालिका खोलें",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": ", ",
+			"altTerminator": ".",
+			"continuousColors": "सतत रंग",
+			"continuousRange": "{{statistic}} के लिए सतत रंग पैमाना: {{minimum}} से {{maximum}} तक।",
+			"colorScale": "रंग पैमाना",
+			"rangesMode": "श्रेणियाँ",
+			"continuousMode": "सतत",
+			"patternRanges": "पैटर्न श्रेणियाँ"
+		},
+		"travel": {
+			"levelsTitle": "स्तर",
+			"sourcesTitle": "डेटा स्रोत",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}, चयनित",
+			"layerVisibleSpeech": "{{name}}, दृश्यमान",
+			"layerHiddenSpeech": "{{name}}, छुपा हुआ",
+			"unboundSource": "{{name}}, ऑडियो मैप में नहीं है"
+		},
+		"vectorStyle": {
+			"showIllustrated": "चित्रित शैली दिखाएँ",
+			"showPatterns": "पैटर्न दिखाएँ",
+			"showColors": "रंग दिखाएँ",
+			"viewAll": "पूरा लेजेंड देखें",
+			"fullTitle": "लेजेंड",
+			"fullDescription": "वर्तमान रंग और पैटर्न शैलियों के साथ सभी नियम प्रकारों की पूरी सूची।",
+			"back": "कॉम्पैक्ट लेजेंड पर वापस जाएँ",
+			"modeTogglesAria": "शैली मोड टॉगल",
+			"modeTogglesDialogAria": "शैली मोड टॉगल संवाद",
+			"colors": {
+				"black": "काला",
+				"white": "सफ़ेद",
+				"gray": "धूसर",
+				"red": "लाल",
+				"orange": "नारंगी",
+				"yellow": "पीला",
+				"green": "हरा",
+				"cyan": "सियान",
+				"blue": "नीला",
+				"purple": "बैंगनी",
+				"pink": "गुलाबी",
+				"brown": "भूरा"
+			},
+			"patterns": {
+				"dots": "बिंदीदार पैटर्न",
+				"squares": "चौकोर पैटर्न",
+				"grid": "ग्रिड पैटर्न",
+				"diagonal": "तिरछी पट्टी पैटर्न",
+				"cross": "क्रॉसहैच पैटर्न",
+				"chevron": "शेवरॉन पैटर्न",
+				"caret": "केरेट पैटर्न",
+				"horizontal": "क्षैतिज पट्टी पैटर्न",
+				"vertical": "ऊर्ध्वाधर पट्टी पैटर्न",
+				"ring": "छल्ला पैटर्न"
+			},
+			"items": {
+				"water": {
+					"label": "जल",
+					"description": "झीलें, नदियाँ और पानी से संबंधित इकाइयाँ"
+				},
+				"map_units": {
+					"label": "मानचित्र इकाइयाँ",
+					"description": "भूवैज्ञानिक मानचित्र इकाइयाँ और संरचनाएँ"
+				},
+				"counties_territories": {
+					"label": "काउंटी/क्षेत्र",
+					"description": "प्रशासनिक और संधि सीमाएँ"
+				},
+				"contacts_boundaries": {
+					"label": "संपर्क/सीमाएँ",
+					"description": "सीमा और संपर्क रेखाएँ"
+				},
+				"walkways": {
+					"label": "पैदल मार्ग",
+					"description": "गलियारे, कॉरिडोर और आवागमन क्षेत्र"
+				},
+				"doors_openings": {
+					"label": "दरवाज़े/खुलाव",
+					"description": "दरवाज़े, प्रवेश और निकास"
+				},
+				"rooms_office": {
+					"label": "कमरे/कार्यालय",
+					"description": "कमरे, कार्यालय और बंद स्थान"
+				},
+				"amenities": {
+					"label": "सुविधाएँ",
+					"description": "शौचालय, लिफ्ट, कियोस्क और सुविधाएँ"
+				},
+				"green_areas": {
+					"label": "हरित क्षेत्र",
+					"description": "पार्क, घास, जंगल और मनोरंजन क्षेत्र"
+				},
+				"road_network": {
+					"label": "सड़क नेटवर्क",
+					"description": "सड़कें, फुटपाथ, रास्ते और कर्ब"
+				},
+				"buildings_poi": {
+					"label": "भवन/रुचि बिंदु",
+					"description": "भवन, स्टेशन, स्थल और सुविधाएँ"
+				}
+			}
+		},
+		"displayType": {
+			"title": "प्रदर्शन प्रकार",
+			"popup": "पॉपअप",
+			"tooltip": "टूलटिप"
+		},
+		"soundSetting": {
+			"mute": "ध्वनियाँ म्यूट करें ({{label}})",
+			"enable": "ध्वनियाँ सक्षम करें ({{label}})"
+		},
+		"speechMode": {
+			"title": "भाषण मोड",
+			"screenReader": "स्क्रीन रीडर",
+			"tts": "टेक्स्ट-टू-स्पीच"
+		},
+		"unitSystem": {
+			"title": "इकाई प्रणाली",
+			"metric": "मीट्रिक (मीटर, किलोमीटर)",
+			"imperial": "इंपीरियल (फीट, मील)"
+		},
+		"turnAngle": {
+			"label": "मोड़ कोण",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "टेक्स्ट स्पेसिंग बढ़ाएँ"
+		},
+		"borderWidth": {
+			"label": "सीमा चौड़ाई",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "सांख्यिकी"
+		},
+		"fillOpacity": {
+			"label": "भरण अपारदर्शिता",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "ट्यूटोरियल और कीबोर्ड सहायता",
+		"tutorialLink": "ट्यूटोरियल पढ़ें (लिंक नई विंडो में खुलता है)",
+		"stepSize": "वर्तमान कदम आकार {{distance}} है"
+	},
+	"tactileInput": {
+		"dots": "बिंदु {{dots}}",
+		"allSix": "सभी छह बिंदु",
+		"then": ", फिर ",
+		"hint": "DOT Pad पर {{keys}} दबाएँ।",
+		"menuHint": "DOT Pad पर बिंदु 5 सूची में नीचे जाता है, बिंदु 2 ऊपर, बिंदु 6 आइटम खोलता है, और कोई अक्षर उस अक्षर से शुरू होने वाले अगले आइटम पर ले जाता है।",
+		"movementHint": "DOT Pad पर बिंदु 2 आगे, बिंदु 5 पीछे, बिंदु 3 बाएँ और बिंदु 6 दाएँ है। बिंदु 1-4 आगे अगली सुविधा पर, बिंदु 1-3 बाएँ और बिंदु 4-6 दाएँ ले जाते हैं।",
+		"welcome": "DOT Pad जुड़ गया। यह संदेश पिन क्षेत्र पर लिखा है। बिंदु 5 अगले पृष्ठ पर जाता है, बिंदु 2 पिछले पृष्ठ पर, और बिंदु 3 इसे बंद करता है। मानचित्र पर, बिंदु 2 आगे, बिंदु 5 पीछे, बिंदु 3 बाएँ और बिंदु 6 दाएँ ले जाता है। चलते रहने के लिए कुंजी दबाए रखें। ब्रेल अक्षर कमांड चलाते हैं: s स्कैन करता है, m सुविधाओं की सूची देता है, o वर्तमान सुविधा की ओर मुख करता है। कमांड मेनू के लिए सभी छह बिंदु दबाएँ। बिंदु 4-5-6 टेक्स्ट पंक्ति में किसी संदेश का अगला भाग दिखाते हैं और बिंदु 4-5 पिछला भाग। पूरी कुंजी सूची के लिए अक्षर h, बिंदु 1-2-5 दबाएँ।",
+		"helpTitle": "DOT Pad कुंजियाँ",
+		"dotsColumn": "बिंदु",
+		"actions": {
+			"panLeft": "स्पर्श डिस्प्ले को बाएँ खिसकाता है",
+			"panRight": "स्पर्श डिस्प्ले को दाएँ खिसकाता है",
+			"commandMenu": "कमांड मेनू खोलता है, या कोई मेनू खुला हो तो सभी मेनू बंद करता है",
+			"nextChunk": "टेक्स्ट पंक्ति में संदेश का अगला भाग दिखाता है",
+			"previousChunk": "टेक्स्ट पंक्ति में संदेश का पिछला भाग दिखाता है",
+			"numberSign": "संख्या चिह्न। बुकमार्क 1 से 0 पर जाने के लिए इसके बाद a से j तक कोई अक्षर दबाएँ",
+			"menuPrevious": "मेनू में, पिछले आइटम पर जाता है",
+			"menuNext": "मेनू में, अगले आइटम पर जाता है",
+			"menuActivate": "मेनू में, चयनित आइटम खोलता है",
+			"menuBack": "मेनू में, एक स्तर पीछे जाता है",
+			"menuCloseAll": "मेनू में, सभी मेनू बंद करता है"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "कुंजी",
+		"descriptionColumn": "विवरण",
+		"jumpBookmark": "बुकमार्क 1-0 पर जाएं",
+		"setBookmark": "बुकमार्क 1-0 सेट करें",
+		"keys": {
+			"Backslash": "बैकस्लैश",
+			"Space": "स्पेस"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Control",
+			"Meta": "Command",
+			"Shift": "Shift"
+		},
+		"states": {
+			"pressed": "दबाया गया",
+			"released": "छोड़ा गया"
+		}
+	},
+	"onboarding": {
+		"closeButton": "बंद करें",
+		"welcomeTitle": "ऑडियोम में आपका स्वागत है!",
+		"descriptionNotDemo": "ऑडियोम में, आप किसी भी सामान्य नक्शे की तरह ही रुचि के स्थानों पर क्लिक करके जानकारी पा सकते हैं। आप सर्च सुविधा का उपयोग करके विशिष्ट स्थान भी खोज सकते हैं।",
+		"descriptionDemo": "शुरू करने के लिए \"ध्वनि सक्षम करें और नक्शे पर जाएं\" बटन दबाएं और कोई भी कुंजी या कमांड दबाएं! कोई भी कुंजी दबाने के बाद, ऑडियो संकेतों और निर्देशों को ध्यान से सुनें।",
+		"keyboardPrompt": "ऑडियो मैप को सक्रिय करने और शुरू करने के लिए तीर कुंजियों को दबाने का प्रयास करें!",
+		"touchPrompt": "शुरू करने के लिए तीर कुंजियों पर टैप करने का प्रयास करें!",
+		"tutorialButton": "इंटरैक्टिव ट्यूटोरियल देखें",
+		"newWindowHint": "(नई विंडो में खुलता है)",
+		"openMainMenuButton": "मुख्य मेनू खोलें",
+		"openCommandMenuButton": "कमांड मेनू खोलें"
+	},
+	"loading": {
+		"text": "ऑडियोम लोड हो रहा है...",
+		"resources": "ध्वनियाँ और घटक लोड हो रहे हैं…",
+		"map": "मानचित्र डेटा तैयार हो रहा है…",
+		"controls": "मानचित्र नियंत्रण सेट हो रहे हैं…",
+		"stage": "चरण {{current}} / {{total}}"
+	},
+	"globalSoundToggle": {
+		"mute": "वैश्विक ध्वनियाँ म्यूट करें",
+		"enable": "वैश्विक ध्वनियाँ सक्षम करें"
+	},
+	"themeToggle": {
+		"switchToLight": "लाइट मोड पर स्विच करें",
+		"switchToDark": "डार्क मोड पर स्विच करें"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "डेमो मोड समाप्त करें",
+			"openCommandMenu": "कमांड मेनू खोलें",
+			"openMainMenu": "मुख्य मेनू खोलें",
+			"openMapsMenu": "नक्शे मेनू खोलें",
+			"speechHistoryPreviousMessage": "पिछला भाषण संदेश",
+			"speechHistoryNextMessage": "अगला भाषण संदेश",
+			"speechHistoryFirstMessage": "पहला भाषण संदेश",
+			"speechHistoryLastMessage": "अंतिम भाषण संदेश",
+			"toggleDebugDialog": "फीचर डिबग डायलॉग टॉगल करें",
+			"replayOrientationBriefing": "ओरिएंटेशन विवरण फिर से चलाएँ"
+		},
+		"commandMenuTitle": "कमांड मेनू",
+		"mapHeading": "ऑडियो मैप",
+		"skipToVisualMap": "दृश्य मानचित्र पर जाएँ",
+		"enterMapFullscreen": "मानचित्र को फ़ुलस्क्रीन में दिखाएँ",
+		"exitMapFullscreen": "मानचित्र के फ़ुलस्क्रीन मोड से बाहर निकलें",
+		"poweredBy": "द्वारा संचालित",
+		"opensInNewWindow": "(नई विंडो में खुलता है)",
+		"featureCountLoadedSingular": "{{count}} सुविधा लोड हुई",
+		"featureCountLoadedPlural": "{{count}} सुविधाएँ लोड हुईं",
+		"featureCountWithStepSize": "{{features}}, प्रति कदम {{distance}}",
+		"assetError": {
+			"baselayer": "दृश्य बेस लेयर लोड नहीं हो सकी। नक्शे की ऑडियो सुविधाएँ अभी भी काम करती हैं।",
+			"soundpack": "चयनित साउंड पैक लोड नहीं हो सका। जहाँ संभव हो, डिफ़ॉल्ट ध्वनियों का उपयोग किया जा रहा है।",
+			"audio": "नक्शे की ध्वनियाँ लोड नहीं हो सकीं, इसलिए नक्शा मौन है। बोले गए संदेश अभी भी काम करते हैं। दोबारा कोशिश करने के लिए ध्वनि बंद करें और फिर चालू करें।",
+			"basemapStyle": "Esri मानचित्र शैली लोड नहीं हो सकी, इसलिए डिफ़ॉल्ट शैली दिखाई जा रही है। मानचित्र की ऑडियो सुविधाएँ अब भी काम करती हैं।",
+			"renderer": "मानचित्र के नियंत्रण लोड नहीं हो सके। फिर से प्रयास करें। यदि समस्या बनी रहती है, तो पृष्ठ को फिर से लोड करें।"
+		},
+		"invalidNavigationFrame": "अमान्य नेविगेशन फ़्रेम। map या cameraBearing का उपयोग करें।",
+		"cameraBearingNeedsVisualMap": "कैमरा-सापेक्ष नेविगेशन के लिए एक दृश्य मैप चाहिए। यह मैप स्वयं मैप के सापेक्ष दिशाओं का उपयोग करता है।"
+	},
+	"createObject": {
+		"dialogTitle": "वस्तु बनाएँ",
+		"nameLabel": "वस्तु का नाम",
+		"descriptionLabel": "विवरण",
+		"passableLabel": "पारगम्य",
+		"detectedShapeType": "आकार प्रकार:{{type}}",
+		"propertiesLabel": "संपादन योग्य गुण",
+		"saveButton": "नई वस्तु सहेजें",
+		"validation": {
+			"nameRequired": "वस्तु का नाम आवश्यक है।"
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "सभी वस्तुएँ",
+		"noFeaturesAvailable": "कोई वस्तु उपलब्ध नहीं",
+		"showingOnGoogleMaps": "गूगल मैप्स पर दिखा रहा है",
+		"downloadMap": "नक्शा डाउनलोड करें",
+		"showOnGoogleMaps": "गूगल मैप्स पर दिखाएँ (नए टैब में खुलता है)",
+		"openInMapsApp": "मैप्स ऐप में नेविगेट करें",
+		"openingInMapsApp": "मैप्स ऐप में खोल रहा है",
+		"layers": "लेयर्स",
+		"levels": "स्तर",
+		"displayOptions": {
+			"title": "नक्शा प्रदर्शन विकल्प",
+			"layoutGroup": "स्क्रीन लेआउट",
+			"responsiveLayout": "स्वचालित लेआउट",
+			"desktopLayout": "डेस्कटॉप लेआउट",
+			"mobileLayout": "मोबाइल लेआउट",
+			"graphicGroup": "ग्राफ़िक नक्शा प्रदर्शन",
+			"mapDisplayGroup": "नक्शा प्रदर्शन",
+			"stylingGroup": "दृश्य शैली",
+			"mapStyleLabel": "रंग शैली",
+			"elementsGroup": "नक्शे के तत्व",
+			"hideGraphicMap": "नक्शा प्रदर्शन छिपाएँ",
+			"showGraphicMap": "नक्शा प्रदर्शन दिखाएँ",
+			"outdoorStyle": "आउटडोर",
+			"indoorStyle": "इनडोर",
+			"illustrationLayer": "चित्रण लेयर",
+			"patterns": "पैटर्न",
+			"colors": "रंग",
+			"pointMarkers": "पॉइंट मार्कर",
+			"objectLabels": "ऑब्जेक्ट लेबल",
+			"tactilePinView": "स्पर्शनीय पिन डीबग दृश्य",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "USB से DOT Pad कनेक्ट करें",
+				"connectBle": "Bluetooth से DOT Pad कनेक्ट करें",
+				"disconnect": "DOT Pad डिस्कनेक्ट करें",
+				"cancel": "DOT Pad कनेक्शन रद्द करें",
+				"disconnected": "DOT Pad डिस्कनेक्ट है।",
+				"connectingUsb": "USB से DOT Pad कनेक्ट हो रहा है।",
+				"connectingBle": "Bluetooth से DOT Pad कनेक्ट हो रहा है।",
+				"connectedX": "DOT Pad X कनेक्ट है। रीफ़्रेश समय: {{refreshTime}} मिलीसेकंड।",
+				"connectedGen1": "पहली पीढ़ी का DOT Pad कनेक्ट है। रीफ़्रेश समय: {{refreshTime}} मिलीसेकंड।",
+				"error": "DOT Pad त्रुटि: {{message}}",
+				"genOneUpdate": "DOT Pad अपडेट होते समय अपने हाथ उठा लें।",
+				"zoomIn": "स्पर्शनीय दृश्य ज़ूम इन करें",
+				"zoomOut": "स्पर्शनीय दृश्य ज़ूम आउट करें",
+				"tactileScale": "स्पर्शनीय स्केल: प्रति पिन {{distance}}"
+			},
+			"tactileLegend": {
+				"avatar": "अवतार",
+				"heading": "दिशा",
+				"blockedBoundary": "अवरुद्ध सीमा",
+				"destination": "गंतव्य",
+				"route": "मार्ग"
+			},
+			"unavailable": "उपलब्ध नहीं",
+			"mapDisplayRequired": "इस नियंत्रण का उपयोग करने के लिए नक्शा प्रदर्शन चालू करें।",
+			"mapDisplayControlledByUrl": "नक्शा प्रदर्शन इस लिंक द्वारा नियंत्रित है और यहाँ चालू नहीं किया जा सकता।",
+			"illustrationBlocksStyles": "वेक्टर शैली संपादित करने के लिए चित्रण लेयर छिपाएँ।",
+			"colorsRequired": "इनडोर या आउटडोर चुनने के लिए रंग चालू करें।",
+			"visualStyleRequired": "ऑब्जेक्ट लेबल दिखाने के लिए इनडोर या आउटडोर चुनें।",
+			"illustrationMissing": "इस नक्शे में कोई चित्रण लेयर नहीं है।",
+			"pointsMissing": "इस नक्शे में कोई पॉइंट ऑब्जेक्ट नहीं है।",
+			"labelsBlockedByIllustration": "ऑब्जेक्ट लेबल दिखाने के लिए चित्रण लेयर छिपाएँ।"
+		},
+		"learnSounds": "ध्वनियाँ सीखें",
+		"language": "भाषा"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "यह ध्वनि उपलब्ध नहीं है",
+		"categories": {
+			"uiSounds": "इंटरफ़ेस ध्वनियाँ",
+			"navigationSounds": "नेविगेशन ध्वनियाँ",
+			"featureSounds": "वस्तु ध्वनियाँ"
+		},
+		"ui": {
+			"menuOpen": "मेनू खुला",
+			"menuClose": "मेनू बंद",
+			"menuSelect": "मेनू चयन",
+			"subMenuOpen": "सब-मेनू खुला",
+			"subMenuClose": "सब-मेनू बंद",
+			"dialogOpen": "संवाद खुला",
+			"dialogClose": "संवाद बंद",
+			"success": "सफलता",
+			"error": "त्रुटि",
+			"loading": "लोड हो रहा है",
+			"loadingDone": "लोडिंग पूर्ण",
+			"emptyGrid": "खाली ग्रिड",
+			"boundaryHit": "सीमा पर पहुँचे",
+			"volumeCue": "वॉल्यूम संकेत",
+			"routeProgress": "मार्ग प्रगति",
+			"recall": "याद करें",
+			"miscDown": "विविध - नीचे",
+			"miscUp": "विविध - ऊपर"
+		},
+		"navigation": {
+			"radar": "रडार पिंग",
+			"radarDoor": "रडार द्वार पहचान",
+			"radarWall": "रडार दीवार पहचान",
+			"followingStart": "अनुसरण शुरू",
+			"followingNext": "अनुसरण - अगला कदम",
+			"followingStop": "अनुसरण बंद",
+			"directionsProgress": "दिशा प्रगति"
+		},
+		"features": {
+			"noFeatureSounds": "इस नक्शे पर कोई वस्तु ध्वनि उपलब्ध नहीं",
+			"playingShort": "छोटी ध्वनि बजाना: {{name}}",
+			"playingAmbient": "परिवेश ध्वनि बजाना: {{name}}"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "पता खोजें",
+		"covidHeatmap": "COVID-19 हीटमैप",
+		"closingMenu": "मेनू बंद हो रहा है"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "विशिष्ट वस्तुओं पर जाना डेमो मोड में अक्षम है। कृपया इसके बजाय दिशाएँ चुनें।",
+		"goDisabledBorder": "कृपया पहले सीमा मोड अक्षम करें।",
+		"descriptionDisabledDemo": "विवरण डेमो मोड में अक्षम हैं। कृपया इसके बजाय दिशाएँ चुनें।",
+		"listenDisabledDemo": "सुनना डेमो मोड में अक्षम है। कृपया इसके बजाय दिशाएँ चुनें।",
+		"objectCardDisabledDemo": "ऑब्जेक्ट कार्ड डेमो मोड में अक्षम है। कृपया इसके बजाय दिशाएँ चुनें।",
+		"noAssociatedSound": "{{name}} के साथ कोई संबद्ध ध्वनि नहीं है",
+		"directions": "दिशाएँ",
+		"stoppedTracking": "{{name}} का ट्रैकिंग बंद कर दिया गया",
+		"tracking": "{{name}} को ट्रैक किया जा रहा है",
+		"arrivedAtDestination": "आप {{name}} पहुँच गए हैं",
+		"routeDisabledDemo": "रूटिंग डेमो मोड में अक्षम है। कृपया इसके बजाय दिशाएँ चुनें।",
+		"calculatingRoute": "मार्ग की गणना की जा रही है...",
+		"routeCalculationFailed": "मार्ग गणना विफल",
+		"go": "जाओ",
+		"description": "विवरण",
+		"objectCard": "ऑब्जेक्ट कार्ड",
+		"listen": "सुनो",
+		"untrack": "अनट्रैक करें",
+		"track": "ट्रैक करें",
+		"routeTo": "मार्ग"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "संदेशों का इतिहास"
+	},
+	"orientationDialog": {
+		"title": "दिशा सेट करें",
+		"label": "दिशा (डिग्री)",
+		"helperText": "0 से 360 तक संख्या दर्ज करें (दशमलव मान्य हैं)। 0 = उत्तर, 90 = पूर्व, 180 = दक्षिण, 270 = पश्चिम.",
+		"submitButton": "दिशा सेट करें",
+		"validation": {
+			"required": "दिशा आवश्यक है.",
+			"invalidFormat": "दिशा एक मान्य संख्या होनी चाहिए.",
+			"outOfRange": "दिशा 0 और 360 के बीच होनी चाहिए."
+		}
+	},
+	"coordinateDialog": {
+		"title": "पर जाएँ",
+		"actionToolbar": {
+			"go": "जाएँ",
+			"listen": "सुनें",
+			"description": "विवरण",
+			"directions": "दिशाएँ",
+			"noSound": "{{name}} के साथ कोई संबद्ध ध्वनि नहीं है।",
+			"noDescription": "{{name}} के लिए कोई विवरण उपलब्ध नहीं है।"
+		},
+		"searchTab": {
+			"tabName": "खोजें",
+			"comboboxLabel": "वस्तु",
+			"comboboxDescription": "इस नक्शे में 100 से अधिक वस्तुएँ हैं, परिणामों को सीमित करने के लिए वस्तु के नाम से खोजें।",
+			"unnamedObject": "अनाम",
+			"noResults": "कोई परिणाम नहीं मिला।"
+		},
+		"coordinateTab": {
+			"tabName": "निर्देशांक",
+			"coordinatesLabel": "निर्देशांक (x, y)",
+			"coordinatesHelperText": "निर्देशांक x,y प्रारूप में दर्ज करें।",
+			"coordinateSystemLabel": "निर्देशांक प्रणाली",
+			"coordinateSystemInternal": "आंतरिक",
+			"coordinateSystemExternal": "बाहरी",
+			"submitButton": "सबमिट करें",
+			"validation": {
+				"invalidOrOutOfBounds": "निर्देशांक अमान्य हैं या सीमा से बाहर हैं।",
+				"required": "निर्देशांक आवश्यक हैं।",
+				"invalidFormat": "निर्देशांक 'x, y' प्रारूप में दो संख्याएँ होनी चाहिए।"
+			}
+		},
+		"addressTab": {
+			"tabName": "पता",
+			"comboboxLabel": "पता",
+			"prompt": "कोई पता लिखें।",
+			"searching": "खोज रहे हैं…",
+			"noResults": "कोई पता नहीं मिला।",
+			"unavailable": "पता खोज उपलब्ध नहीं है।",
+			"go": "जाएँ",
+			"poweredBy": "Esri द्वारा संचालित",
+			"outOfBounds": "{{address}} इस मानचित्र के बाहर है।",
+			"loading": "{{address}} लोड हो रहा है…",
+			"stillLoading": "{{address}} अभी भी लोड हो रहा है।"
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "ऑडियो मैप शुरू करें",
+		"audioMapOn": "ऑडियो मैप चालू है",
+		"keyboardInstruction": "अवतार सक्रिय होने पर घूमने के लिए कीबोर्ड का उपयोग करें!",
+		"tutorialReady": "ट्यूटोरियल तैयार है। शुरू करने के लिए कोई भी कुंजी दबाएँ।"
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "नाम",
+			"totalCases": "कुल मामले",
+			"casesPerOneMillion": "प्रति दस लाख मामले",
+			"casesToday": "आज के मामले",
+			"totalDeaths": "कुल मौतें",
+			"deathsToday": "आज की मौतें",
+			"deathsPerOneMillion": "प्रति दस लाख मौतें",
+			"totalTests": "कुल परीक्षण",
+			"testsPerOneMillion": "प्रति दस लाख परीक्षण"
+		},
+		"messages": {
+			"exportingData": "डेटा को csv में निर्यात किया जा रहा है",
+			"switchToNonTextColumn": "ऑडियो संकेत के लिए कृपया गैर-पाठ स्तंभ पर स्विच करें",
+			"rangeInfo": "न्यूनतम: {{min}}, अधिकतम: {{max}}",
+			"instrumentInfo": "वाद्य के साथ बजा रहे हैं: {{instrument}}"
+		},
+		"speech": {
+			"columnHeader": "{{value}} स्तंभ शीर्षक पंक्ति 1 स्तंभ {{column}}",
+			"rowHeader": "{{value}} पंक्ति शीर्षक पंक्ति {{row}} {{columnTitle}} स्तंभ 1",
+			"dataCell": "{{value}} {{rowTitle}} पंक्ति {{row}} {{columnTitle}} स्तंभ {{column}}",
+			"noData": "कोई डेटा नहीं",
+			"unknownRow": "अज्ञात"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "आपके स्क्रीन रीडर का उपयोग किया जा रहा है",
+			"usingWebTTS": "वेब टेक्स्ट-टू-स्पीच का उपयोग किया जा रहा है",
+			"ttsVolumeSet": "टेक्स्ट-टू-स्पीच वॉल्यूम {{volume}} प्रतिशत पर सेट किया गया।"
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "ट्यूटोरियल में यह बंद है",
+		"creationMenu": {
+			"freehand": "फ्रीहैंड",
+			"rectangleCreator": "आयत निर्माता",
+			"compoundShape": "यौगिक आकार",
+			"editExisting": "इस आकृति को संपादित करें",
+			"alreadyBuildingCompound": "पहले से ही यौगिक आकार बना रहा है।"
+		},
+		"editMenu": {
+			"addRing": "रिंग जोड़ें (फ्रीहैंड अंक)",
+			"editBoundary": "सीमा संपादित करें",
+			"viewMode": "देखें: {{mode}}",
+			"save": "सहेजें",
+			"cancel": "रद्द करें",
+			"noShapeCreated": "कोई आकार नहीं बनाया गया।",
+			"buildingCancelled": "निर्माण रद्द कर दिया गया।"
+		},
+		"deleteMenu": {
+			"deletedObject": "वस्तु {{name}} हटाई गई"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "फ़ीचर चुनें",
+			"defaultEmptyMessage": "कोई आसपास की वस्तुएँ नहीं।"
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "डेमो में वस्तुओं को फ़िल्टर करना अक्षम है।",
+			"filterObjects": "वस्तुओं को फ़िल्टर करें",
+			"objectTypes": "वस्तु प्रकार"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "अवर्गीकृत",
+			"noTypes": "कोई वस्तु प्रकार उपलब्ध नहीं"
+		},
+		"routeFeatureMenu": {
+			"go": "जाओ",
+			"directions": "दिशाएँ"
+		},
+		"routeMenu": {
+			"completed": "पूर्ण हुआ",
+			"noRouteFound": "कोई मार्ग नहीं मिला।",
+			"calculatingRoute": "मार्ग की गणना की जा रही है..."
+		},
+		"compoundMenu": {
+			"title": "यौगिक आकार विकल्प",
+			"shapeWithIndex": "आकार {{index}}",
+			"saveCompoundShape": "यौगिक आकार सहेजें",
+			"cancel": "रद्द करना"
+		},
+		"commandCategories": {
+			"explore": "खोजें",
+			"navigation": "नेविगेशन",
+			"movement": "मुड़ना और चलना",
+			"adjustments": "समायोजन",
+			"audio": "ऑडियो",
+			"bookmarks": "बुकमार्क",
+			"building": "मानचित्र निर्माण",
+			"menus": "मेनू और सहायता"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "बंद करें"
+	},
+	"dataDialog": {
+		"defaultTitle": "डेटा अवलोकन",
+		"csvExported": "CSV निर्यात किया गया"
+	},
+	"debug": {
+		"title": "फ़ीचर डीबग ग्रिड",
+		"csvExported": "Feature डेटा CSV में एक्सपोर्ट किया गया"
+	},
+	"toast": {
+		"actionAvailable": ". उपलब्ध कार्रवाई: {{label}}।"
+	},
+	"layerForm": {
+		"createLayer": "लेयर बनाएं",
+		"name": "नाम",
+		"nameRequired": "नाम आवश्यक है।",
+		"description": "विवरण",
+		"descriptionRequired": "विवरण आवश्यक है।",
+		"submit": "सबमिट"
+	},
+	"speechLog": {
+		"pauseSubtitles": "उपशीर्षक रोकें",
+		"subtitles": "मानचित्र के उपशीर्षक",
+		"title": "संदेशों का इतिहास",
+		"empty": "अभी कोई संदेश लॉग नहीं हुआ।",
+		"messageLog": "संदेशों का इतिहास",
+		"activateHint": "लॉग किए गए संदेश देखने के लिए ऑडियो मानचित्र सक्रिय करें।"
+	},
+	"keyValueCell": {
+		"noResults": "कोई परिणाम नहीं मिला।",
+		"edit": "संपादित करें",
+		"key": "कुंजी",
+		"value": "मान",
+		"addProperty": "नई प्रॉपर्टी जोड़ें"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "यूज़र इंटरफ़ेस की अधिकतम आवाज़।",
+			"maximumEncounterVolume": "मुठभेड़ ध्वनियों की अधिकतम आवाज़।"
+		},
+		"tagSearch": {
+			"label": "उपयोगकर्ता या संगठन खोजें",
+			"placeholder": "उपयोगकर्ता या संगठन",
+			"user": "उपयोगकर्ता",
+			"organization": "संगठन"
+		},
+		"mapDebug": {
+			"noFeatures": "डीबग करने के लिए कोई मानचित्र फ़ीचर उपलब्ध नहीं है।",
+			"opening": "{{count}} फ़ीचर वाली डीबग ग्रिड खोली जा रही है।",
+			"closing": "डीबग ग्रिड बंद की जा रही है।",
+			"navigatingTo": "{{name}} पर नेविगेट किया जा रहा है।"
+		},
+		"whereOperators": {
+			"equals": "बराबर है (=)",
+			"notEquals": "बराबर नहीं है (≠)",
+			"greaterThan": "से बड़ा (>)",
+			"lessThan": "से छोटा (<)",
+			"matchesPattern": "पैटर्न से मेल खाता है (LIKE)"
+		},
+		"filterJson": {
+			"label": "फ़िल्टर JSON",
+			"parseError": "JSON पार्स त्रुटि: {{message}}"
+		},
+		"propertyTypes": {
+			"text": "टेक्स्ट",
+			"number": "संख्या",
+			"bool": "बूलियन",
+			"color": "रंग",
+			"expression": "एक्सप्रेशन"
+		},
+		"rulesetList": {
+			"open": "खोलें",
+			"clone": "क्लोन करें",
+			"delete": "हटाएँ",
+			"cloneFailed": "क्लोन नहीं हो सका: {{message}}",
+			"deleteFailed": "हटाया नहीं जा सका: {{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "पहले से सेट फ़िल्टर के साथ नया नियम जोड़ा गया। फ़िल्टर संपादक खुल गया।"
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}: {{degrees}} डिग्री",
+			"turnKeys": {
+				"ahead": "alt+shift+ऊपर तीर",
+				"left": "Alt+Shift+बायाँ तीर",
+				"right": "Alt+Shift+दायाँ तीर"
+			},
+			"routeTurnPrompt": "तीखा मोड़ मिला। जारी रखने के लिए {{key}} दबाएँ।",
+			"wrongTurn": "यह मोड़ {{direction}} है। जारी रखने के लिए {{key}} दबाएँ।",
+			"routeFallback": "मार्ग",
+			"continuingDirection": "{{routeName}} पर {{direction}} आगे बढ़ रहे हैं।",
+			"noLeftTurn": "बाएँ मुड़ने की आवश्यकता नहीं है।",
+			"noRightTurn": "दाएँ मुड़ने की आवश्यकता नहीं है।",
+			"continuingOnRoad": "वर्तमान सड़क पर सीधे आगे बढ़ रहे हैं।"
+		},
+		"keymapCommands": {
+			"up": "आगे बढ़ना शुरू करें",
+			"up_release": "आगे बढ़ना रोकें",
+			"down": "पीछे बढ़ना शुरू करें",
+			"down_release": "पीछे बढ़ना रोकें",
+			"left": "बाएँ चलना या मुड़ना शुरू करें",
+			"left_release": "बाएँ चलना या मुड़ना रोकें",
+			"right": "दाएँ चलना या मुड़ना शुरू करें",
+			"right_release": "दाएँ चलना या मुड़ना रोकें",
+			"turnOrStrafeLeft": "ग्रिड दृश्य में बाएँ मुड़ें। प्रथम-व्यक्ति दृश्य में बाईं ओर खिसकना शुरू करें",
+			"turnOrStrafeRight": "ग्रिड दृश्य में दाएँ मुड़ें। प्रथम-व्यक्ति दृश्य में दाईं ओर खिसकना शुरू करें",
+			"strafeLeft_release": "बाईं ओर खिसकना रोकें",
+			"strafeRight_release": "दाईं ओर खिसकना रोकें",
+			"focusNextRouteFeature": "मार्ग के अगले फ़ीचर पर जाएँ",
+			"resetDemo": "डेमो रीसेट करें",
+			"replayOrientationBriefing": "मैप के प्रकार, आकार, आपकी शुरुआती स्थिति और दिशा का पूरा ओरिएंटेशन विवरण फिर से चलाता है"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "हाँ",
+			"no": "नहीं"
+		},
+		"rulesetHeaders": {
+			"name": "नाम",
+			"slug": "स्लग",
+			"id": "आईडी",
+			"ownerOrg": "स्वामी संगठन",
+			"orgFallback": "संगठन #{{id}}",
+			"visibility": "दृश्यता",
+			"updated": "अपडेट किया गया",
+			"actions": "कार्रवाइयाँ"
+		},
+		"featureDebug": {
+			"unknown": "अज्ञात",
+			"id": "आईडी",
+			"name": "नाम",
+			"ruleType": "नियम प्रकार",
+			"geometry": "ज्यामिति",
+			"level": "स्तर",
+			"displayable": "प्रदर्शित करने योग्य",
+			"hasAudio": "ऑडियो उपलब्ध",
+			"sourceName": "स्रोत का नाम",
+			"exportCsv": "CSV निर्यात करें",
+			"summary": "{{featureCount}} फ़ीचर · {{columnCount}} कॉलम · नेविगेट करने के लिए फ़ीचर चुनें"
+		},
+		"filterEditor": {
+			"filterTabs": "फ़िल्टर संपादक टैब",
+			"expressionTabs": "एक्सप्रेशन संपादक टैब",
+			"filterInvalid": "फ़िल्टर अमान्य",
+			"expressionInvalid": "एक्सप्रेशन अमान्य",
+			"editFilter": "फ़िल्टर संपादित करें —",
+			"editExpression": "output.{{field}} एक्सप्रेशन संपादित करें —",
+			"visual": "विज़ुअल",
+			"pickFromDataset": "डेटासेट से चुनें",
+			"save": "सहेजें",
+			"cancel": "रद्द करें"
+		},
+		"polygonErrors": {
+			"invalidJson": "अमान्य JSON",
+			"emptyCollection": "FeatureCollection में कोई फ़ीचर नहीं है",
+			"expectedPolygon": "GeoJSON Polygon, Feature या FeatureCollection अपेक्षित था (मिला {{type}})",
+			"geometryMustBePolygon": "ज्यामिति Polygon होनी चाहिए",
+			"minimumPositions": "Polygon रिंग में कम से कम 4 स्थितियाँ होनी चाहिए",
+			"ringMustClose": "Polygon रिंग बंद होनी चाहिए",
+			"hint": "GeoJSON Polygon, Feature या FeatureCollection पेस्ट करें।"
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "नाम आवश्यक है",
+			"latitudeRequired": "अक्षांश आवश्यक है",
+			"latitudeRange": "अक्षांश -90 से 90 के बीच होना चाहिए",
+			"longitudeRequired": "देशांतर आवश्यक है",
+			"longitudeRange": "देशांतर -180 से 180 के बीच होना चाहिए",
+			"zoomRequired": "ज़ूम आवश्यक है",
+			"sourceNameRequired": "स्रोत का नाम आवश्यक है",
+			"sourceTypeRequired": "स्रोत का प्रकार आवश्यक है",
+			"urlRequired": "URL आवश्यक है"
+		},
+		"previewFixtures": {
+			"primaryRoad": "प्राथमिक सड़क",
+			"secondaryRoad": "द्वितीयक सड़क",
+			"pedestrianCrossing": "पैदल यात्री क्रॉसिंग",
+			"building": "भवन",
+			"park": "पार्क"
+		},
+		"movementTiers": {
+			"0": "आंतरिक / विवरण",
+			"1": "कमरा / भवन",
+			"2": "ब्लॉक / पड़ोस",
+			"3": "शहर / क्षेत्र",
+			"4": "देश / महाद्वीप"
+		},
+		"route": {
+			"destination": "गंतव्य",
+			"finalStep": "{{step}}. {{direction}} दिशा में {{destination}} तक {{distance}} मीटर चलें।"
+		},
+		"mapPage": {
+			"saveErrorGeneric": "मानचित्र परिभाषा सहेजी नहीं जा सकी।",
+			"visibilityLabel": "दृश्यता",
+			"savingButton": "सहेजा जा रहा है...",
+			"saveDefinitionButton": "मानचित्र परिभाषा के रूप में सहेजें",
+			"saveErrorPrefix": "मानचित्र परिभाषा सहेजी नहीं जा सकी:",
+			"updateFailed": "मानचित्र परिभाषा अपडेट नहीं की जा सकी",
+			"createFailed": "मानचित्र परिभाषा बनाई नहीं जा सकी",
+			"sourcePreview": "स्रोत पूर्वावलोकन"
+		},
+		"rulesPage": {
+			"rulesetFallback": "नियम सेट"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "Audiom कॉन्फ़िगर करें",
+		"stepAnnouncement": "चरण {{current}} / {{total}}, {{title}}",
+		"nextButton": "आगे",
+		"backButton": "पीछे",
+		"finishButton": "समाप्त",
+		"cancelButton": "रद्द करें",
+		"openButton": "Audiom कॉन्फ़िगर करें…",
+		"prompt": {
+			"heading": "Audiom को अपनी ज़रूरत के अनुसार सेट करें",
+			"description": "आप कैसे पढ़ते और नेविगेट करते हैं, इस बारे में एक प्रश्न का उत्तर दें और Audiom उसी के अनुसार स्वयं को कॉन्फ़िगर कर लेगा। इसमें लगभग एक मिनट लगता है, और आप बाद में सब कुछ बदल सकते हैं।",
+			"returningHeading": "Audiom के काम करने का तरीका बदलें",
+			"returningDescription": "Audiom आपके लिए पहले से सेट है। आप जब चाहें विज़ार्ड दोबारा चलाकर इसके पढ़ने और नेविगेट करने का तरीका बदल सकते हैं — जब तक आप पूरा नहीं करते, आपकी मौजूदा सेटिंग्स बनी रहती हैं।",
+			"rerunButton": "सेटअप विज़ार्ड दोबारा चलाएँ…"
+		},
+		"completion": {
+			"title": "सब तैयार है",
+			"thanks": "Audiom अब आपके पढ़ने और नेविगेट करने के तरीके के अनुसार कॉन्फ़िगर हो गया है। आपकी सेटिंग्स सहेज ली गई हैं।",
+			"reopen": "आप इन्हें कभी भी बदल सकते हैं: Control और अल्पविराम दबाएँ, या मुख्य मेनू से सेटिंग्स चुनें।",
+			"rerun": "आप इस विज़ार्ड को मुख्य मेनू से दोबारा भी चला सकते हैं।",
+			"tutorialButton": "इंटरैक्टिव ट्यूटोरियल शुरू करें",
+			"closeButton": "बंद करें"
+		},
+		"audienceStep": {
+			"title": "आप Audiom का उपयोग कैसे करते हैं?",
+			"description": "आपका उत्तर Audiom को आपके अनुरूप सेट करता है। आप बाद में मुख्य मेनू से सब कुछ बदल सकते हैं।",
+			"types": {
+				"screenReader": {
+					"label": "मैं स्क्रीन रीडर का उपयोग करता/करती हूँ",
+					"description": "चाहे आप ब्रेल डिस्प्ले का उपयोग करते हों या नहीं, यदि आप ध्वनि चाहते हैं तो यह विकल्प चुनें। Audiom जो कहता है वह आपके स्क्रीन रीडर को भेजेगा, और आप इसकी ध्वनियाँ समायोजित कर सकते हैं।"
+				},
+				"braille": {
+					"label": "मैं ब्रेल डिस्प्ले का उपयोग करता/करती हूँ और ध्वनि नहीं चाहता/चाहती",
+					"description": "Audiom जो कहता है वह आपके स्क्रीन रीडर को भेजेगा और सभी ध्वनियाँ मौन कर देगा।"
+				},
+				"lowVision": {
+					"label": "मुझे कम दिखाई देता है",
+					"description": "Audiom अपनी आवाज़ में बोलेगा, और आप मानचित्र का रूप समायोजित कर सकते हैं।"
+				},
+				"sighted": {
+					"label": "मैं दृष्टिबाधित नहीं हूँ",
+					"description": "Audiom अपनी आवाज़ में बोलेगा और अपना सामान्य रूप बनाए रखेगा।"
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "वाणी, ध्वनि और गति",
+				"braille": "गति",
+				"lowVision": "मानचित्र कैसा दिखता है",
+				"sighted": "सेटिंग्स"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "संदेशों का इतिहास दिखाएँ",
+			"previewVoice": "यह आवाज़ सुनें",
+			"voiceSample": "Audiom ऐसा सुनाई देगा।",
+			"descriptions": {
+				"showSpeechLog": "Audiom ने जो कुछ कहा है उसका चालू लॉग दिखाता है, ताकि आप छूटे संदेश देख सकें।",
+				"volumes": "हर प्रकार की ध्वनि कितनी तेज़ है। ग्लोबल सब कुछ शामिल करता है; बाकी हैं वाणी, इंटरफ़ेस ध्वनियाँ, पृष्ठभूमि परिवेश और सामने आने वाली वस्तुएँ।",
+				"ttsConfig": "जब Audiom आपके स्क्रीन रीडर के बजाय स्वयं बोलता है तो वह कौन-सी आवाज़ उपयोग करता है।",
+				"sonarConfig": "Shift और E से चालू होने वाला सोनार कितने कदम तक वस्तुएँ खोजता है। 10 पर, यह आपकी स्थिति से 10 कदम तक की वस्तुएँ बताता है।",
+				"interactionParadigm": "चलना कैसे काम करता है, और चलते समय Audiom आपको क्या बताता है।",
+				"movementConfig": "दूरियाँ मीटर में बताई जाएँ या फ़ुट में।",
+				"turnAngle": "प्रथम पुरुष मोड में बायाँ या दायाँ तीर दबाने पर आप कितना मुड़ते हैं।",
+				"popupDisplayType": "वस्तु की जानकारी पॉपअप में दिखे या टूलटिप में।",
+				"visualStyles": "रेखाएँ और किनारे कितने मोटे बनें, और भरे हुए क्षेत्र कितने ठोस दिखें।",
+				"vectorStyleMode": "वस्तुओं में अंतर रंग से हो, पैटर्न से हो, या दोनों से।",
+				"highlightFilteredFeatures": "आपके वर्तमान फ़िल्टर से मेल खाने वाली वस्तुओं को उभारता है।",
+				"textSpacingEnabled": "पढ़ने में आसानी के लिए अक्षरों, शब्दों और पंक्तियों के बीच की दूरी बढ़ाता है।"
+			},
+			"vectorStyleMode": "वस्तुओं में अंतर कैसे किया जाए",
+			"styleColors": "रंग",
+			"stylePatterns": "पैटर्न",
+			"styleBoth": "रंग और पैटर्न",
+			"styleNone": "कोई नहीं"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "मानचित्र के दिखाई देने वाले क्षेत्र की वस्तुएँ लोड करने के लिए ज़ूम इन करें।",
+		"noLoadedFeatures": "आस-पास कोई लोड की गई वस्तु नहीं है",
+		"loading": "{{name}} के लिए आस-पास का क्षेत्र लोड हो रहा है। आप चलते रह सकते हैं।",
+		"loaded": "{{name}} के लिए आस-पास का डेटा लोड हो गया है।",
+		"failed": "{{name}} के लिए आस-पास का क्षेत्र पूरी तरह लोड नहीं हो सका।",
+		"esriKeyMissing": "{{name}} लोड नहीं हो सकता, क्योंकि इस साइट में Esri API कुंजी नहीं है।",
+		"not-loaded": "{{name}} के लिए आपके आस-पास के क्षेत्र में अभी खोज नहीं की गई है।",
+		"loadedOnly": "खोज और निर्यात में केवल अभी लोड किया गया डेटा शामिल है।",
+		"trackingUnloaded": "{{name}} का ट्रैकिंग बंद कर दिया गया क्योंकि वह लोड किए गए क्षेत्र से बाहर है।"
+	},
+	"sheetJoin": {
+		"targetRefused": "{{sheet}} के स्तंभ नहीं जोड़े जा सके: {{target}} परत में स्प्रेडशीट के स्तंभ नहीं जोड़े जा सकते।",
+		"joinAgainFailed": "शीट के स्तंभ बदले नहीं जा सके। स्विच को फिर से आज़माएँ।",
+		"unmatchedRows": "{{sheet}} की {{count}} पंक्तियाँ किसी आकृति से मेल नहीं खातीं। उदाहरण: {{examples}}।",
+		"featuresWithoutData": "{{count}} आकृतियों की {{sheet}} में कोई पंक्ति नहीं है।",
+		"conflicts": "{{sheet}}: इन स्तंभों में आकृति का अपना मान बना रहा, क्योंकि नाम पहले से उपयोग में था: {{columns}}।",
+		"blankKeys": "{{count}} आकृतियों की कुंजी खाली है, इसलिए {{sheet}} उनका मिलान नहीं कर सकती।",
+		"leadingZeroHint": "यदि शुरुआती शून्य अनदेखे किए जाएँ तो {{sheet}} की {{count}} और पंक्तियाँ मेल खाएँगी। जाँचें कि शीट अपने शुरुआती शून्य बनाए रखती है।",
+		"joinFailed": "{{sheet}} के स्तंभ नहीं जोड़े जा सके: {{message}}",
+		"readFailed": "{{sheet}} को यहाँ पढ़ा नहीं जा सका। हो सकता है वह साइट दूसरी वेबसाइटों को उसे पढ़ने न देती हो, या वह ऑफ़लाइन हो।",
+		"targetMissing": "{{sheet}} एक ऐसी लेयर से जुड़ता है जो इस मानचित्र में नहीं है, इसलिए उसके कॉलम नहीं जोड़े गए।",
+		"urlSwitchFailed": "लिंक {{sheet}} को चालू या बंद करता है, लेकिन उसकी लेयर फिर से लोड नहीं हो सकी। लेयर सहेजी गई सेटिंग दिखाती है। फिर से कोशिश करने के लिए स्विच का उपयोग करें।",
+		"sheetBlankKeys": "{{sheet}} की {{count}} पंक्तियों की कुंजी खाली है और उन्हें छोड़ दिया गया।",
+		"duplicateKeys": "{{sheet}} की {{count}} पंक्तियाँ पहले आ चुकी कुंजी दोहराती हैं। हर कुंजी की केवल पहली पंक्ति उपयोग होती है। उदाहरण: {{examples}}। हर कुंजी के लिए एक ही पंक्ति रखें; ज़रूरत हो तो अवलोकनों को फ़िल्टर करें।"
+	},
+	"geoMapTag": {
+		"map": "मैप",
+		"untitledMap": "बिना शीर्षक का मैप"
+	},
+	"mapExport": {
+		"character": "पात्र दिखाएँ",
+		"images": "चित्र",
+		"geodata": "भौगोलिक डेटा",
+		"documents": "दस्तावेज़ और प्रिंट",
+		"editorOpen": "संपादक में मानचित्र खोलें",
+		"editorOpenError": "संपादक में मानचित्र नहीं खुल सका। नए टैब खोलने की अनुमति दें और फिर प्रयास करें।",
+		"editorHelp": "दिखाई देने वाली परतों को उनके वर्तमान क्रम और शैली में निर्यात करें। SVG संपादन योग्य आकृतियाँ और प्रत्येक गुण के लिए अलग data-* विशेषता रखता है। चयन की सीमा चित्र को काटती है; भौगोलिक प्रारूप क्षेत्र को काटने वाली पूरी आकृतियाँ रखते हैं।",
+		"editorGeographic": "इस मानचित्र में भौगोलिक संदर्भ है। KML और KMZ इसके देशांतर और अक्षांश सुरक्षित रखते हैं।",
+		"editorLocal": "इस योजना में सत्यापित भौगोलिक संदर्भ के बिना स्थानीय निर्देशांक हैं। KML और KMZ उपलब्ध नहीं हैं।",
+		"format": "प्रारूप",
+		"area": "क्षेत्र",
+		"selectionBounds": "चयनित वस्तुओं की सीमाएँ",
+		"includeLabels": "वस्तुओं के नाम शामिल करें",
+		"includeImages": "दिखाई देने वाली मूल छवि और ऊपर रखी गई छवियाँ शामिल करें",
+		"close": "बंद करें",
+		"svg": "SVG निर्यात करें",
+		"png": "PNG निर्यात करें",
+		"jpeg": "JPEG निर्यात करें",
+		"webp": "WebP निर्यात करें",
+		"kml": "KML निर्यात करें",
+		"kmz": "KMZ निर्यात करें",
+		"vectorHelp": "SVG मानचित्र की आकृतियों और लेबलों का संपादन योग्य वेक्टर चित्र है, जिसमें वस्तुओं के गुण शामिल हैं। इसमें पृष्ठभूमि मानचित्र नहीं होता और शैली सरल होती है। PNG, JPEG, WebP और PDF प्रदर्शित रूप बनाए रखते हैं।",
+		"geographicHelp": "KML और KMZ भौगोलिक आकृतियाँ और उनके गुण सुरक्षित रखते हैं। इनके लिए भौगोलिक संदर्भ वाला मानचित्र आवश्यक है; KMZ संपीड़ित KML है।",
+		"title": "मानचित्र निर्यात करें",
+		"description": "वर्तमान परतें, फ़िल्टर और मंज़िल निर्यात करें। डिफ़ॉल्ट रूप से पूरे मानचित्र की सीमा चुनी जाती है।",
+		"drawingHelp": "क्षेत्र चुनने के लिए आरेखण उपकरण खोलें, आयत निर्माता चुनें और दो विपरीत कोने रखें। यहाँ लौटकर आरेखण की सीमा चुनें। GeoJSON में क्षेत्र को काटने वाली पूरी आकृतियाँ शामिल होती हैं।",
+		"entire": "पूरा मानचित्र",
+		"drawing": "आरेखण की सीमा",
+		"draw": "आरेखण उपकरण खोलें",
+		"cursor": "पात्र दिखाएँ",
+		"geojson": "GeoJSON निर्यात करें",
+		"pdf": "PDF निर्यात करें (मानचित्र छवि)",
+		"print": "मानचित्र प्रिंट करें",
+		"preparing": "मानचित्र तैयार हो रहा है…",
+		"ready": "मानचित्र निर्यात तैयार है।",
+		"error": "मानचित्र निर्यात नहीं हो सका। जाँचें कि मानचित्र की छवियाँ लोड हो गई हैं और पॉप-अप की अनुमति है, फिर दोबारा प्रयास करें।"
+	}
+}

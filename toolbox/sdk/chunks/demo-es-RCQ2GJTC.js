@@ -1,0 +1,2 @@
+import"./chunk-OXBF2PUY.js";var o=[{type:"basic",input:"hello",prompt:"Indicador b\xE1sico",required:"hello"},{type:"delay",input:"delay",prompt:"Indicador con retraso",delay:10},{type:"location",input:"up",prompt:"Indicador de ubicaci\xF3n",targetLocation:"testLocation"},{type:"menu",input:"menuItem",prompt:"Indicador de men\xFA",menuItem:"menuItem"}];export{o as default};
+//# sourceMappingURL=demo-es-RCQ2GJTC.js.map

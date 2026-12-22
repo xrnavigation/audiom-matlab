@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Audiom runtime demo</title>
+	</head>
+	<body>
+		<h1>Audiom runtime demo</h1>
+		<p>
+			This page is plain HTML. It loads the Audiom runtime as an ES module, with
+			no Next.js and no visual map library, and mounts it below.
+		</p>
+		<h2>Host page state</h2>
+		<p id="host-status" role="status">Loading the runtime.</p>
+		<pre id="host-world"></pre>
+		<p id="host-avatar"></p>
+		<p id="host-viewpoint"></p>
+		<p>
+			<button id="host-move" type="button">Host: move avatar to the fountain</button>
+			<button id="host-focus" type="button">Host: focus the audio map</button>
+		</p>
+		<div id="audiom" style="height: 480px"></div>
+		<!-- A second instance, mounted only for `/?two=1`. -->
+		<p id="host-status-b" role="status"></p>
+		<p id="host-avatar-b"></p>
+		<div id="audiom-b" style="height: 480px"></div>
+		<script type="module">
+			import { createAudiom } from './audiom.js';
+			import { areas, center } from './demo-park.js';
+
+			const assetBase = new URL('.', import.meta.url).href;
+
+			const feature = (id, name, ruleType, coordinates) => ({
+				type: 'Feature',
+				id,
+				properties: { id, name, ruleType },
+				geometry: { type: 'Polygon', coordinates },
+			});
+
+			const map = {
+				name: 'Runtime demo park',
+				mapOptions: { zoom: 18, center, moveDistance: 5 },
+				layers: [
+					{
+						id: 'demo',
+						name: 'Demo park',
+						source: {
+							type: 'FeatureCollection',
+							properties: { mapType: 'standard' },
+							features: [
+								feature('park', 'Demo Park', 'park', areas.park),
+								feature('fountain', 'Fountain', 'fountain', areas.fountain),
+								feature('cafe', 'Corner Cafe', 'cafe', areas.cafe),
+							],
+						},
+					},
+				],
+			};
+
+			const status = document.getElementById('host-status');
+			window.viewpointRequests = { first: [], second: [] };
+			try {
+				const audiom = await createAudiom(document.getElementById('audiom'), {
+					map,
+					assetBase,
+					hideWelcome: true,
+					locales: ['en', 'de'],
+					requestViewpoint: (state) => {
+						window.viewpointRequests.first.push(state);
+						document.getElementById('host-viewpoint').textContent = `Host camera target: ${state.position.join(', ')}; heading ${state.heading}`;
+					},
+				});
+				window.audiomDemo = audiom;
+
+				document.getElementById('host-world').textContent = JSON.stringify(
+					audiom.getWorldInfo(),
+				);
+				const showAvatar = (state) => {
+					const enclosing = audiom.getEnclosingFeatures().map((f) => f.name);
+					document.getElementById('host-avatar').textContent =
+						`Avatar at ${state.position[0].toFixed(5)}, ${state.position[1].toFixed(5)}, ` +
+						`heading ${Math.round(state.heading)}. Inside: ${enclosing.join(', ') || 'nothing'}.`;
+				};
+				showAvatar(audiom.getAvatar());
+				audiom.onAvatarChanged(showAvatar);
+
+				document.getElementById('host-move').addEventListener('click', () => {
+					audiom.moveAvatar([-122.143, 47.6497]);
+				});
+				document.getElementById('host-focus').addEventListener('click', () => {
+					audiom.focus();
+				});
+				status.textContent = 'Runtime ready.';
+			} catch (error) {
+				status.textContent = `Runtime failed: ${error.message}`;
+				throw error;
+			}
+
+			// `/?two=1` mounts a second instance beside the first, on its own map,
+			// to show what two instances on one page still share.
+			if (new URLSearchParams(location.search).has('two')) {
+				const statusB = document.getElementById('host-status-b');
+				statusB.textContent = 'Loading the second runtime.';
+				try {
+					const second = await createAudiom(document.getElementById('audiom-b'), {
+						map: {
+							...map,
+							name: 'Second demo park',
+							mapOptions: { ...map.mapOptions, center: [-122.1427, 47.6493] },
+						},
+						assetBase,
+						hideWelcome: true,
+						locale: 'de',
+						locales: ['en', 'de'],
+						requestViewpoint: (state) => window.viewpointRequests.second.push(state),
+					});
+					window.audiomDemoB = second;
+					const showB = (state) => {
+						const enclosing = second.getEnclosingFeatures().map((f) => f.name);
+						document.getElementById('host-avatar-b').textContent =
+							`Avatar at ${state.position[0].toFixed(5)}, ${state.position[1].toFixed(5)}, ` +
+							`heading ${Math.round(state.heading)}. Inside: ${enclosing.join(', ') || 'nothing'}.`;
+					};
+					showB(second.getAvatar());
+					second.onAvatarChanged(showB);
+					statusB.textContent = 'Second runtime ready.';
+				} catch (error) {
+					statusB.textContent = `Second runtime failed: ${error.message}`;
+					throw error;
+				}
+			}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,147 @@
+classdef UihtmlTest < matlab.unittest.TestCase
+    % UihtmlTest  What a real uihtml does with matlab.html and the SDK files.
+    %   Opens a copy of matlab.html with probe.js in it, and prints what happened for
+    %   each check, so that the log of a failed run says why.
+    properties (Access = private)
+        Problems = {}
+        Checks = {}
+        Numbers = []
+        Echoes = {}
+        PageReady = false
+        ModuleReady = false
+        ProbeDone = false
+    end
+    methods (Test)
+        function theWebViewRunsAudiom(testCase)
+            fprintf('UIHTML MATLAB %s on %s\n', version, computer)
+            page = testCase.pageWithProbe();
+            fig = uifigure(Name='Audiom probe');
+            testCase.addTeardown(@delete, fig)
+            component = uihtml(fig, Position=[0 0 fig.Position(3:4)]);
+            component.HTMLEventReceivedFcn = @(~, event) testCase.receive(event);
+            component.HTMLSource = page;
+
+            testCase.waitUntil(@() testCase.PageReady, 180);
+            testCase.say('setup ran', testCase.PageReady, '')
+            testCase.assertTrue(testCase.PageReady, 'uihtml never called setup')
+
+            count = 1000;
+            for number = 0:count - 1
+                sendEventToHTMLSource(component, 'probeOrder', number)
+            end
+            sendEventToHTMLSource(component, 'probeOrderEnd', count)
+            texts = testCase.textsToEcho();
+            for i = 1:numel(texts)
+                sendEventToHTMLSource(component, 'probeEcho', texts{i})
+            end
+            sendEventToHTMLSource(component, 'probeFiles', testCase.fileList(fileparts(page)))
+
+            testCase.waitUntil(@() testCase.ProbeDone, 600);
+            testCase.say('the probe finished', testCase.ProbeDone, '')
+            testCase.waitUntil(@() testCase.ModuleReady, 60);
+            testCase.say('the module script ran, and Audiom sent ready', testCase.ModuleReady, '')
+            testCase.say('events to MATLAB keep their order', isequal(testCase.Numbers, 0:count - 1), ...
+                sprintf('%d of %d arrived', numel(testCase.Numbers), count))
+            testCase.waitUntil(@() numel(testCase.Echoes) >= numel(texts), 60);
+            for i = 1:numel(texts)
+                testCase.sayEcho(texts, i)
+            end
+            for i = 1:numel(testCase.Problems)
+                fprintf('UIHTML page problem: %s\n', testCase.Problems{i})
+            end
+
+            failed = {};
+            for i = 1:numel(testCase.Checks)
+                if ~testCase.Checks{i}.ok
+                    failed{end + 1} = testCase.Checks{i}.check; %#ok<AGROW>
+                end
+            end
+            testCase.verifyEmpty(failed, sprintf('%s; ', failed{:}))
+        end
+    end
+    methods (Access = private)
+        function page = pageWithProbe(testCase)
+            % uihtml reads only files beside the page and below it.
+            tests = fileparts(mfilename('fullpath'));
+            temporary = testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+            folder = fullfile(temporary.Folder, 'sdk');
+            copyfile(fullfile(fileparts(tests), 'toolbox', 'sdk'), folder)
+            page = fullfile(folder, 'matlab.html');
+            html = fileread(page);
+            probe = ['<script>' fileread(fullfile(tests, 'probe.js')) '</script></head>'];
+            withProbe = strrep(html, '</head>', probe);
+            testCase.assertNotEqual(withProbe, html)
+            writelines(withProbe, page)
+        end
+
+        function json = fileList(~, folder)
+            % As dir names it, which on Windows can be longer than the path it is given.
+            top = dir(folder);
+            folder = top(1).folder;
+            files = dir(fullfile(folder, '**', '*'));
+            files = files(~[files.isdir]);
+            list = cell(1, numel(files));
+            for i = 1:numel(files)
+                path = fullfile(files(i).folder, files(i).name);
+                path = strrep(path(numel(folder) + 2:end), '\', '/');
+                list{i} = struct('path', path, 'size', files(i).bytes);
+            end
+            json = jsonencode(list);
+        end
+
+        function texts = textsToEcho(~)
+            special = ['quote " backslash \ slash / ' char([233 26085 26412 55357 56832 8232 10 9])];
+            texts = {'{"list":[1],"none":null}', '123', 'true', special, ...
+                repmat('0123456789', 1, 1e5), repmat('0123456789', 1, 5e5)};
+        end
+
+        function receive(testCase, event)
+            switch event.HTMLEventName
+                case 'probe'
+                    data = jsondecode(event.HTMLEventData);
+                    testCase.say(data.check, data.ok, data.detail)
+                case 'probeProblem'
+                    testCase.Problems{end + 1} = event.HTMLEventData;
+                case 'probeOrder'
+                    testCase.Numbers(end + 1) = event.HTMLEventData;
+                case 'probeEcho'
+                    testCase.Echoes{end + 1} = event.HTMLEventData;
+                case 'probeReady'
+                    testCase.PageReady = true;
+                case 'probeDone'
+                    testCase.ProbeDone = true;
+                case 'audiom'
+                    fprintf('UIHTML frame from Audiom, a %s: %s\n', ...
+                        class(event.HTMLEventData), string(event.HTMLEventData))
+                    testCase.ModuleReady = true;
+            end
+        end
+
+        function say(testCase, check, ok, detail)
+            words = {'NO ', 'yes'};
+            fprintf('UIHTML %s %s: %s\n', words{ok + 1}, check, detail)
+            testCase.Checks{end + 1} = struct('check', check, 'ok', logical(ok));
+        end
+
+        function sayEcho(testCase, texts, i)
+            check = sprintf('text %d comes back unchanged', i);
+            if i > numel(testCase.Echoes)
+                testCase.say(check, false, 'it never came')
+                return
+            end
+            echo = testCase.Echoes{i};
+            same = (ischar(echo) || isstring(echo)) && strcmp(echo, texts{i});
+            testCase.say(check, same, sprintf('sent %d characters, got a %s of %d', ...
+                numel(texts{i}), class(echo), numel(echo)))
+        end
+
+        function waitUntil(~, condition, seconds)
+            started = tic;
+            while ~condition() && toc(started) < seconds
+                % Runs the callbacks that bring the events.
+                drawnow
+                pause(0.01)
+            end
+        end
+    end
+end

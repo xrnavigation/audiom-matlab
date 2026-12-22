@@ -1,0 +1,1449 @@
+{
+	"lazyLayers": {
+		"loading": "{{name}} wird geladen.",
+		"loaded": "{{name}} geladen.",
+		"failed": "{{name}} konnte nicht geladen werden. Versuchen Sie es erneut.",
+		"status": {
+			"not-loaded": "Nicht geladen",
+			"loading": "Wird geladen",
+			"loaded": "Geladen",
+			"failed": "Fehlgeschlagen"
+		},
+		"retry": "Erneut versuchen"
+	},
+	"audio": {
+		"synthesizerLoadError": "Der Synthesizer konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+	},
+	"avatar": {
+		"emptySpace": "Leerer Raum",
+		"nothingAround": "Nichts in der Nähe",
+		"errors": {
+			"turningDisabled": "Drehen ist momentan deaktiviert. {{reason}}",
+			"movementDisabled": "Bewegung ist momentan deaktiviert. {{reason}}",
+			"unprojectableMove": "Dieser Schritt kann nicht ausgeführt werden, weil diese Position außerhalb des Bereichs liegt, den die Karte projizieren kann. Sie wurden nicht bewegt."
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "Ausgewählt: {{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "Aktive Filter",
+			"uncategorizedLabel": "nicht kategorisiert",
+			"searchLabel": "Objekttypen suchen",
+			"searchPrompt": "Tippen Sie, um Objekttypen zu suchen...",
+			"noResults": "Keine Ergebnisse gefunden."
+		}
+	},
+	"instructions": {
+		"configurePrompt": "Neu bei Audiom? Richten Sie es passend zu Ihrer Lese- und Navigationsweise ein.",
+		"buttonLabel": "Anweisungen",
+		"disclosureAriaLabel": "Anleitung",
+		"step1": {
+			"reviewCommands": "Sehen Sie sich die Befehlsliste an. Sie können auf die Befehlsliste zugreifen, wenn die Audiokarte aktiv ist, indem Sie die Taste \"h\" drücken.",
+			"commandsButton": "Befehle"
+		},
+		"step2": {
+			"checkHeadphones": "Spielen Sie diesen kurzen Audioclip ab, um sicherzustellen, dass Ihre Kopfhörer korrekt angeschlossen sind."
+		},
+		"step3": {
+			"useAudioMap": "Die Audiokarte muss fokussiert sein, damit Befehle funktionieren. Wenn Sie außerhalb der Karte klicken, zum Beispiel auf das Sprachprotokoll, wird der Fokus von der Audiokarte weg verschoben. Wenn das passiert, drücken Sie erneut die Schaltfläche \"Töne aktivieren und zur Karte springen\". Wenn Sie einen Screenreader verwenden, drücken Sie die Rückwärtsschrägstrich-Taste, um Ihren eigenen Screenreader zu verwenden. Drücken Sie die Pfeiltasten, um sich zu bewegen. Wenn die oberen Funktionstasten (wie F2) nicht funktionieren, drücken Sie unter der Karte \"Befehlsmenü öffnen\" und wählen Sie einen Befehl.",
+			"touchInstructions": "Die Karte kann auf Touch-Geräten über die Schaltflächen auf dem Bildschirm bedient werden. Halten Sie eine Pfeiltaste gedrückt, um sich kontinuierlich in diese Richtung zu bewegen. Drücken Sie „Menü“ für die vollständige Befehlsliste und „Befehl eingeben“, um einen bestimmten Befehl per Texteingabe einzugeben.",
+			"jumpButton": "Zur Audiokarte wechseln"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "Koordinaten Ansagen",
+			"openCoordinateDialog": "Koordinaten-Dialog Öffnen",
+			"announceExternalCoordinates": "Breiten- und Längengrad Ansagen",
+			"activateFirstPersonView": "Ich-Perspektive Aktivieren",
+			"activateGridView": "Rasteransicht Aktivieren",
+			"largerStep": "Größerer Schritt",
+			"smallerStep": "Kleinerer Schritt",
+			"increaseStepSpeed": "Schrittgeschwindigkeit Erhöhen",
+			"decreaseStepSpeed": "Schrittgeschwindigkeit Verringern",
+			"snapTurnLeft": "Schnelldrehung Links",
+			"snapTurnRight": "Schnelldrehung Rechts",
+			"turnLeft": "Nach Links Drehen",
+			"turnRight": "Nach Rechts Drehen",
+			"strafeLeft": "Seitschritt Nach Links",
+			"strafeRight": "Seitschritt Nach Rechts",
+			"encounterVolumeUp": "Objektlautstärke Erhöhen",
+			"encounterVolumeDown": "Objektlautstärke Verringern",
+			"announceOrientation": "Richtung Ansagen",
+			"openOrientationDialog": "Ausrichtungsdialog Öffnen",
+			"recall": "Position Wiederholen",
+			"rotate180": "Um 180 Grad Drehen",
+			"nextForward": "Nächstes Objekt Vorwärts",
+			"nextRight": "Nächstes Objekt Rechts",
+			"nextLeft": "Nächstes Objekt Links",
+			"nextBackward": "Nächstes Objekt Rückwärts",
+			"tierUp": "Nächste Bewegungsstufe",
+			"tierDown": "Vorherige Bewegungsstufe",
+			"toggleUnits": "Einheiten umschalten",
+			"bumpedInto": "An {{name}} Gestoßen",
+			"blockedByBorder": "Durch Grenze Blockiert",
+			"recalling": "Position Wird Wiederholt...",
+			"gridMovementNotSupported": "Rasterbewegung Wird Beim Folgen Von Straßen Derzeit Nicht Unterstützt. Bitte Deaktivieren Sie Zuerst Das Folgen Von Straßen.",
+			"gridModeActive": "Rastermodus Aktiviert",
+			"firstPersonModeActive": "Ich-Perspektive Aktiviert",
+			"stepSizeSet": "Schrittgröße: {{distance}}",
+			"openingStepMoved": "Öffnet mit {{distance}} pro Schritt; auf dieser Karte ist bei {{authored}} nichts zu hören.",
+			"layerHiddenBelow": "{{name}} ist bei Schritten von {{max}} oder kleiner verfügbar.",
+			"layerHiddenAbove": "{{name}} ist bei Schritten von {{min}} oder größer verfügbar.",
+			"layerHiddenBetween": "{{name}} ist bei Schritten zwischen {{min}} und {{max}} verfügbar.",
+			"layerBack": "{{name}} ist wieder da.",
+			"smallestStepReached": "Der kleinste Schritt beträgt jetzt {{distance}}. Drücken Sie Strg+Minus, um zu einer kleineren Stufe zu wechseln.",
+			"largestStepReached": "Der größte Schritt beträgt jetzt {{distance}}. Drücken Sie Strg+Plus, um zu einer größeren Stufe zu wechseln.",
+			"cannotGoFaster": "Kann Nicht Schneller Gehen.",
+			"stepSpeedSet": "Schrittgeschwindigkeit: {{speed}} Sekunden Pro Schritt.",
+			"cannotGoSlower": "Kann Nicht Langsamer Gehen.",
+			"encounterVolumeSet": "Objektlautstärke Auf {{volume}} Prozent Eingestellt",
+			"noObjectInDirection": "Kein Objekt In Dieser Richtung Vorhanden",
+			"locationWithCoords": "{{location}}: {{x}}, {{y}}",
+			"enteringFeatures": "Betreten: {{features}}. ",
+			"leavingFeatures": "Verlassen: {{features}}. ",
+			"coordinatesReport": "{{x}}, {{y}}",
+			"noLatLonAssociated": "Keine Breiten- Und Längengrade Für Diesen Ort Verfügbar",
+			"latLonReport": "Breitengrad {{lat}}, Längengrad {{long}}",
+			"orientationReport": "Richtung {{direction}}: {{degrees}} Grad",
+			"jumped": "Sprang {{distance}} {{direction}} In Richtung {{destination}}",
+			"tierChanged": "Stufe {{tier}}: {{distance}} pro Schritt",
+			"largestTierReached": "Größte Bewegungsstufe erreicht",
+			"smallestTierReached": "Kleinste Bewegungsstufe erreicht",
+			"unitsChanged": "Einheiten auf {{units}} geändert: {{distance}} pro Schritt",
+			"units": {
+				"inch_one": "{{value}} Zoll",
+				"inch_other": "{{value}} Zoll",
+				"foot_one": "{{value}} Fuß",
+				"foot_other": "{{value}} Fuß",
+				"mile_one": "{{value}} Meile",
+				"mile_other": "{{value}} Meilen",
+				"centimeter_one": "{{value}} Zentimeter",
+				"centimeter_other": "{{value}} Zentimeter",
+				"meter_one": "{{value}} Meter",
+				"meter_other": "{{value}} Meter",
+				"kilometer_one": "{{value}} Kilometer",
+				"kilometer_other": "{{value}} Kilometer"
+			},
+			"unitSystem": {
+				"metric": "metrisch",
+				"imperial": "imperial"
+			}
+		},
+		"data": {
+			"openDataGrid": "Datengitter Öffnen",
+			"reportSort": "Sortierung Ansagen",
+			"playContextCue": "Kontext-Signalton Abspielen",
+			"speakContextCue": "Kontext-Hinweis Ansagen",
+			"noDataToDisplay": "Keine Daten Zum Anzeigen",
+			"openingDataView": "Öffne Datenansicht",
+			"closingDataView": "Schließe Datenansicht",
+			"tableFilterActive": "Der Tabellenfilter bleibt aktiv. Passende Zeilen: {{count}}.",
+			"viewingByStatistic": "Aktuelle Ansicht Nach {{statistic}}. {{description}}",
+			"inFirstPersonView": "In Ich-Perspektive",
+			"inGridView": "In Rasteransicht",
+			"reportSortComplete": "{{message}} ({{interaction}})",
+			"contextCueReport": "Minimum: {{min}}, Aktuell: {{current}}, Maximum: {{max}}",
+			"instrumentChanged": "Instrument zu {{instrument}} geändert"
+		},
+		"sonar": {
+			"toggleSonar": "Sonar Umschalten",
+			"sonarScanDistanceUp": "Sonar-Reichweite Erhöhen",
+			"sonarScanDistanceDown": "Sonar-Reichweite Verringern",
+			"sonarEnabled": "Sonar Aktiviert",
+			"sonarDisabled": "Sonar Deaktiviert",
+			"scanDistanceSet": "Sonar-Reichweite: {{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "Zur GPS-Position Wechseln",
+			"enableGeolocation": "Standortbestimmung Aktivieren",
+			"outsideMapBounds": "Sie Befinden Sich Außerhalb Der Grenzen Dieser Karte.",
+			"permissionDenied": "Berechtigung Nicht Erteilt. Ihre Aktuelle Position Kann Nicht Zur Karte Hinzugefügt Werden.",
+			"unavailable": "Standortbestimmung Derzeit Nicht Verfügbar. Bitte Versuchen Sie Es Später Erneut.",
+			"genericError": "Standort Konnte Nicht Abgerufen Werden.",
+			"compassPermissionDenied": "Kompass-Berechtigung nicht erteilt. Die GPS-Ortung läuft weiter, aber Ihre Blickrichtung folgt nicht dem Gerät.",
+			"compassUnavailable": "Kompass nicht verfügbar. Die GPS-Ortung läuft weiter, aber Ihre Blickrichtung folgt nicht dem Gerät."
+		},
+		"command": {
+			"openFeaturePicker": "Objektmenü",
+			"openNearbyFeaturePicker": "Objekte In Der Nähe",
+			"toggleBeacon": "Peilsender Umschalten",
+			"reviewRoute": "Route Überprüfen",
+			"focusNextRouteFeature": "Zum nächsten Routenschritt gehen",
+			"onFinalRouteStep": "Sie befinden sich auf dem letzten Schritt der Route.",
+			"toggleSpeech": "Sprachausgabe Umschalten (Screenreader/TTS)",
+			"stopSpeech": "Sprache stoppen",
+			"openSettings": "Einstellungen",
+			"openFeatureCard": "Objektkarte Öffnen",
+			"selectForHost": "In Host-App Auswählen",
+			"selectForHostNoHost": "Keine Host-App zum Auswählen vorhanden",
+			"selectForHostNothing": "Hier kann nichts in der Host-App ausgewählt werden",
+			"selectForHostFailed": "Die Host-App hat die Auswahl nicht beantwortet",
+			"noFeaturesAvailable": "Keine Objekte Verfügbar.",
+			"noDestinationSet": "Kein Ziel Festgelegt.",
+			"beaconEnabled": "Peilsender Aktiviert, Folgt {{name}}",
+			"beaconDisabled": "Peilsender Deaktiviert",
+			"arrivedAtDestination": "Sie Sind Am Ziel Angekommen.",
+			"notOnRoute": "Sie Befinden Sich Nicht Auf Einer Route.",
+			"toggleFullscreen": "Vollbild für die gesamte Seite umschalten",
+			"fullscreenEntered": "Vollbildmodus aktiviert",
+			"fullscreenExited": "Vollbildmodus beendet",
+			"fullscreenNotAvailable": "Vollbildmodus nicht verfügbar"
+		},
+		"help": {
+			"keyboardHelp": "Tastaturhilfe",
+			"speakerTest": "Lautsprechertest",
+			"openingKeyboardHelp": "Öffne Tutorial Und Tastaturhilfe"
+		},
+		"navigation": {
+			"nearbyScan": "Scannen",
+			"orientFeatureSelection": "Auf Objekt Ausrichten",
+			"announceLineDirectionality": "Linienrichtung ansagen",
+			"followRoad": "Straße Folgen",
+			"followRoadLeft": "Straße Nach Links Folgen",
+			"followRoadRight": "Straße Nach Rechts Folgen",
+			"followRoadAhead": "Straße Geradeaus Folgen",
+			"aroundMe": "Umgebung Beschreiben",
+			"announceDirections": "Route Ansagen",
+			"changeBuildingLevel": "Gebäudeebene Ändern",
+			"showLayerSelector": "Ebenenauswahl Anzeigen",
+			"toggleBorderMode": "Grenzmodus",
+			"filtersUpdated": "Filter Aktualisiert",
+			"destinationFilteredOut": "Routenführung Nicht Mehr Verfügbar, Da Das Ziel Herausgefiltert Wurde.",
+			"landmarkNotFound": "Wegpunkt {{landmark}} Nicht Gefunden",
+			"landmarkSet": "Wegpunkt {{landmark}} Bei {{position}} Gesetzt",
+			"mapHasOneLevel": "Karte Hat Nur Eine Ebene.",
+			"mapHasOneSource": "Karte hat nur eine Datenquelle.",
+			"jumpToLandmarkLabel": "Zu Wegpunkt {{index}} Springen",
+			"setLandmarkLabel": "Wegpunkt {{index}} Setzen",
+			"turningLeftOnto": "Links Abbiegen Auf {{name}}",
+			"turningRightOnto": "Rechts Abbiegen Auf {{name}}",
+			"continuingStraightOnto": "Geradeaus Weiter Auf {{name}}",
+			"orientToFeatureTitle": "Auf Objekt Ausrichten",
+			"noSurroundingFeatures": "Keine Objekte In Der Umgebung.",
+			"noLineFeatures": "Keine Linienobjekte an Ihrem aktuellen Standort.",
+			"selectLineForDirectionality": "Wählen Sie eine Linie für die Richtungsangabe aus.",
+			"cannotOrientToPoint": "Ausrichtung Auf {{name}} Nicht Möglich, Da Es Ein Punkt Ist.",
+			"orientingToDirection": "Richte Auf {{direction}} Aus",
+			"borderModeOff": "Grenzmodus Aus",
+			"borderModeOn": "Grenzmodus Ein Für {{name}}",
+			"selectBorderModeObjectTitle": "Objekt Für Grenzmodus Auswählen",
+			"noSurroundingObjects": "Keine Objekte In Der Nähe.",
+			"noDirectionsSet": "Keine Route Festgelegt. Bitte Holen Sie Zuerst Eine Route Zu Einem Element Aus Dem Menü."
+		},
+		"shapeCreation": {
+			"dropPoint": "Punkt Hinzufügen",
+			"deleteUserObject": "Objekt Löschen",
+			"onCompoundMenu": "Verbundobjekt-Menü",
+			"switchView": "Ansicht Wechseln",
+			"saveCustomLayer": "Benutzerdefinierte Ebene Speichern",
+			"onBuildShape": "Objekterstellung Starten",
+			"saveMapWithAnnouncement": "Karte Speichern (Mit Ansage)",
+			"compoundMenuNotAvailable": "Verbundobjekt-Menü Nicht Verfügbar. Bitte Erstellen Sie Ein Verbundobjekt Über Das Erstellungsmenü.",
+			"nowCreatingShape": "Objekterstellung Aktiv. Drücken Sie Shift+D, Um Punkte Hinzuzufügen",
+			"creatingCompoundShape": "Verbundobjekt Wird Erstellt. Erstellen Sie Neue Objekte Und Wählen Sie Dann 'Verbundobjekt Speichern'.",
+			"noPointsAdded": "Keine Punkte Hinzugefügt",
+			"doneCreatingShape": "Objekterstellung Abgeschlossen.",
+			"enterShapeDetails": "Geben Sie Details Für Neues Objekt ({{shapeType}}) Ein.",
+			"shapeCreated": "Objekt Erstellt.",
+			"notCreatingShape": "Derzeit Wird Kein Objekt Erstellt.",
+			"stillCreatingShape": "Speichern abgebrochen. Immer noch Form schaffen.",
+			"compoundShapeNeedsPolygons": "Jede Form in einer Verbindung muss mindestens 3 Punkte haben.",
+			"pointAlreadyExists": "An Dieser Stelle Existiert Bereits Ein Punkt",
+			"pointAdded": "Punkt Hinzugefügt.",
+			"pointRemoved": "Punkt {{point}} Entfernt.",
+			"switchedToView": "Zu Ansicht '{{view}}' Gewechselt",
+			"statusNotBuilding": "Keine Objekterstellung Aktiv",
+			"noObjectsInLayer": "Keine Objekte In Dieser Ebene.",
+			"enterLayerDetails": "Ebenen-Details Eingeben",
+			"nothingToDelete": "Nichts Zu Löschen.",
+			"savingMap": "Karte Wird Gespeichert...",
+			"mapSaved": "Karte Gespeichert!",
+			"mapSaveFailed": "Das Speichern der Karte ist fehlgeschlagen. Ihre Änderungen wurden nicht gespeichert.",
+			"layerCreated": "Ebene Erstellt",
+			"nothingToEdit": "Es gibt hier keine Form zum Bearbeiten.",
+			"nowEditingShape": "Bearbeite gerade {{name}}. Verschieben Sie Punkte und speichern Sie sie, wenn Sie fertig sind.",
+			"cannotEditShape": "Diese Form kann nicht bearbeitet werden."
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "Umgebungssound Umschalten",
+			"ambientVolumeUp": "Umgebungssound-Lautstärke Erhöhen",
+			"ambientVolumeDown": "Umgebungssound-Lautstärke Verringern",
+			"playingAmbientSounds": "Umgebungssound Wird Abgespielt",
+			"stoppingAmbientSounds": "Umgebungssound Wird Gestoppt"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "Polygon",
+		"LineString": "Linienzug",
+		"Point": "Punkt",
+		"Compound": "Verbundobjekt"
+	},
+	"distance": {
+		"meters_one": "{{count}} Meter",
+		"meters_other": "{{count}} Meter",
+		"unknown": "unbekannte Entfernung",
+		"description": {
+			"nearBy": "Nah",
+			"farOff": "Entfernt",
+			"veryFarOff": "Sehr entfernt"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}.",
+		"mapHeadingTyped": "{{type}}.",
+		"mapType": {
+			"standard": "Reisekarte",
+			"indoor": "Innenraumkarte",
+			"heatmap": "Heatmap"
+		},
+		"meters_one": "{{count}} Meter",
+		"meters_other": "{{count}} Meter",
+		"dimensions": "Ungefähr {{eastWest}} von Ost nach West, {{northSouth}} von Nord nach Süd.",
+		"positionWithContext": "Sie befinden sich bei {{context}} und blicken nach {{direction}}.",
+		"facingOnly": "Sie blicken nach {{direction}}.",
+		"featureCountLoaded_one": "{{count}} Objekt geladen",
+		"featureCountLoaded_other": "{{count}} Objekte geladen",
+		"featureCountWithStepSize": "{{features}}, {{distance}} pro Schritt.",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} {{type}}",
+		"censusItem_other": "{{count}} {{type}}",
+		"censusOther_one": "{{count}} anderer Typ",
+		"censusOther_other": "{{count}} andere Typen",
+		"pointsOfInterest": "Interessante Orte: {{list}}.",
+		"backgroundSummary": "Überwiegend {{list}}.",
+		"levels_one": "{{count}} Ebene.",
+		"levels_other": "{{count}} Ebenen.",
+		"currentLevel": "Derzeit auf {{level}}.",
+		"heatmapContext_one": "Zeigt {{statistic}} in {{count}} Region.",
+		"heatmapContext_other": "Zeigt {{statistic}} in {{count}} Regionen.",
+		"landmarkBearing": "{{name}} befindet sich {{direction}}.",
+		"landmarkBearingGrouped": "{{name}} befindet sich {{list}}."
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "direkt voraus",
+			"aheadRight": "voraus rechts",
+			"directlyRight": "direkt rechts",
+			"behindRight": "hinten rechts",
+			"directlyBehind": "direkt hinten",
+			"behindLeft": "hinten links",
+			"directlyLeft": "direkt links",
+			"aheadLeft": "voraus links",
+			"unknown": "unbekannte Richtung"
+		},
+		"angles": {
+			"errorProcessing": "Fehler bei der Verarbeitung der Richtungen",
+			"short": {
+				"here": "{{name}} (hier)",
+				"distanceAngle": "{{name}} ({{distance}}, {{angle}})"
+			},
+			"long": {
+				"here": "{{name}} ist hier",
+				"distanceAnglePoint": "{{name}} befindet sich {{distance}} entfernt in Richtung {{angle}}. Der nächste Rand ist bei: {{point}}"
+			}
+		},
+		"cardinal": {
+			"north": "Norden",
+			"northeast": "Nordosten",
+			"east": "Osten",
+			"southeast": "Südosten",
+			"south": "Süden",
+			"southwest": "Südwesten",
+			"west": "Westen",
+			"northwest": "Nordwesten"
+		},
+		"sonar": {
+			"ahead": "voraus",
+			"right": "rechts",
+			"behind": "hinten",
+			"left": "links",
+			"unknown": "unbekannte Richtung"
+		},
+		"steps": {
+			"rightHere": "{{name}} ist hier.",
+			"prefix": "{{name}} befindet sich ",
+			"connector": "",
+			"and": " und ",
+			"lateral_one": "{{count}} Schritt",
+			"lateral_other": "{{count}} Schritte",
+			"forwardBackward_one": "{{count}} Schritt",
+			"forwardBackward_other": "{{count}} Schritte",
+			"right": "nach rechts",
+			"left": "nach links",
+			"up": "vorwärts",
+			"down": "rückwärts",
+			"unreachable": " Mit aktueller Schrittgröße nicht erreichbar.",
+			"directionsReminder": " Drücken Sie D für aktualisierte Richtungen."
+		}
+	},
+	"feature": {
+		"unnamed": "Unbenannt",
+		"selection": {
+			"notInMap": "{{name}}, ausgewählt, nicht in der Audiokarte",
+			"accepted": "Auswahl geändert",
+			"rejected": "Auswahl nicht geändert"
+		}
+	},
+	"level": {
+		"ground": "Erdgeschoss",
+		"underground_one": "{{count}}. Untergeschoss",
+		"underground_other": "{{count}}. Untergeschoss",
+		"aboveGround": "{{floor}}. Obergeschoss"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "Punkt existiert bereits",
+			"pointDoesNotExist": "Punkt existiert nicht"
+		},
+		"pointLabel": "Punkt {{index}}",
+		"pointAdded": "Punkt hinzugefügt.",
+		"rectangleCreated": "Rechteck erstellt.",
+		"rectangleComplete": "Rechteck fertig. Speichern oder brechen Sie den Vorgang im Build-Menü ab.",
+		"surfaceLabel": "Oberfläche",
+		"compound": {
+			"noShapeAdded": "Kein Objekt hinzugefügt. Bitte fügen Sie ein Objekt über das Erstellungsmenü hinzu."
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "Objekt auswählen",
+		"noFeatures": "Keine Objekte in der Nähe.",
+		"selected": "{{name}} ausgewählt"
+	},
+	"processLayers": {
+		"boundaryName": "Kartengrenze",
+		"boundaryDescription": "Kartengrenze"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "Kreuzung: Abzweigung mit Alt + Pfeiltasten wählen.",
+			"sharpTurn": "Scharfe Kurve erkannt. Bitte Abzweigung mit Alt + Pfeiltasten wählen.",
+			"followingActive": "Zum erneuten Aktivieren, Straßenfolgen deaktivieren."
+		},
+		"intersectionFound": "Kreuzung gefunden. Bitte Abzweigung mit Alt + Links/Rechts-Pfeiltasten wählen.",
+		"nextPointAt": "Nächster Punkt bei: {{x}}, {{y}}",
+		"sharpTurnDetected": "Scharfe Kurve erkannt. Bitte Abzweigung mit Alt + Pfeiltasten wählen.",
+		"walkedOffLine": "Route verlassen. Beende.",
+		"routeConcluded": "Route bis zum Ende verfolgt. Folgen beendet.",
+		"endOfRoad": "Ende der Straße erreicht. Folgen gestoppt.",
+		"followingOff": "Straßenfolgen deaktiviert.",
+		"noFollowableRoad": "Straßenfolgen nicht möglich. Keine verfolgbare Straße an der aktuellen Position gefunden.",
+		"switchedFollowing": "Folge jetzt {{name}}",
+		"nowFollowing": "Folge {{name}}",
+		"noValidDirection": "Keine gültige Richtung für Straßenfolgen gefunden. Beende.",
+		"noValidTrackingPoint": "Kein gültiger Verfolgungspunkt bestimmbar. Beende.",
+		"initialTrackingPoint": "Initialer Verfolgungspunkt: {{x}}, {{y}}",
+		"turningOnto": "Biege auf {{name}} ab",
+		"noLeftBranch": "Keine linke Abzweigung verfügbar.",
+		"noRightBranch": "Keine rechte Abzweigung verfügbar.",
+		"alignedToPath": "Auf Route ausgerichtet. Bewegung aktiviert.",
+		"leftRoadsFound": "Straßen links gefunden",
+		"noLeftRoads": "Keine Straßen links gefunden",
+		"rightRoadsFound": "Straßen rechts gefunden",
+		"noRightRoads": "Keine Straßen rechts gefunden",
+		"continuingAhead": "Fahre geradeaus auf der aktuellen Straße weiter.",
+		"roadsAheadFound": "Straßen voraus gefunden",
+		"noRoadsAhead": "Keine Straßen voraus gefunden",
+		"chooseLineTitle": "Wähle eine Linie zum Folgen",
+		"sharpTurnPrompt": "Die Straße biegt nach {{direction}} ab. Drücken Sie {{key}}, um fortzufahren.",
+		"intersectionPrompt": "{{name}}. Drücken Sie {{left}} oder {{right}} zum Abbiegen oder {{ahead}}, um weiterzugehen.",
+		"noOtherRoadsHere": "Keine anderen Straßen hier. Weiter auf {{name}}.",
+		"notEnabled": "Straßenverfolgung ist nicht aktiviert.",
+		"noTurnPending": "Kein Abbiegen nötig. Gehen Sie weiter entlang {{name}}."
+	},
+	"sidebar": {
+		"backTo": "Zurück zu {{screen}}",
+		"ariaLabel": "Seitenleiste",
+		"toggleButtonHide": "Menü ausblenden",
+		"toggleButtonShow": "Menü anzeigen",
+		"filters": {
+			"modeScan": "Nur Menü und Scan",
+			"modeGlobal": "Gesamte Karte",
+			"modeTactile": "Nur taktile Anzeige",
+			"filterModeLabel": "Filtermodus",
+			"applyButton": "Anwenden",
+			"cancelButton": "Abbrechen",
+			"dialogTitle": "Objekte filtern",
+			"selectAllLabel": "Alle Filter auswählen",
+			"dataSelectionAll": "Alle Werte von {{column}}",
+			"dataSelectionTitle": "Datenauswahl",
+			"dataSelectionHelp": "Wählen Sie, welche Tabellenzeilen zählen. Die Karte summiert die gewählten Zeilen für die ganze Karte neu, sodass sich Werte, Farben, Klänge und die Datentabelle gemeinsam ändern. Orte ohne gewählte Zeilen zeigen 0, und Punkte ohne gewählte Zeilen verschwinden von der Karte.",
+			"dataSelectionNone": "Wählen Sie mindestens einen Wert von {{column}}.",
+			"dataSelectionApplying": "Die gewählten Zeilen werden summiert.",
+			"dataSelectionApplied": "Datenauswahl angewendet.",
+			"dataSelectionFailed": "Die Datenauswahl konnte nicht angewendet werden."
+		},
+		"featureCards": {
+			"ariaLabel": "Objektkarten",
+			"showMore": "{{count}} weitere Objekte anzeigen ({{remaining}} nicht angezeigt)"
+		},
+		"featureCard": {
+			"ariaLabel": "Element-Karte",
+			"nameLabel": "Name:",
+			"otherProperties": "Andere Eigenschaften",
+			"noProperties": "Keine Eigenschaften verfügbar.",
+			"showFullValue": "Vollständigen Wert anzeigen",
+			"collapseValue": "Wert einklappen",
+			"errorDisplayingValue": "Fehler beim Anzeigen des Wertes"
+		},
+		"settings": {
+			"audioSettingsTitle": "Audioeinstellungen",
+			"visualSettingsTitle": "Visuelle Einstellungen",
+			"soundVolumesLegend": "Lautstärken",
+			"volumeGlobal": "Global",
+			"volumeTTS": "Text-zu-Sprache",
+			"volumeUI": "Benutzeroberfläche",
+			"volumeAmbient": "Umgebung",
+			"volumeEncounter": "Objekte",
+			"voiceChanged": "Stimme zu {{voiceName}} geändert",
+			"chooseVoice": "Stimme auswählen",
+			"voiceSelectHint": "Drücken Sie Alt+Pfeil nach unten, um die Optionen mit einem Screenreader anzuzeigen",
+			"sonarSettingsLegend": "Sonar-Einstellungen",
+			"sonarScanDistanceLabel": "Sonar-Reichweite (Schritte)",
+			"lineWidthLabel": "Linienbreite",
+			"borderWidthLabel": "Rahmenbreite",
+			"fillOpacityLabel": "Fülldeckkraft",
+			"pixelsValue_one": "{{count}} Pixel",
+			"pixelsValue_other": "{{count}} Pixel",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "Gefilterte Objekte auf der Karte hervorheben"
+		},
+		"demo": {
+			"findLaserHarp": "Sie müssen die Laserharfe finden, indem Sie L und dann Enter drücken. Dies ist nicht das gesuchte Objekt.",
+			"findNewOrleansMarriott": "Sie müssen das New Orleans Marriott finden, indem Sie N und dann Enter drücken. Dies ist nicht der richtige Eintrag."
+		},
+		"screens": {
+			"mainMenu": "Hauptmenü",
+			"object": "Objekt",
+			"route": "Route",
+			"settings": "Einstellungen"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "Audio aktivieren und zur Karte wechseln",
+		"skip": "Zur Karte wechseln"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "Ihre Fortbewegung",
+			"grid": "Raster: nach jeder Bewegung eine Meldung, die Ihren Standort beschreibt",
+			"firstPerson": "Egoperspektive: Klänge während der Bewegung, mit Meldungen beim Betreten und Verlassen eines Objekts"
+		},
+		"other": "Sonstige",
+		"heatmap": {
+			"title": "Legende",
+			"showLayer": "Ebene {{layer}} anzeigen",
+			"openDataTable": "Datentabelle öffnen",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": ", ",
+			"altTerminator": ".",
+			"continuousColors": "Kontinuierliche Farben",
+			"continuousRange": "Kontinuierliche Farbskala für {{statistic}}: {{minimum}} bis {{maximum}}.",
+			"colorScale": "Farbskala",
+			"rangesMode": "Bereiche",
+			"continuousMode": "Kontinuierlich",
+			"patternRanges": "Musterbereiche"
+		},
+		"travel": {
+			"levelsTitle": "Stockwerke",
+			"sourcesTitle": "Datenquellen",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}, ausgewählt",
+			"layerVisibleSpeech": "{{name}}, sichtbar",
+			"layerHiddenSpeech": "{{name}}, versteckt",
+			"unboundSource": "{{name}}, nicht in der Audiokarte"
+		},
+		"vectorStyle": {
+			"showIllustrated": "Illustrierte Ansicht anzeigen",
+			"showPatterns": "Muster anzeigen",
+			"showColors": "Farben anzeigen",
+			"viewAll": "Gesamte Legende anzeigen",
+			"fullTitle": "Legende",
+			"fullDescription": "Vollständige Liste der Regeltypen mit ihren aktuellen Farb- und Mustern.",
+			"back": "Zur kompakten Legende zurück",
+			"modeTogglesAria": "Umschalter für Darstellungsmodi",
+			"modeTogglesDialogAria": "Dialog der Umschalter für Darstellungsmodi",
+			"colors": {
+				"black": "schwarz",
+				"white": "weiß",
+				"gray": "grau",
+				"red": "rot",
+				"orange": "orange",
+				"yellow": "gelb",
+				"green": "grün",
+				"cyan": "cyan",
+				"blue": "blau",
+				"purple": "lila",
+				"pink": "rosa",
+				"brown": "braun"
+			},
+			"patterns": {
+				"dots": "Punktmuster",
+				"squares": "Quadratmuster",
+				"grid": "Gittermuster",
+				"diagonal": "diagonale Streifen",
+				"cross": "Kreuzschraffur",
+				"chevron": "Chevron-Muster",
+				"caret": "Dachzeichenmuster",
+				"horizontal": "horizontale Streifen",
+				"vertical": "vertikale Streifen",
+				"ring": "Ringmuster"
+			},
+			"items": {
+				"water": {
+					"label": "Wasser",
+					"description": "Seen, Flüsse und wasserbezogene Einheiten"
+				},
+				"map_units": {
+					"label": "Karteneinheiten",
+					"description": "Geologische Karteneinheiten und Formationen"
+				},
+				"counties_territories": {
+					"label": "Landkreise/Territorien",
+					"description": "Verwaltungs- und Vertragsgrenzen"
+				},
+				"contacts_boundaries": {
+					"label": "Kontakte/Grenzen",
+					"description": "Grenz- und Kontaktlinien"
+				},
+				"walkways": {
+					"label": "Wege",
+					"description": "Flure, Korridore und Erschließungszonen"
+				},
+				"doors_openings": {
+					"label": "Türen/Öffnungen",
+					"description": "Türen, Eingänge und Ausgänge"
+				},
+				"rooms_office": {
+					"label": "Räume/Büros",
+					"description": "Räume, Büros und geschlossene Bereiche"
+				},
+				"amenities": {
+					"label": "Einrichtungen",
+					"description": "Toiletten, Aufzüge, Kioske und Anlagen"
+				},
+				"green_areas": {
+					"label": "Grünflächen",
+					"description": "Parks, Gras, Wälder und Erholungsflächen"
+				},
+				"road_network": {
+					"label": "Straßennetz",
+					"description": "Straßen, Gehwege, Wege und Bordsteine"
+				},
+				"buildings_poi": {
+					"label": "Gebäude/POI",
+					"description": "Gebäude, Bahnhöfe, Veranstaltungsorte und Anlagen"
+				}
+			}
+		},
+		"displayType": {
+			"title": "Anzeigetyp",
+			"popup": "Pop-up",
+			"tooltip": "Tooltip"
+		},
+		"soundSetting": {
+			"mute": "Audio stummschalten ({{label}})",
+			"enable": "Audio aktivieren ({{label}})"
+		},
+		"speechMode": {
+			"title": "Sprachmodus",
+			"screenReader": "Screenreader",
+			"tts": "Sprachsynthese (TTS)"
+		},
+		"unitSystem": {
+			"title": "Einheitensystem",
+			"metric": "Metrisch (Meter, Kilometer)",
+			"imperial": "Imperial (Fuß, Meilen)"
+		},
+		"turnAngle": {
+			"label": "Drehwinkel",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "Textabstand erhöhen"
+		},
+		"borderWidth": {
+			"label": "Rahmenbreite",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "Statistik"
+		},
+		"fillOpacity": {
+			"label": "Fülldeckkraft",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "Anleitung und Tastaturhilfe",
+		"tutorialLink": "Anleitung lesen (Link öffnet sich in neuem Fenster)",
+		"stepSize": "Aktuelle Schrittgröße: {{distance}}"
+	},
+	"tactileInput": {
+		"dots": "Punkte {{dots}}",
+		"allSix": "alle sechs Punkte",
+		"then": ", dann ",
+		"hint": "Drücken Sie auf dem DOT Pad {{keys}}.",
+		"menuHint": "Auf dem DOT Pad bewegt Punkt 5 in der Liste nach unten, Punkt 2 nach oben, Punkt 6 öffnet den Eintrag, und ein Buchstabe springt zum nächsten Eintrag, der mit diesem Buchstaben beginnt.",
+		"movementHint": "Auf dem DOT Pad ist Punkt 2 vorwärts, Punkt 5 rückwärts, Punkt 3 links und Punkt 6 rechts. Punkte 1-4 springen vorwärts zum nächsten Objekt, Punkte 1-3 nach links und Punkte 4-6 nach rechts.",
+		"welcome": "DOT Pad verbunden. Diese Nachricht steht auf der Pin-Fläche. Punkt 5 wechselt auf die nächste Seite, Punkt 2 zur vorherigen Seite, und Punkt 3 schließt sie. Auf der Karte geht Punkt 2 vorwärts, Punkt 5 zurück, Punkt 3 nach links und Punkt 6 nach rechts. Halten Sie eine Taste gedrückt, um weiterzugehen. Braillebuchstaben führen Befehle aus: s scannt, m listet Objekte, o richtet Sie zum aktuellen Objekt aus. Drücken Sie alle sechs Punkte für das Befehlsmenü. Punkte 4-5-6 zeigen den nächsten Teil einer Nachricht in der Textzeile, Punkte 4-5 den vorherigen. Drücken Sie den Buchstaben h, Punkte 1-2-5, für die vollständige Tastenliste.",
+		"helpTitle": "DOT Pad-Tasten",
+		"dotsColumn": "Punkte",
+		"actions": {
+			"panLeft": "Verschiebt die taktile Anzeige nach links",
+			"panRight": "Verschiebt die taktile Anzeige nach rechts",
+			"commandMenu": "Öffnet das Befehlsmenü oder schließt alle Menüs, wenn eines geöffnet ist",
+			"nextChunk": "Zeigt den nächsten Teil der Nachricht in der Textzeile",
+			"previousChunk": "Zeigt den vorherigen Teil der Nachricht in der Textzeile",
+			"numberSign": "Zahlenzeichen. Drücken Sie danach einen Buchstaben von a bis j, um zu Lesezeichen 1 bis 0 zu springen",
+			"menuPrevious": "In einem Menü: zum vorherigen Eintrag",
+			"menuNext": "In einem Menü: zum nächsten Eintrag",
+			"menuActivate": "In einem Menü: öffnet den fokussierten Eintrag",
+			"menuBack": "In einem Menü: eine Ebene zurück",
+			"menuCloseAll": "In einem Menü: schließt alle Menüs"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "Taste",
+		"descriptionColumn": "Beschreibung",
+		"jumpBookmark": "Zu Lesezeichen 1-0 springen",
+		"setBookmark": "Lesezeichen 1-0 setzen",
+		"keys": {
+			"Backslash": "Rückwärtsschrägstrich",
+			"Space": "Leertaste"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Strg",
+			"Meta": "Befehl",
+			"Shift": "Umschalt"
+		},
+		"states": {
+			"pressed": "gedrückt",
+			"released": "losgelassen"
+		}
+	},
+	"onboarding": {
+		"closeButton": "Schließen",
+		"welcomeTitle": "Willkommen bei Audiom!",
+		"descriptionNotDemo": "In Audiom können Sie die Karte wie jede andere Karte durchsuchen, indem Sie auf interessante Orte klicken, um weitere Informationen zu erhalten. Sie können die Karte auch mit der Tastatur durchsuchen: Drücken Sie F, um etwas zu finden, N für nahegelegene Ergebnisse oder die Pfeiltasten, um in eine Richtung zu navigieren. Drücken Sie Enter, um weitere Informationen zu erhalten.",
+		"descriptionDemo": "Drücken Sie die Schaltfläche „Töne aktivieren und zur Karte springen\" und drücken Sie eine beliebige Taste oder einen Befehl, um zu beginnen\\! Nachdem Sie sich mit den Kartentönen vertraut gemacht haben und bereit für eine Herausforderung sind, drücken Sie die Schaltfläche „Demo abspielen\".",
+		"keyboardPrompt": "Aktivieren Sie die Audiokarte und drücken Sie die Pfeiltasten, um loszulegen!",
+		"touchPrompt": "Tippen Sie auf die Pfeiltasten, um loszulegen!",
+		"tutorialButton": "Interaktive Anleitung anzeigen",
+		"newWindowHint": "(Öffnet neues Fenster)",
+		"openMainMenuButton": "Hauptmenü öffnen",
+		"openCommandMenuButton": "Befehlsmenü öffnen"
+	},
+	"loading": {
+		"text": "Audiom lädt...",
+		"resources": "Sounds und Komponenten werden geladen…",
+		"map": "Kartendaten werden vorbereitet…",
+		"controls": "Kartensteuerung wird eingerichtet…",
+		"stage": "Schritt {{current}} von {{total}}"
+	},
+	"globalSoundToggle": {
+		"mute": "Alle Töne stummschalten",
+		"enable": "Alle Töne aktivieren"
+	},
+	"themeToggle": {
+		"switchToLight": "Wechseln Sie in den Lichtmodus",
+		"switchToDark": "Wechseln Sie in den Dunkelmodus"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "Demo beenden",
+			"openCommandMenu": "Befehlsmenü öffnen",
+			"openMainMenu": "Hauptmenü öffnen",
+			"openMapsMenu": "Kartenmenü öffnen",
+			"speechHistoryPreviousMessage": "Vorherige Sprachausgabe",
+			"speechHistoryNextMessage": "Nächste Sprachausgabe",
+			"speechHistoryFirstMessage": "Erste Sprachausgabe",
+			"speechHistoryLastMessage": "Letzte Sprachausgabe",
+			"toggleDebugDialog": "Feature-Debug-Dialog umschalten",
+			"replayOrientationBriefing": "Orientierungsbeschreibung erneut abspielen"
+		},
+		"commandMenuTitle": "Befehlsmenü",
+		"mapHeading": "Audiokarte",
+		"skipToVisualMap": "Zur visuellen Karte springen",
+		"enterMapFullscreen": "Karte im Vollbild anzeigen",
+		"exitMapFullscreen": "Kartenvollbild verlassen",
+		"poweredBy": "Unterstützt von",
+		"opensInNewWindow": "(öffnet neues Fenster)",
+		"featureCountLoadedSingular": "{{count}} Element geladen",
+		"featureCountLoadedPlural": "{{count}} Elemente geladen",
+		"featureCountWithStepSize": "{{features}}, {{distance}} pro Schritt",
+		"assetError": {
+			"baselayer": "Die visuelle Basisebene konnte nicht geladen werden. Die Audiofunktionen der Karte funktionieren weiterhin.",
+			"soundpack": "Das ausgewählte Soundpaket konnte nicht geladen werden. Standardsounds werden verwendet, soweit möglich.",
+			"audio": "Die Sounds der Karte konnten nicht geladen werden, daher ist die Karte stumm. Die Sprachausgabe funktioniert weiterhin. Schalten Sie zum erneuten Versuch den Ton aus und wieder ein.",
+			"basemapStyle": "Der Esri-Kartenstil konnte nicht geladen werden, deshalb wird der Standardstil angezeigt. Die Audiofunktionen der Karte funktionieren weiterhin.",
+			"renderer": "Die Kartensteuerung konnte nicht geladen werden. Versuchen Sie es erneut. Wenn das Problem weiterhin besteht, laden Sie die Seite neu."
+		},
+		"invalidNavigationFrame": "Ungültiger Navigationsbezug. Verwenden Sie map oder cameraBearing.",
+		"cameraBearingNeedsVisualMap": "Kamerabezogene Navigation benötigt eine visuelle Karte. Diese Karte verwendet Richtungen relativ zur Karte selbst."
+	},
+	"createObject": {
+		"dialogTitle": "Objekt erstellen",
+		"nameLabel": "Objektname",
+		"descriptionLabel": "Beschreibung",
+		"passableLabel": "Passierbar",
+		"detectedShapeType": "Formtyp:{{type}}",
+		"propertiesLabel": "Bearbeitbare Eigenschaften",
+		"saveButton": "Neues Objekt speichern",
+		"validation": {
+			"nameRequired": "Objektname ist erforderlich."
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "Alle Objekte",
+		"noFeaturesAvailable": "Keine Objekte verfügbar",
+		"showingOnGoogleMaps": "Auf Google Maps anzeigen",
+		"downloadMap": "Karte herunterladen",
+		"showOnGoogleMaps": "Auf Google Maps anzeigen (öffnet neuen Tab)",
+		"openInMapsApp": "In Karten-App navigieren",
+		"openingInMapsApp": "Wird in Karten-App geöffnet",
+		"layers": "Ebenen",
+		"levels": "Stockwerke",
+		"displayOptions": {
+			"title": "Kartendarstellungsoptionen",
+			"layoutGroup": "Bildschirmlayout",
+			"responsiveLayout": "Automatisches Layout",
+			"desktopLayout": "Desktop-Layout",
+			"mobileLayout": "Mobiles Layout",
+			"graphicGroup": "Grafische Kartendarstellung",
+			"mapDisplayGroup": "Kartendarstellung",
+			"stylingGroup": "Visuelle Gestaltung",
+			"mapStyleLabel": "Farbstil",
+			"elementsGroup": "Kartenelemente",
+			"hideGraphicMap": "Kartendarstellung ausblenden",
+			"showGraphicMap": "Kartendarstellung anzeigen",
+			"outdoorStyle": "Außenbereich",
+			"indoorStyle": "Innenbereich",
+			"illustrationLayer": "Illustrationsebene",
+			"patterns": "Muster",
+			"colors": "Farben",
+			"pointMarkers": "Punktmarkierungen",
+			"objectLabels": "Objektbeschriftungen",
+			"tactilePinView": "Taktile Pin-Debugansicht",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "DOT Pad über USB verbinden",
+				"connectBle": "DOT Pad über Bluetooth verbinden",
+				"disconnect": "DOT Pad trennen",
+				"cancel": "DOT Pad-Verbindung abbrechen",
+				"disconnected": "DOT Pad getrennt.",
+				"connectingUsb": "DOT Pad wird über USB verbunden.",
+				"connectingBle": "DOT Pad wird über Bluetooth verbunden.",
+				"connectedX": "Mit DOT Pad X verbunden. Aktualisierungszeit: {{refreshTime}} Millisekunden.",
+				"connectedGen1": "Mit DOT Pad der ersten Generation verbunden. Aktualisierungszeit: {{refreshTime}} Millisekunden.",
+				"error": "DOT-Pad-Fehler: {{message}}",
+				"genOneUpdate": "Heben Sie Ihre Hände an, während das DOT Pad aktualisiert wird.",
+				"zoomIn": "Taktile Ansicht vergrößern",
+				"zoomOut": "Taktile Ansicht verkleinern",
+				"tactileScale": "Taktiler Maßstab: {{distance}} pro Pin"
+			},
+			"tactileLegend": {
+				"avatar": "Avatar",
+				"heading": "Ausrichtung",
+				"blockedBoundary": "Blockierte Grenze",
+				"destination": "Ziel",
+				"route": "Route"
+			},
+			"unavailable": "Nicht verfügbar",
+			"mapDisplayRequired": "Aktivieren Sie die Kartendarstellung, um dieses Steuerelement zu verwenden.",
+			"mapDisplayControlledByUrl": "Die Kartendarstellung wird durch diesen Link gesteuert und kann hier nicht aktiviert werden.",
+			"illustrationBlocksStyles": "Blenden Sie die Illustrationsebene aus, um die Vektorgestaltung zu bearbeiten.",
+			"colorsRequired": "Aktivieren Sie Farben, um Innenbereich oder Außenbereich auszuwählen.",
+			"visualStyleRequired": "Wählen Sie Innenbereich oder Außenbereich, um Objektbeschriftungen anzuzeigen.",
+			"illustrationMissing": "Diese Karte hat keine Illustrationsebene.",
+			"pointsMissing": "Diese Karte enthält keine Punktobjekte.",
+			"labelsBlockedByIllustration": "Blenden Sie die Illustrationsebene aus, um Objektbeschriftungen anzuzeigen."
+		},
+		"learnSounds": "Klänge lernen",
+		"language": "Sprache"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "Dieser Klang ist nicht verfügbar",
+		"categories": {
+			"uiSounds": "Oberflächenklänge",
+			"navigationSounds": "Navigationsklänge",
+			"featureSounds": "Objektklänge"
+		},
+		"ui": {
+			"menuOpen": "Menü öffnen",
+			"menuClose": "Menü schließen",
+			"menuSelect": "Menüauswahl",
+			"subMenuOpen": "Untermenü öffnen",
+			"subMenuClose": "Untermenü schließen",
+			"dialogOpen": "Dialog öffnen",
+			"dialogClose": "Dialog schließen",
+			"success": "Erfolg",
+			"error": "Fehler",
+			"loading": "Laden",
+			"loadingDone": "Laden abgeschlossen",
+			"emptyGrid": "Leeres Raster",
+			"boundaryHit": "Grenze erreicht",
+			"volumeCue": "Lautstärkehinweis",
+			"routeProgress": "Routenfortschritt",
+			"recall": "Zurückrufen",
+			"miscDown": "Verschiedenes ab",
+			"miscUp": "Verschiedenes auf"
+		},
+		"navigation": {
+			"radar": "Radar-Ping",
+			"radarDoor": "Radar-Türerkennung",
+			"radarWall": "Radar-Wanderkennung",
+			"followingStart": "Folgen beginnen",
+			"followingNext": "Folgen - nächster Schritt",
+			"followingStop": "Folgen beenden",
+			"directionsProgress": "Wegbeschreibung - Fortschritt"
+		},
+		"features": {
+			"noFeatureSounds": "Keine Objektklänge auf dieser Karte verfügbar",
+			"playingShort": "Kurzklang abspielen: {{name}}",
+			"playingAmbient": "Umgebungsklang abspielen: {{name}}"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "Adresse suchen",
+		"covidHeatmap": "COVID-19 Heatmap",
+		"closingMenu": "Menü schließen"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "Ansteuern spezifischer Objekte ist im Demo-Modus deaktiviert. Bitte wählen Sie stattdessen 'Route'.",
+		"goDisabledBorder": "Bitte deaktivieren Sie zuerst den Grenzmodus.",
+		"descriptionDisabledDemo": "Beschreibungen sind im Demo-Modus deaktiviert. Bitte wählen Sie stattdessen 'Route'.",
+		"listenDisabledDemo": "Anhören ist im Demo-Modus deaktiviert. Bitte wählen Sie stattdessen 'Route'.",
+		"objectCardDisabledDemo": "Die Objektkarte ist im Demo-Modus deaktiviert. Bitte wählen Sie stattdessen 'Route'.",
+		"noAssociatedSound": "Für {{name}} ist kein Ton hinterlegt",
+		"directions": "Route",
+		"stoppedTracking": "Folgen von {{name}} gestoppt",
+		"tracking": "Folge {{name}}",
+		"arrivedAtDestination": "Sie haben {{name}} erreicht",
+		"routeDisabledDemo": "Routenplanung ist im Demo-Modus deaktiviert. Bitte wählen Sie stattdessen 'Route'.",
+		"calculatingRoute": "Route wird berechnet...",
+		"routeCalculationFailed": "Routenberechnung fehlgeschlagen",
+		"go": "Gehe zu",
+		"description": "Beschreibung",
+		"objectCard": "Objektkarte",
+		"listen": "Anhören",
+		"untrack": "Nicht mehr folgen",
+		"track": "Folgen",
+		"routeTo": "Route zu"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "Nachrichtenverlauf"
+	},
+	"orientationDialog": {
+		"title": "Ausrichtung festlegen",
+		"label": "Ausrichtung (Grad)",
+		"helperText": "Geben Sie eine Zahl von 0 bis 360 ein (Dezimalstellen erlaubt). 0 = Norden, 90 = Osten, 180 = Süden, 270 = Westen.",
+		"submitButton": "Ausrichtung festlegen",
+		"validation": {
+			"required": "Eine Ausrichtung ist erforderlich.",
+			"invalidFormat": "Die Ausrichtung muss eine gültige Zahl sein.",
+			"outOfRange": "Die Ausrichtung muss zwischen 0 und 360 liegen."
+		}
+	},
+	"coordinateDialog": {
+		"title": "Gehe zu",
+		"actionToolbar": {
+			"go": "Gehe zu",
+			"listen": "Anhören",
+			"description": "Beschreibung",
+			"directions": "Route",
+			"noSound": "Für {{name}} ist kein Ton hinterlegt.",
+			"noDescription": "Für {{name}} ist keine Beschreibung verfügbar."
+		},
+		"searchTab": {
+			"tabName": "Suche",
+			"comboboxLabel": "Objekt",
+			"comboboxDescription": "Diese Karte enthält über 100 Objekte. Suchen Sie nach Objektnamen, um die Ergebnisse einzugrenzen.",
+			"unnamedObject": "Unbenannt",
+			"noResults": "Keine Ergebnisse gefunden."
+		},
+		"coordinateTab": {
+			"tabName": "Koordinate",
+			"coordinatesLabel": "Koordinaten (x, y)",
+			"coordinatesHelperText": "Geben Sie Koordinaten im Format x, y ein.",
+			"coordinateSystemLabel": "Koordinatensystem",
+			"coordinateSystemInternal": "Intern",
+			"coordinateSystemExternal": "Extern",
+			"submitButton": "Senden",
+			"validation": {
+				"invalidOrOutOfBounds": "Koordinaten sind ungültig oder außerhalb des gültigen Bereichs.",
+				"required": "Koordinaten sind erforderlich.",
+				"invalidFormat": "Koordinaten müssen zwei Zahlen im Format 'x, y' sein."
+			}
+		},
+		"addressTab": {
+			"tabName": "Adresse",
+			"comboboxLabel": "Adresse",
+			"prompt": "Geben Sie eine Adresse ein.",
+			"searching": "Suche läuft…",
+			"noResults": "Keine Adressen gefunden.",
+			"unavailable": "Die Adresssuche ist nicht verfügbar.",
+			"go": "Los",
+			"poweredBy": "Bereitgestellt von Esri",
+			"outOfBounds": "{{address}} liegt außerhalb dieser Karte.",
+			"loading": "{{address}} wird geladen…",
+			"stillLoading": "{{address}} wird noch geladen."
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "Audiokarte starten",
+		"audioMapOn": "Audiokarte ist aktiviert",
+		"keyboardInstruction": "Nutzen Sie die Tastatur zur Bewegung, wenn der Avatar aktiviert ist!",
+		"tutorialReady": "Tutorial bereit. Drücken Sie eine beliebige Taste, um zu beginnen."
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "Name",
+			"totalCases": "Gesamtfälle",
+			"casesPerOneMillion": "Fälle pro Million",
+			"casesToday": "Fälle heute",
+			"totalDeaths": "Gesamte Todesfälle",
+			"deathsToday": "Todesfälle heute",
+			"deathsPerOneMillion": "Todesfälle pro Million",
+			"totalTests": "Gesamte Tests",
+			"testsPerOneMillion": "Tests pro Million"
+		},
+		"messages": {
+			"exportingData": "Exportiere Daten nach CSV",
+			"switchToNonTextColumn": "Bitte wechseln Sie für das Audiosignal zu einer nicht-textbasierten Spalte",
+			"rangeInfo": "Minimum: {{min}}, Maximum: {{max}}",
+			"instrumentInfo": "Wiedergabe mit {{instrument}}"
+		},
+		"speech": {
+			"columnHeader": "{{value}} Spaltenüberschrift Zeile 1 Spalte {{column}}",
+			"rowHeader": "{{value}} Zeilenüberschrift Zeile {{row}} {{columnTitle}} Spalte 1",
+			"dataCell": "{{value}} {{rowTitle}} Zeile {{row}} {{columnTitle}} Spalte {{column}}",
+			"noData": "keine Daten",
+			"unknownRow": "unbekannt"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "Verwendung Ihres Screenreaders",
+			"usingWebTTS": "Verwendung von Web-Text-zu-Sprache",
+			"ttsVolumeSet": "Text-zu-Sprache-Lautstärke auf {{volume}} Prozent eingestellt."
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "Dies ist im Tutorial deaktiviert",
+		"creationMenu": {
+			"freehand": "Freihand",
+			"rectangleCreator": "Rechteck-Ersteller",
+			"compoundShape": "Verbundform",
+			"editExisting": "Bearbeiten Sie diese Form",
+			"alreadyBuildingCompound": "Verbundform wird bereits erstellt."
+		},
+		"editMenu": {
+			"addRing": "Ring hinzufügen (Freihandpunkte)",
+			"editBoundary": "Grenze bearbeiten",
+			"viewMode": "Ansicht: {{mode}}",
+			"save": "Speichern",
+			"cancel": "Abbrechen",
+			"noShapeCreated": "Keine Form erstellt.",
+			"buildingCancelled": "Erstellung abgebrochen."
+		},
+		"deleteMenu": {
+			"deletedObject": "Objekt {{name}} gelöscht"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "Objekt auswählen",
+			"defaultEmptyMessage": "Keine umgebenden Objekte."
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "Das Filtern von Objekten ist in der Demo deaktiviert.",
+			"filterObjects": "Objekte filtern",
+			"objectTypes": "Objekttypen"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "Unkategorisiert",
+			"noTypes": "Keine Objekttypen verfügbar"
+		},
+		"routeFeatureMenu": {
+			"go": "Gehe zu",
+			"directions": "Route"
+		},
+		"routeMenu": {
+			"completed": "Abgeschlossen",
+			"noRouteFound": "Keine Route gefunden.",
+			"calculatingRoute": "Route wird berechnet..."
+		},
+		"compoundMenu": {
+			"title": "Optionen für Verbundformen",
+			"shapeWithIndex": "Form {{index}}",
+			"saveCompoundShape": "Verbundform speichern",
+			"cancel": "Stornieren"
+		},
+		"commandCategories": {
+			"explore": "Erkunden",
+			"navigation": "Navigation",
+			"movement": "Drehen und Bewegung",
+			"adjustments": "Anpassungen",
+			"audio": "Audio",
+			"bookmarks": "Lesezeichen",
+			"building": "Kartenerstellung",
+			"menus": "Menüs und Hilfe"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "Schließen"
+	},
+	"dataDialog": {
+		"defaultTitle": "Datenübersicht",
+		"csvExported": "CSV exportiert"
+	},
+	"debug": {
+		"title": "Debug-Feature-Raster",
+		"csvExported": "Feature-Daten nach CSV exportiert"
+	},
+	"toast": {
+		"actionAvailable": ". Aktion verfügbar: {{label}}."
+	},
+	"layerForm": {
+		"createLayer": "Ebene erstellen",
+		"name": "Name",
+		"nameRequired": "Name ist erforderlich.",
+		"description": "Beschreibung",
+		"descriptionRequired": "Beschreibung ist erforderlich.",
+		"submit": "Senden"
+	},
+	"speechLog": {
+		"pauseSubtitles": "Untertitel pausieren",
+		"subtitles": "Kartenuntertitel",
+		"title": "Nachrichtenverlauf",
+		"empty": "Noch keine Nachrichten protokolliert.",
+		"messageLog": "Nachrichtenverlauf",
+		"activateHint": "Aktivieren Sie die Audiokarte, um protokollierte Nachrichten anzuzeigen."
+	},
+	"keyValueCell": {
+		"noResults": "Keine Ergebnisse gefunden.",
+		"edit": "Bearbeiten",
+		"key": "Schlüssel",
+		"value": "Wert",
+		"addProperty": "Neue Eigenschaft hinzufügen"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "Maximale Lautstärke der Benutzeroberfläche.",
+			"maximumEncounterVolume": "Maximale Begegnungslautstärke."
+		},
+		"tagSearch": {
+			"label": "Benutzer oder Organisationen suchen",
+			"placeholder": "Benutzer oder Organisation",
+			"user": "Benutzer",
+			"organization": "Organisation"
+		},
+		"mapDebug": {
+			"noFeatures": "Keine Kartenobjekte zum Debuggen verfügbar.",
+			"opening": "Debug-Raster mit {{count}} Objekten wird geöffnet.",
+			"closing": "Debug-Raster wird geschlossen.",
+			"navigatingTo": "Navigation zu {{name}}."
+		},
+		"whereOperators": {
+			"equals": "ist gleich (=)",
+			"notEquals": "ist ungleich (≠)",
+			"greaterThan": "größer als (>)",
+			"lessThan": "kleiner als (<)",
+			"matchesPattern": "entspricht Muster (LIKE)"
+		},
+		"filterJson": {
+			"label": "Filter-JSON",
+			"parseError": "JSON-Analysefehler: {{message}}"
+		},
+		"propertyTypes": {
+			"text": "Text",
+			"number": "Zahl",
+			"bool": "Boolesch",
+			"color": "Farbe",
+			"expression": "Ausdruck"
+		},
+		"rulesetList": {
+			"open": "Öffnen",
+			"clone": "Klonen",
+			"delete": "Löschen",
+			"cloneFailed": "Klonen fehlgeschlagen: {{message}}",
+			"deleteFailed": "Löschen fehlgeschlagen: {{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "Neue Regel mit voreingestelltem Filter hinzugefügt. Filtereditor geöffnet."
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}: {{degrees}} Grad",
+			"turnKeys": {
+				"ahead": "Alt+Umschalt+Pfeil nach oben",
+				"left": "Alt+Umschalt+Pfeil links",
+				"right": "Alt+Umschalt+Pfeil rechts"
+			},
+			"routeTurnPrompt": "Scharfe Kurve erkannt. Drücken Sie {{key}}, um fortzufahren.",
+			"wrongTurn": "Diese Kurve führt {{direction}}. Drücken Sie {{key}}, um fortzufahren.",
+			"routeFallback": "der Route",
+			"continuingDirection": "Weiter {{direction}} entlang {{routeName}}.",
+			"noLeftTurn": "Keine Linkskurve erforderlich.",
+			"noRightTurn": "Keine Rechtskurve erforderlich.",
+			"continuingOnRoad": "Weiter geradeaus auf der aktuellen Straße."
+		},
+		"keymapCommands": {
+			"up": "Vorwärtsbewegung starten",
+			"up_release": "Vorwärtsbewegung stoppen",
+			"down": "Rückwärtsbewegung starten",
+			"down_release": "Rückwärtsbewegung stoppen",
+			"left": "Bewegung oder Drehung nach links starten",
+			"left_release": "Bewegung oder Drehung nach links stoppen",
+			"right": "Bewegung oder Drehung nach rechts starten",
+			"right_release": "Bewegung oder Drehung nach rechts stoppen",
+			"turnOrStrafeLeft": "In der Rasteransicht nach links drehen. In der Ich-Perspektive Seitschritt nach links starten",
+			"turnOrStrafeRight": "In der Rasteransicht nach rechts drehen. In der Ich-Perspektive Seitschritt nach rechts starten",
+			"strafeLeft_release": "Seitschritt nach links stoppen",
+			"strafeRight_release": "Seitschritt nach rechts stoppen",
+			"focusNextRouteFeature": "Zum nächsten Routenobjekt wechseln",
+			"resetDemo": "Demo zurücksetzen",
+			"replayOrientationBriefing": "Spielt die vollständige Orientierungsbeschreibung mit Kartentyp, Abmessungen sowie Ihrer Startposition und Blickrichtung erneut ab"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "Ja",
+			"no": "Nein"
+		},
+		"rulesetHeaders": {
+			"name": "Name",
+			"slug": "Slug",
+			"id": "ID",
+			"ownerOrg": "Besitzerorganisation",
+			"orgFallback": "Organisation #{{id}}",
+			"visibility": "Sichtbarkeit",
+			"updated": "Aktualisiert",
+			"actions": "Aktionen"
+		},
+		"featureDebug": {
+			"unknown": "Unbekannt",
+			"id": "ID",
+			"name": "Name",
+			"ruleType": "Regeltyp",
+			"geometry": "Geometrie",
+			"level": "Ebene",
+			"displayable": "Anzeigbar",
+			"hasAudio": "Mit Audio",
+			"sourceName": "Quellenname",
+			"exportCsv": "CSV exportieren",
+			"summary": "{{featureCount}} Objekte · {{columnCount}} Spalten · Objekt zur Navigation auswählen"
+		},
+		"filterEditor": {
+			"filterTabs": "Filtereditor-Registerkarten",
+			"expressionTabs": "Ausdruckseditor-Registerkarten",
+			"filterInvalid": "Filter ungültig",
+			"expressionInvalid": "Ausdruck ungültig",
+			"editFilter": "Filter bearbeiten —",
+			"editExpression": "Ausdruck output.{{field}} bearbeiten —",
+			"visual": "Visuell",
+			"pickFromDataset": "Aus Datensatz auswählen",
+			"save": "Speichern",
+			"cancel": "Abbrechen"
+		},
+		"polygonErrors": {
+			"invalidJson": "Ungültiges JSON",
+			"emptyCollection": "FeatureCollection enthält keine Objekte",
+			"expectedPolygon": "GeoJSON Polygon, Feature oder FeatureCollection erwartet (erhalten: {{type}})",
+			"geometryMustBePolygon": "Geometrie muss ein Polygon sein",
+			"minimumPositions": "Polygonring benötigt mindestens 4 Positionen",
+			"ringMustClose": "Polygonring muss geschlossen sein",
+			"hint": "Optional. Fügen Sie ein GeoJSON-Polygon, Feature oder eine FeatureCollection ein, um die OSM-Abfrage einzuschränken. Leer lassen, um Kartenzentrum und Größe zu verwenden."
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "Name ist erforderlich",
+			"latitudeRequired": "Breitengrad ist erforderlich",
+			"latitudeRange": "Der Breitengrad muss zwischen -90 und 90 liegen",
+			"longitudeRequired": "Längengrad ist erforderlich",
+			"longitudeRange": "Der Längengrad muss zwischen -180 und 180 liegen",
+			"zoomRequired": "Zoom ist erforderlich",
+			"sourceNameRequired": "Quellenname ist erforderlich",
+			"sourceTypeRequired": "Quellentyp ist erforderlich",
+			"urlRequired": "URL ist erforderlich"
+		},
+		"previewFixtures": {
+			"primaryRoad": "Hauptstraße",
+			"secondaryRoad": "Nebenstraße",
+			"pedestrianCrossing": "Fußgängerübergang",
+			"building": "Gebäude",
+			"park": "Park"
+		},
+		"movementTiers": {
+			"0": "Innenbereich/Detail",
+			"1": "Raum/Gebäude",
+			"2": "Block/Nachbarschaft",
+			"3": "Stadt/Region",
+			"4": "Land/Kontinent"
+		},
+		"route": {
+			"destination": "Ziel",
+			"finalStep": "Schritt {{step}}: Weiter {{direction}} zu {{destination}} für {{distance}} Meter.\n"
+		},
+		"mapPage": {
+			"saveErrorGeneric": "Kartendefinition konnte nicht gespeichert werden.",
+			"visibilityLabel": "Sichtbarkeit",
+			"savingButton": "Speichern...",
+			"saveDefinitionButton": "Als Kartendefinition speichern",
+			"saveErrorPrefix": "Kartendefinition konnte nicht gespeichert werden:",
+			"updateFailed": "Kartendefinition konnte nicht aktualisiert werden",
+			"createFailed": "Kartendefinition konnte nicht erstellt werden",
+			"sourcePreview": "Quellenvorschau"
+		},
+		"rulesPage": {
+			"rulesetFallback": "Regelsatz"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "Audiom einrichten",
+		"stepAnnouncement": "Schritt {{current}} von {{total}}, {{title}}",
+		"nextButton": "Weiter",
+		"backButton": "Zurück",
+		"finishButton": "Fertigstellen",
+		"cancelButton": "Abbrechen",
+		"openButton": "Audiom einrichten…",
+		"prompt": {
+			"heading": "Richten Sie Audiom so ein, wie Sie es brauchen",
+			"description": "Beantworten Sie eine Frage dazu, wie Sie lesen und navigieren, und Audiom richtet sich passend ein. Das dauert etwa eine Minute, und Sie können später alles ändern.",
+			"returningHeading": "Ändern, wie Audiom für Sie arbeitet",
+			"returningDescription": "Audiom ist bereits für Sie eingerichtet. Sie können den Assistenten jederzeit erneut starten, um die Lese- und Navigationsweise zu ändern — Ihre aktuellen Einstellungen bleiben bestehen, bis Sie fertig sind.",
+			"rerunButton": "Einrichtungsassistent erneut starten…"
+		},
+		"completion": {
+			"title": "Alles bereit",
+			"thanks": "Audiom ist jetzt auf Ihre Lese- und Navigationsweise eingestellt. Ihre Einstellungen wurden gespeichert.",
+			"reopen": "Sie können all das jederzeit ändern: Drücken Sie Strg plus Komma oder wählen Sie Einstellungen im Hauptmenü.",
+			"rerun": "Sie können diesen Assistenten auch über das Hauptmenü erneut starten.",
+			"tutorialButton": "Interaktives Tutorial starten",
+			"closeButton": "Schließen"
+		},
+		"audienceStep": {
+			"title": "Wie nutzen Sie Audiom?",
+			"description": "Ihre Antwort richtet Audiom passend für Sie ein. Sie können später alles über das Hauptmenü ändern.",
+			"types": {
+				"screenReader": {
+					"label": "Ich nutze einen Screenreader",
+					"description": "Wählen Sie dies, ob Sie eine Braillezeile verwenden oder nicht, solange Sie Ton möchten. Audiom gibt seine Ansagen an Ihren Screenreader weiter, und Sie können seine Klänge anpassen."
+				},
+				"braille": {
+					"label": "Ich nutze eine Braillezeile und möchte keinen Ton",
+					"description": "Audiom gibt seine Ansagen an Ihren Screenreader weiter und stellt alle Lautstärken auf stumm."
+				},
+				"lowVision": {
+					"label": "Ich habe eine Sehbehinderung",
+					"description": "Audiom spricht mit seiner eigenen Stimme, und Sie können das Aussehen der Karte anpassen."
+				},
+				"sighted": {
+					"label": "Ich bin sehend",
+					"description": "Audiom spricht mit seiner eigenen Stimme und behält sein gewohntes Aussehen."
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "Sprache, Ton und Fortbewegung",
+				"braille": "Fortbewegung",
+				"lowVision": "Aussehen der Karte",
+				"sighted": "Einstellungen"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "Nachrichtenverlauf anzeigen",
+			"previewVoice": "Diese Stimme anhören",
+			"voiceSample": "So wird Audiom klingen.",
+			"descriptions": {
+				"showSpeechLog": "Zeigt ein fortlaufendes Protokoll aller Ansagen von Audiom, damit Sie verpasste Meldungen nachlesen können.",
+				"volumes": "Wie laut jede Art von Ton ist. Global umfasst alles; die übrigen sind Sprache, Oberflächenklänge, Hintergrundatmosphäre und angetroffene Objekte.",
+				"ttsConfig": "Die Stimme, mit der Audiom spricht, wenn es nicht Ihren Screenreader nutzt.",
+				"sonarConfig": "Wie viele Schritte weit das Sonar, umgeschaltet mit Umschalt plus E, nach Objekten sucht. Bei 10 meldet es Objekte bis zu 10 Schritte entfernt.",
+				"interactionParadigm": "Wie die Fortbewegung funktioniert und was Audiom Ihnen unterwegs mitteilt.",
+				"movementConfig": "Ob Entfernungen in Metern oder Fuß angesagt werden.",
+				"turnAngle": "Wie weit Sie sich drehen, wenn Sie in der Egoperspektive die Pfeiltaste links oder rechts drücken.",
+				"popupDisplayType": "Ob Objektinformationen in einem Popup oder einem Tooltip erscheinen.",
+				"visualStyles": "Wie dick Linien und Ränder gezeichnet werden und wie deckend gefüllte Flächen wirken.",
+				"vectorStyleMode": "Ob Objekte durch Farbe, durch Muster oder durch beides unterschieden werden.",
+				"highlightFilteredFeatures": "Hebt Objekte hervor, die Ihrem aktuellen Filter entsprechen.",
+				"textSpacingEnabled": "Vergrößert den Abstand zwischen Buchstaben, Wörtern und Zeilen für bessere Lesbarkeit."
+			},
+			"vectorStyleMode": "Wie Objekte unterschieden werden",
+			"styleColors": "Farben",
+			"stylePatterns": "Muster",
+			"styleBoth": "Farben und Muster",
+			"styleNone": "Keines von beiden"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "Vergrößern Sie die Karte, um Objekte im sichtbaren Bereich zu laden.",
+		"noLoadedFeatures": "Keine geladenen Kartenobjekte in der Nähe",
+		"loading": "Der Bereich in der Nähe wird für {{name}} geladen. Sie können weitergehen.",
+		"loaded": "Daten aus der Nähe wurden für {{name}} geladen.",
+		"failed": "Der Bereich in der Nähe konnte für {{name}} nicht vollständig geladen werden.",
+		"esriKeyMissing": "{{name}} kann nicht geladen werden, weil diese Website keinen Esri-API-Schlüssel hat.",
+		"not-loaded": "Der Bereich um Sie herum wurde für {{name}} noch nicht durchsucht.",
+		"loadedOnly": "Suche und Export umfassen nur die derzeit geladenen Daten.",
+		"trackingUnloaded": "Folgen von {{name}} gestoppt, da es außerhalb des geladenen Bereichs liegt."
+	},
+	"sheetJoin": {
+		"targetRefused": "Die Spalten von {{sheet}} konnten nicht hinzugefügt werden: Eine Ebene vom Typ {{target}} kann keine Tabellenspalten aufnehmen.",
+		"joinAgainFailed": "Die Tabellenspalten konnten nicht geändert werden. Versuchen Sie den Schalter noch einmal.",
+		"unmatchedRows": "{{count}} Zeilen in {{sheet}} passen zu keiner Form. Beispiele: {{examples}}.",
+		"featuresWithoutData": "{{count}} Formen haben keine Zeile in {{sheet}}.",
+		"conflicts": "{{sheet}}: Diese Spalten behielten den Wert der Form, weil der Name schon vergeben war: {{columns}}.",
+		"blankKeys": "{{count}} Formen haben einen leeren Schlüssel, daher kann {{sheet}} sie nicht zuordnen.",
+		"leadingZeroHint": "{{count}} weitere Zeilen von {{sheet}} würden passen, wenn führende Nullen ignoriert würden. Prüfen Sie, ob die Tabelle ihre führenden Nullen behält.",
+		"joinFailed": "Die Spalten von {{sheet}} konnten nicht hinzugefügt werden: {{message}}",
+		"readFailed": "{{sheet}} konnte hier nicht gelesen werden. Die Website erlaubt anderen Websites das Lesen vielleicht nicht, oder sie ist offline.",
+		"targetMissing": "{{sheet}} verknüpft eine Ebene, die nicht in dieser Karte ist, daher werden seine Spalten nicht hinzugefügt.",
+		"urlSwitchFailed": "Der Link schaltet {{sheet}} ein oder aus, aber die Ebene konnte nicht neu geladen werden. Die Ebene zeigt die gespeicherte Einstellung. Verwenden Sie den Schalter, um es erneut zu versuchen.",
+		"sheetBlankKeys": "{{count}} Zeilen in {{sheet}} haben einen leeren Schlüssel und wurden übersprungen.",
+		"duplicateKeys": "{{count}} Zeilen in {{sheet}} wiederholen einen früheren Schlüssel. Nur die erste Zeile jedes Schlüssels wird verwendet. Beispiele: {{examples}}. Behalten Sie nur eine Zeile pro Schlüssel bei; filtern Sie bei Bedarf die Beobachtungen."
+	},
+	"geoMapTag": {
+		"map": "Karte",
+		"untitledMap": "Unbenannte Karte"
+	},
+	"mapExport": {
+		"character": "Figur anzeigen",
+		"images": "Bilder",
+		"geodata": "Geografische Daten",
+		"documents": "Dokumente und Druck",
+		"editorOpen": "Karte im Editor öffnen",
+		"editorOpenError": "Die Karte konnte nicht im Editor geöffnet werden. Erlauben Sie neue Tabs und versuchen Sie es erneut.",
+		"editorHelp": "Exportiert sichtbare Ebenen in ihrer aktuellen Reihenfolge und Darstellung. SVG bewahrt bearbeitbare Formen und ein eigenes data-*-Attribut je Eigenschaft. Auswahlgrenzen beschneiden die Grafik; geografische Formate behalten vollständige überschneidende Objekte.",
+		"editorGeographic": "Diese Karte ist georeferenziert. KML und KMZ bewahren Längen- und Breitengrade.",
+		"editorLocal": "Dieser Plan verwendet lokale Koordinaten ohne bestätigte geografische Referenz. KML und KMZ sind nicht verfügbar.",
+		"format": "Format",
+		"area": "Bereich",
+		"selectionBounds": "Grenzen der ausgewählten Objekte",
+		"includeLabels": "Objektnamen einschließen",
+		"includeImages": "Sichtbares Quellbild und überlagerte Bilder einschließen",
+		"close": "Schließen",
+		"svg": "SVG Exportieren",
+		"png": "PNG Exportieren",
+		"jpeg": "JPEG Exportieren",
+		"webp": "WebP Exportieren",
+		"kml": "KML Exportieren",
+		"kmz": "KMZ Exportieren",
+		"vectorHelp": "SVG ist eine bearbeitbare Vektorzeichnung der Kartenobjekte und Beschriftungen mit Objekteigenschaften. Die Hintergrundkarte entfällt, die Darstellung wird vereinfacht. PNG, JPEG, WebP und PDF bewahren das gerenderte Aussehen.",
+		"geographicHelp": "KML und KMZ bewahren geografische Objekte und Eigenschaften. Sie benötigen eine georeferenzierte Karte; KMZ ist komprimiertes KML.",
+		"title": "Karte exportieren",
+		"description": "Exportiert die aktuellen Ebenen, Filter und das Stockwerk. Standardmäßig ist die gesamte Karte ausgewählt.",
+		"drawingHelp": "Öffnen Sie die Zeichenwerkzeuge, wählen Sie das Rechteckwerkzeug und setzen Sie zwei gegenüberliegende Ecken. Wählen Sie danach hier die Zeichnungsgrenzen. GeoJSON enthält vollständige Objekte, die den Bereich schneiden.",
+		"entire": "Gesamte Karte",
+		"drawing": "Zeichnungsgrenzen",
+		"draw": "Zeichenwerkzeuge öffnen",
+		"cursor": "Figur anzeigen",
+		"geojson": "GeoJSON exportieren",
+		"pdf": "PDF exportieren (Kartenbild)",
+		"print": "Karte drucken",
+		"preparing": "Karte wird vorbereitet…",
+		"ready": "Kartenexport bereit.",
+		"error": "Die Karte konnte nicht exportiert werden. Prüfen Sie, ob Kartenbilder geladen und Pop-ups erlaubt sind, und versuchen Sie es erneut."
+	}
+}

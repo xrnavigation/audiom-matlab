@@ -1,0 +1,4504 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://www.audiom.net/sdk/schemas/contract-1.5.json",
+	"methods": {
+		"hello": {
+			"request": {
+				"$ref": "#/$defs/helloRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/helloResult"
+			}
+		},
+		"describeSource": {
+			"request": {
+				"$ref": "#/$defs/describeSourceRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/describeSourceResult"
+			}
+		},
+		"replaceSources": {
+			"request": {
+				"$ref": "#/$defs/replaceSourcesRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/replaceSourcesResult"
+			}
+		},
+		"setEffectiveState": {
+			"request": {
+				"$ref": "#/$defs/setEffectiveStateRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setEffectiveStateResult"
+			}
+		},
+		"setHostSelection": {
+			"request": {
+				"$ref": "#/$defs/setHostSelectionRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setHostSelectionResult"
+			}
+		},
+		"openFeatureContent": {
+			"request": {
+				"$ref": "#/$defs/openFeatureContentRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/openFeatureContentResult"
+			}
+		},
+		"restoreAvatar": {
+			"request": {
+				"$ref": "#/$defs/restoreAvatarRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/restoreAvatarResult"
+			}
+		},
+		"focusRuntime": {
+			"request": {
+				"$ref": "#/$defs/focusRuntimeRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/focusRuntimeResult"
+			}
+		},
+		"setHostLifecycle": {
+			"request": {
+				"$ref": "#/$defs/setHostLifecycleRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setHostLifecycleResult"
+			}
+		},
+		"reportHostError": {
+			"request": {
+				"$ref": "#/$defs/reportHostErrorRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/reportHostErrorResult"
+			}
+		},
+		"moveAvatar": {
+			"request": {
+				"$ref": "#/$defs/moveAvatarRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/moveAvatarResult"
+			}
+		},
+		"resumeAudio": {
+			"request": {
+				"$ref": "#/$defs/resumeAudioRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/resumeAudioResult"
+			}
+		},
+		"describePoint": {
+			"request": {
+				"$ref": "#/$defs/describePointRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/describePointResult"
+			}
+		},
+		"evaluateRecords": {
+			"request": {
+				"$ref": "#/$defs/evaluateRecordsRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/evaluateRecordsResult"
+			}
+		},
+		"setStepSize": {
+			"request": {
+				"$ref": "#/$defs/setStepSizeRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setStepSizeResult"
+			}
+		},
+		"setNavigationExtent": {
+			"request": {
+				"$ref": "#/$defs/setNavigationExtentRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setNavigationExtentResult"
+			}
+		},
+		"playHostHit": {
+			"request": {
+				"$ref": "#/$defs/playHostHitRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/playHostHitResult"
+			}
+		},
+		"setRules": {
+			"request": {
+				"$ref": "#/$defs/setRulesRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setRulesResult"
+			}
+		},
+		"setBaseLayer": {
+			"request": {
+				"$ref": "#/$defs/setBaseLayerRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/setBaseLayerResult"
+			}
+		}
+	},
+	"events": {
+		"onAvatarChanged": {
+			"request": {
+				"$ref": "#/$defs/onAvatarChangedRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onAvatarChangedResult"
+			}
+		},
+		"requestSelection": {
+			"request": {
+				"$ref": "#/$defs/requestSelectionRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/requestSelectionResult"
+			}
+		},
+		"requestViewpoint": {
+			"request": {
+				"$ref": "#/$defs/requestViewpointRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/requestViewpointResult"
+			}
+		},
+		"requestHostFocus": {
+			"request": {
+				"$ref": "#/$defs/requestHostFocusRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/requestHostFocusResult"
+			}
+		},
+		"onFocusChanged": {
+			"request": {
+				"$ref": "#/$defs/onFocusChangedRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onFocusChangedResult"
+			}
+		},
+		"onActivationRequired": {
+			"request": {
+				"$ref": "#/$defs/onActivationRequiredRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onActivationRequiredResult"
+			}
+		},
+		"onFeatureEntered": {
+			"request": {
+				"$ref": "#/$defs/onFeatureEnteredRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onFeatureEnteredResult"
+			}
+		},
+		"onFeatureExited": {
+			"request": {
+				"$ref": "#/$defs/onFeatureExitedRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onFeatureExitedResult"
+			}
+		},
+		"onRuntimeStatus": {
+			"request": {
+				"$ref": "#/$defs/onRuntimeStatusRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onRuntimeStatusResult"
+			}
+		},
+		"onRuntimeError": {
+			"request": {
+				"$ref": "#/$defs/onRuntimeErrorRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onRuntimeErrorResult"
+			}
+		},
+		"onStyleChanged": {
+			"request": {
+				"$ref": "#/$defs/onStyleChangedRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onStyleChangedResult"
+			}
+		},
+		"onRuntimeErrorCleared": {
+			"request": {
+				"$ref": "#/$defs/onRuntimeErrorClearedRequest"
+			},
+			"result": {
+				"$ref": "#/$defs/onRuntimeErrorClearedResult"
+			}
+		}
+	},
+	"$defs": {
+		"RuntimeFailure": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "RuntimeFailure",
+					"type": "object",
+					"properties": {
+						"code": {
+							"title": "ErrorCode",
+							"enum": [
+								"stale",
+								"sessionReset",
+								"timeout",
+								"tooLarge",
+								"incompatibleVersion",
+								"runtimeUnreachable",
+								"notInUniverse",
+								"activationRequired",
+								"hostError"
+							]
+						},
+						"message": {
+							"type": "string"
+						},
+						"detail": {}
+					},
+					"required": [
+						"code",
+						"message",
+						"detail"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"helloRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"product": {
+							"type": "string"
+						},
+						"version": {
+							"type": "string"
+						},
+						"contractVersion": {
+							"type": "string"
+						},
+						"capabilities": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					"required": [
+						"product",
+						"version",
+						"contractVersion",
+						"capabilities"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"helloResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"contractVersion": {
+							"type": "string"
+						},
+						"capabilities": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					"required": [
+						"contractVersion",
+						"capabilities"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"describeSourceRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"rulesRef": {
+							"title": "RulesRef",
+							"oneOf": [
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "managed"
+										},
+										"id": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"type",
+										"id"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "url"
+										},
+										"url": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"type",
+										"url"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "pushed"
+										},
+										"name": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"type",
+										"name"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						"mapType": {
+							"title": "MapType",
+							"enum": [
+								"standard",
+								"indoor",
+								"heatmap"
+							]
+						}
+					},
+					"required": [
+						"rulesRef",
+						"mapType"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"describeSourceResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"fields": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					"required": [
+						"fields"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"replaceSourcesRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"snapshot": {
+							"title": "SourceSnapshot",
+							"type": "object",
+							"properties": {
+								"sources": {
+									"type": "array",
+									"items": {
+										"title": "HostSource",
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"name": {
+												"type": "string"
+											},
+											"geometryFamily": {
+												"enum": [
+													"point",
+													"line",
+													"polygon",
+													"mixed",
+													"none"
+												]
+											},
+											"mapType": {
+												"title": "MapType",
+												"enum": [
+													"standard",
+													"indoor",
+													"heatmap"
+												]
+											},
+											"rulesRef": {
+												"anyOf": [
+													{
+														"title": "RulesRef",
+														"oneOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"type": {
+																		"const": "managed"
+																	},
+																	"id": {
+																		"type": "integer",
+																		"minimum": 0,
+																		"maximum": 9007199254740991
+																	}
+																},
+																"required": [
+																	"type",
+																	"id"
+																],
+																"additionalProperties": false
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"type": {
+																		"const": "url"
+																	},
+																	"url": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"type",
+																	"url"
+																],
+																"additionalProperties": false
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"type": {
+																		"const": "pushed"
+																	},
+																	"name": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"type",
+																	"name"
+																],
+																"additionalProperties": false
+															}
+														]
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"disposition": {
+												"enum": [
+													"bound",
+													"visualOnly",
+													"unsupported"
+												]
+											},
+											"recordCount": {
+												"type": "integer",
+												"minimum": 0,
+												"maximum": 9007199254740991
+											},
+											"status": {
+												"oneOf": [
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "complete"
+															}
+														},
+														"required": [
+															"type"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "failed"
+															},
+															"reason": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"type",
+															"reason"
+														],
+														"additionalProperties": false
+													}
+												]
+											},
+											"records": {
+												"type": "array",
+												"items": {
+													"title": "HostRecord",
+													"type": "object",
+													"properties": {
+														"key": {
+															"title": "HostKey",
+															"type": "object",
+															"properties": {
+																"mainDataSourceId": {
+																	"type": "string"
+																},
+																"backingLayerId": {
+																	"type": "string"
+																},
+																"recordId": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"mainDataSourceId",
+																"backingLayerId",
+																"recordId"
+															],
+															"additionalProperties": false
+														},
+														"attributes": {
+															"type": "object",
+															"additionalProperties": {}
+														},
+														"geometry": {
+															"anyOf": [
+																{
+																	"title": "Geometry",
+																	"oneOf": [
+																		{
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"const": "Point"
+																				},
+																				"coordinates": {
+																					"title": "Coordinate",
+																					"type": "array",
+																					"items": {
+																						"type": "number"
+																					},
+																					"minItems": 2,
+																					"maxItems": 2
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"coordinates"
+																			],
+																			"additionalProperties": false
+																		},
+																		{
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"const": "MultiPoint"
+																				},
+																				"coordinates": {
+																					"type": "array",
+																					"items": {
+																						"title": "Coordinate",
+																						"type": "array",
+																						"items": {
+																							"type": "number"
+																						},
+																						"minItems": 2,
+																						"maxItems": 2
+																					}
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"coordinates"
+																			],
+																			"additionalProperties": false
+																		},
+																		{
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"const": "LineString"
+																				},
+																				"coordinates": {
+																					"type": "array",
+																					"items": {
+																						"title": "Coordinate",
+																						"type": "array",
+																						"items": {
+																							"type": "number"
+																						},
+																						"minItems": 2,
+																						"maxItems": 2
+																					}
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"coordinates"
+																			],
+																			"additionalProperties": false
+																		},
+																		{
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"const": "MultiLineString"
+																				},
+																				"coordinates": {
+																					"type": "array",
+																					"items": {
+																						"type": "array",
+																						"items": {
+																							"title": "Coordinate",
+																							"type": "array",
+																							"items": {
+																								"type": "number"
+																							},
+																							"minItems": 2,
+																							"maxItems": 2
+																						}
+																					}
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"coordinates"
+																			],
+																			"additionalProperties": false
+																		},
+																		{
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"const": "Polygon"
+																				},
+																				"coordinates": {
+																					"type": "array",
+																					"items": {
+																						"type": "array",
+																						"items": {
+																							"title": "Coordinate",
+																							"type": "array",
+																							"items": {
+																								"type": "number"
+																							},
+																							"minItems": 2,
+																							"maxItems": 2
+																						}
+																					}
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"coordinates"
+																			],
+																			"additionalProperties": false
+																		},
+																		{
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"const": "MultiPolygon"
+																				},
+																				"coordinates": {
+																					"type": "array",
+																					"items": {
+																						"type": "array",
+																						"items": {
+																							"type": "array",
+																							"items": {
+																								"title": "Coordinate",
+																								"type": "array",
+																								"items": {
+																									"type": "number"
+																								},
+																								"minItems": 2,
+																								"maxItems": 2
+																							}
+																						}
+																					}
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"coordinates"
+																			],
+																			"additionalProperties": false
+																		}
+																	]
+																},
+																{
+																	"type": "null"
+																}
+															]
+														}
+													},
+													"required": [
+														"key",
+														"attributes",
+														"geometry"
+													],
+													"additionalProperties": false
+												}
+											},
+											"fields": {
+												"type": "array",
+												"items": {
+													"title": "SourceField",
+													"type": "object",
+													"properties": {
+														"name": {
+															"type": "string"
+														},
+														"alias": {
+															"type": "string"
+														},
+														"type": {
+															"enum": [
+																"number",
+																"string",
+																"date",
+																"other"
+															]
+														}
+													},
+													"required": [
+														"name",
+														"alias",
+														"type"
+													],
+													"additionalProperties": false
+												}
+											},
+											"displayField": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"geometryFamily",
+											"mapType",
+											"rulesRef",
+											"disposition",
+											"recordCount",
+											"status",
+											"records"
+										],
+										"additionalProperties": false
+									}
+								}
+							},
+							"required": [
+								"sources"
+							],
+							"additionalProperties": false
+						},
+						"stateRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"snapshot",
+						"stateRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"replaceSourcesResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "StateApplied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						},
+						"stateRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"status",
+						"stateRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setEffectiveStateRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"state": {
+							"title": "EffectiveState",
+							"type": "object",
+							"properties": {
+								"sources": {
+									"type": "array",
+									"items": {
+										"title": "SourceState",
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"available": {
+												"type": "boolean"
+											},
+											"inScale": {
+												"type": "boolean"
+											}
+										},
+										"required": [
+											"id",
+											"available",
+											"inScale"
+										],
+										"additionalProperties": false
+									}
+								},
+								"floor": {},
+								"time": {}
+							},
+							"required": [
+								"sources",
+								"floor",
+								"time"
+							],
+							"additionalProperties": false
+						},
+						"stateRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"state",
+						"stateRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setEffectiveStateResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "StateApplied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						},
+						"stateRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"status",
+						"stateRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setHostSelectionRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"op": {
+							"title": "SelectionOperation",
+							"enum": [
+								"replace",
+								"add",
+								"remove",
+								"clear"
+							]
+						},
+						"entries": {
+							"type": "array",
+							"items": {
+								"title": "SelectionEntry",
+								"type": "object",
+								"properties": {
+									"key": {
+										"title": "HostKey",
+										"type": "object",
+										"properties": {
+											"mainDataSourceId": {
+												"type": "string"
+											},
+											"backingLayerId": {
+												"type": "string"
+											},
+											"recordId": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"mainDataSourceId",
+											"backingLayerId",
+											"recordId"
+										],
+										"additionalProperties": false
+									},
+									"record": {
+										"anyOf": [
+											{
+												"title": "HostRecord",
+												"type": "object",
+												"properties": {
+													"key": {
+														"title": "HostKey",
+														"type": "object",
+														"properties": {
+															"mainDataSourceId": {
+																"type": "string"
+															},
+															"backingLayerId": {
+																"type": "string"
+															},
+															"recordId": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"mainDataSourceId",
+															"backingLayerId",
+															"recordId"
+														],
+														"additionalProperties": false
+													},
+													"attributes": {
+														"type": "object",
+														"additionalProperties": {}
+													},
+													"geometry": {
+														"anyOf": [
+															{
+																"title": "Geometry",
+																"oneOf": [
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "Point"
+																			},
+																			"coordinates": {
+																				"title": "Coordinate",
+																				"type": "array",
+																				"items": {
+																					"type": "number"
+																				},
+																				"minItems": 2,
+																				"maxItems": 2
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"coordinates"
+																		],
+																		"additionalProperties": false
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "MultiPoint"
+																			},
+																			"coordinates": {
+																				"type": "array",
+																				"items": {
+																					"title": "Coordinate",
+																					"type": "array",
+																					"items": {
+																						"type": "number"
+																					},
+																					"minItems": 2,
+																					"maxItems": 2
+																				}
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"coordinates"
+																		],
+																		"additionalProperties": false
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "LineString"
+																			},
+																			"coordinates": {
+																				"type": "array",
+																				"items": {
+																					"title": "Coordinate",
+																					"type": "array",
+																					"items": {
+																						"type": "number"
+																					},
+																					"minItems": 2,
+																					"maxItems": 2
+																				}
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"coordinates"
+																		],
+																		"additionalProperties": false
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "MultiLineString"
+																			},
+																			"coordinates": {
+																				"type": "array",
+																				"items": {
+																					"type": "array",
+																					"items": {
+																						"title": "Coordinate",
+																						"type": "array",
+																						"items": {
+																							"type": "number"
+																						},
+																						"minItems": 2,
+																						"maxItems": 2
+																					}
+																				}
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"coordinates"
+																		],
+																		"additionalProperties": false
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "Polygon"
+																			},
+																			"coordinates": {
+																				"type": "array",
+																				"items": {
+																					"type": "array",
+																					"items": {
+																						"title": "Coordinate",
+																						"type": "array",
+																						"items": {
+																							"type": "number"
+																						},
+																						"minItems": 2,
+																						"maxItems": 2
+																					}
+																				}
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"coordinates"
+																		],
+																		"additionalProperties": false
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"const": "MultiPolygon"
+																			},
+																			"coordinates": {
+																				"type": "array",
+																				"items": {
+																					"type": "array",
+																					"items": {
+																						"type": "array",
+																						"items": {
+																							"title": "Coordinate",
+																							"type": "array",
+																							"items": {
+																								"type": "number"
+																							},
+																							"minItems": 2,
+																							"maxItems": 2
+																						}
+																					}
+																				}
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"coordinates"
+																		],
+																		"additionalProperties": false
+																	}
+																]
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"key",
+													"attributes",
+													"geometry"
+												],
+												"additionalProperties": false
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"required": [
+									"key",
+									"record"
+								],
+								"additionalProperties": false
+							}
+						},
+						"selectionRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"op",
+						"entries",
+						"selectionRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setHostSelectionResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						},
+						"selectionRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"status",
+						"selectionRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"openFeatureContentRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "FeatureReference",
+					"type": "object",
+					"properties": {
+						"key": {
+							"title": "HostKey",
+							"type": "object",
+							"properties": {
+								"mainDataSourceId": {
+									"type": "string"
+								},
+								"backingLayerId": {
+									"type": "string"
+								},
+								"recordId": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"mainDataSourceId",
+								"backingLayerId",
+								"recordId"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"key"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"openFeatureContentResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"restoreAvatarRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"position": {
+							"title": "Coordinate",
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"orientation": {
+							"type": "number"
+						}
+					},
+					"required": [
+						"position",
+						"orientation"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"restoreAvatarResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"focusRuntimeRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"target": {
+							"enum": [
+								"map",
+								"controls"
+							]
+						}
+					},
+					"required": [
+						"target"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"focusRuntimeResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "FocusResult",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"focused",
+								"blocked"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setHostLifecycleRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"widgetState": {
+							"enum": [
+								"open",
+								"closed",
+								"destroyed"
+							]
+						},
+						"viewState": {
+							"enum": [
+								"active",
+								"inactive"
+							]
+						},
+						"authState": {
+							"enum": [
+								"authenticated",
+								"anonymous",
+								"unavailable"
+							]
+						}
+					},
+					"required": [
+						"widgetState",
+						"viewState",
+						"authState"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setHostLifecycleResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"reportHostErrorRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "RuntimeFailure",
+					"type": "object",
+					"properties": {
+						"code": {
+							"title": "ErrorCode",
+							"enum": [
+								"stale",
+								"sessionReset",
+								"timeout",
+								"tooLarge",
+								"incompatibleVersion",
+								"runtimeUnreachable",
+								"notInUniverse",
+								"activationRequired",
+								"hostError"
+							]
+						},
+						"message": {
+							"type": "string"
+						},
+						"detail": {}
+					},
+					"required": [
+						"code",
+						"message",
+						"detail"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"reportHostErrorResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"moveAvatarRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"move": {
+							"oneOf": [
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "step"
+										},
+										"direction": {
+											"enum": [
+												"up",
+												"down",
+												"left",
+												"right"
+											]
+										}
+									},
+									"required": [
+										"type",
+										"direction"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "drop"
+										},
+										"position": {
+											"title": "Coordinate",
+											"type": "array",
+											"items": {
+												"type": "number"
+											},
+											"minItems": 2,
+											"maxItems": 2
+										}
+									},
+									"required": [
+										"type",
+										"position"
+									],
+									"additionalProperties": false
+								}
+							]
+						}
+					},
+					"required": [
+						"move"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"moveAvatarResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"moved",
+								"blocked"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"resumeAudioRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {},
+					"required": [],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"resumeAudioResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"describePointRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"position": {
+							"title": "Coordinate",
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						}
+					},
+					"required": [
+						"position"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"describePointResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"features": {
+							"type": "array",
+							"items": {
+								"title": "DescribedFeature",
+								"type": "object",
+								"properties": {
+									"key": {
+										"anyOf": [
+											{
+												"title": "HostKey",
+												"type": "object",
+												"properties": {
+													"mainDataSourceId": {
+														"type": "string"
+													},
+													"backingLayerId": {
+														"type": "string"
+													},
+													"recordId": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"mainDataSourceId",
+													"backingLayerId",
+													"recordId"
+												],
+												"additionalProperties": false
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"name": {
+										"type": "string"
+									},
+									"statistic": {
+										"anyOf": [
+											{
+												"type": "object",
+												"properties": {
+													"field": {
+														"type": "string"
+													},
+													"label": {
+														"type": "string"
+													},
+													"value": {
+														"type": "number"
+													}
+												},
+												"required": [
+													"field",
+													"label",
+													"value"
+												],
+												"additionalProperties": false
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"required": [
+									"key",
+									"name",
+									"statistic"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"features"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"evaluateRecordsRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"rulesRef": {
+							"title": "RulesRef",
+							"oneOf": [
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "managed"
+										},
+										"id": {
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										}
+									},
+									"required": [
+										"type",
+										"id"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "url"
+										},
+										"url": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"type",
+										"url"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"type": {
+											"const": "pushed"
+										},
+										"name": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"type",
+										"name"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						"mapType": {
+							"title": "MapType",
+							"enum": [
+								"standard",
+								"indoor",
+								"heatmap"
+							]
+						},
+						"records": {
+							"type": "array",
+							"items": {
+								"title": "HostRecord",
+								"type": "object",
+								"properties": {
+									"key": {
+										"title": "HostKey",
+										"type": "object",
+										"properties": {
+											"mainDataSourceId": {
+												"type": "string"
+											},
+											"backingLayerId": {
+												"type": "string"
+											},
+											"recordId": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"mainDataSourceId",
+											"backingLayerId",
+											"recordId"
+										],
+										"additionalProperties": false
+									},
+									"attributes": {
+										"type": "object",
+										"additionalProperties": {}
+									},
+									"geometry": {
+										"anyOf": [
+											{
+												"title": "Geometry",
+												"oneOf": [
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "Point"
+															},
+															"coordinates": {
+																"title": "Coordinate",
+																"type": "array",
+																"items": {
+																	"type": "number"
+																},
+																"minItems": 2,
+																"maxItems": 2
+															}
+														},
+														"required": [
+															"type",
+															"coordinates"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "MultiPoint"
+															},
+															"coordinates": {
+																"type": "array",
+																"items": {
+																	"title": "Coordinate",
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	},
+																	"minItems": 2,
+																	"maxItems": 2
+																}
+															}
+														},
+														"required": [
+															"type",
+															"coordinates"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "LineString"
+															},
+															"coordinates": {
+																"type": "array",
+																"items": {
+																	"title": "Coordinate",
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	},
+																	"minItems": 2,
+																	"maxItems": 2
+																}
+															}
+														},
+														"required": [
+															"type",
+															"coordinates"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "MultiLineString"
+															},
+															"coordinates": {
+																"type": "array",
+																"items": {
+																	"type": "array",
+																	"items": {
+																		"title": "Coordinate",
+																		"type": "array",
+																		"items": {
+																			"type": "number"
+																		},
+																		"minItems": 2,
+																		"maxItems": 2
+																	}
+																}
+															}
+														},
+														"required": [
+															"type",
+															"coordinates"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "Polygon"
+															},
+															"coordinates": {
+																"type": "array",
+																"items": {
+																	"type": "array",
+																	"items": {
+																		"title": "Coordinate",
+																		"type": "array",
+																		"items": {
+																			"type": "number"
+																		},
+																		"minItems": 2,
+																		"maxItems": 2
+																	}
+																}
+															}
+														},
+														"required": [
+															"type",
+															"coordinates"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"type": {
+																"const": "MultiPolygon"
+															},
+															"coordinates": {
+																"type": "array",
+																"items": {
+																	"type": "array",
+																	"items": {
+																		"type": "array",
+																		"items": {
+																			"title": "Coordinate",
+																			"type": "array",
+																			"items": {
+																				"type": "number"
+																			},
+																			"minItems": 2,
+																			"maxItems": 2
+																		}
+																	}
+																}
+															}
+														},
+														"required": [
+															"type",
+															"coordinates"
+														],
+														"additionalProperties": false
+													}
+												]
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"required": [
+									"key",
+									"attributes",
+									"geometry"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"rulesRef",
+						"mapType",
+						"records"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"evaluateRecordsResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"outputs": {
+							"type": "array",
+							"items": {
+								"anyOf": [
+									{
+										"type": "object",
+										"additionalProperties": {}
+									},
+									{
+										"type": "null"
+									}
+								]
+							}
+						}
+					},
+					"required": [
+						"outputs"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setStepSizeRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"meters": {
+							"type": "number"
+						}
+					},
+					"required": [
+						"meters"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setStepSizeResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setNavigationExtentRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"extent": {
+							"anyOf": [
+								{
+									"title": "Extent",
+									"type": "array",
+									"items": {
+										"type": "number"
+									},
+									"minItems": 4,
+									"maxItems": 4
+								},
+								{
+									"type": "null"
+								}
+							]
+						}
+					},
+					"required": [
+						"extent"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setNavigationExtentResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"playHostHitRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"position": {
+							"title": "Coordinate",
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"record": {
+							"title": "HostRecord",
+							"type": "object",
+							"properties": {
+								"key": {
+									"title": "HostKey",
+									"type": "object",
+									"properties": {
+										"mainDataSourceId": {
+											"type": "string"
+										},
+										"backingLayerId": {
+											"type": "string"
+										},
+										"recordId": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"mainDataSourceId",
+										"backingLayerId",
+										"recordId"
+									],
+									"additionalProperties": false
+								},
+								"attributes": {
+									"type": "object",
+									"additionalProperties": {}
+								},
+								"geometry": {
+									"anyOf": [
+										{
+											"title": "Geometry",
+											"oneOf": [
+												{
+													"type": "object",
+													"properties": {
+														"type": {
+															"const": "Point"
+														},
+														"coordinates": {
+															"title": "Coordinate",
+															"type": "array",
+															"items": {
+																"type": "number"
+															},
+															"minItems": 2,
+															"maxItems": 2
+														}
+													},
+													"required": [
+														"type",
+														"coordinates"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "object",
+													"properties": {
+														"type": {
+															"const": "MultiPoint"
+														},
+														"coordinates": {
+															"type": "array",
+															"items": {
+																"title": "Coordinate",
+																"type": "array",
+																"items": {
+																	"type": "number"
+																},
+																"minItems": 2,
+																"maxItems": 2
+															}
+														}
+													},
+													"required": [
+														"type",
+														"coordinates"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "object",
+													"properties": {
+														"type": {
+															"const": "LineString"
+														},
+														"coordinates": {
+															"type": "array",
+															"items": {
+																"title": "Coordinate",
+																"type": "array",
+																"items": {
+																	"type": "number"
+																},
+																"minItems": 2,
+																"maxItems": 2
+															}
+														}
+													},
+													"required": [
+														"type",
+														"coordinates"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "object",
+													"properties": {
+														"type": {
+															"const": "MultiLineString"
+														},
+														"coordinates": {
+															"type": "array",
+															"items": {
+																"type": "array",
+																"items": {
+																	"title": "Coordinate",
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	},
+																	"minItems": 2,
+																	"maxItems": 2
+																}
+															}
+														}
+													},
+													"required": [
+														"type",
+														"coordinates"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "object",
+													"properties": {
+														"type": {
+															"const": "Polygon"
+														},
+														"coordinates": {
+															"type": "array",
+															"items": {
+																"type": "array",
+																"items": {
+																	"title": "Coordinate",
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	},
+																	"minItems": 2,
+																	"maxItems": 2
+																}
+															}
+														}
+													},
+													"required": [
+														"type",
+														"coordinates"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "object",
+													"properties": {
+														"type": {
+															"const": "MultiPolygon"
+														},
+														"coordinates": {
+															"type": "array",
+															"items": {
+																"type": "array",
+																"items": {
+																	"type": "array",
+																	"items": {
+																		"title": "Coordinate",
+																		"type": "array",
+																		"items": {
+																			"type": "number"
+																		},
+																		"minItems": 2,
+																		"maxItems": 2
+																	}
+																}
+															}
+														}
+													},
+													"required": [
+														"type",
+														"coordinates"
+													],
+													"additionalProperties": false
+												}
+											]
+										},
+										{
+											"type": "null"
+										}
+									]
+								}
+							},
+							"required": [
+								"key",
+								"attributes",
+								"geometry"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"position",
+						"record"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"playHostHitResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"played": {
+							"enum": [
+								"statistic",
+								"step",
+								"none"
+							]
+						}
+					},
+					"required": [
+						"played"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setRulesRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"name": {
+							"type": "string"
+						},
+						"rules": {}
+					},
+					"required": [
+						"name",
+						"rules"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setRulesResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setBaseLayerRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"layer": {
+							"anyOf": [
+								{
+									"oneOf": [
+										{
+											"type": "object",
+											"properties": {
+												"type": {
+													"const": "osm"
+												},
+												"serverUrl": {
+													"type": "string"
+												},
+												"rulesRef": {
+													"title": "RulesRef",
+													"oneOf": [
+														{
+															"type": "object",
+															"properties": {
+																"type": {
+																	"const": "managed"
+																},
+																"id": {
+																	"type": "integer",
+																	"minimum": 0,
+																	"maximum": 9007199254740991
+																}
+															},
+															"required": [
+																"type",
+																"id"
+															],
+															"additionalProperties": false
+														},
+														{
+															"type": "object",
+															"properties": {
+																"type": {
+																	"const": "url"
+																},
+																"url": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"type",
+																"url"
+															],
+															"additionalProperties": false
+														},
+														{
+															"type": "object",
+															"properties": {
+																"type": {
+																	"const": "pushed"
+																},
+																"name": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"type",
+																"name"
+															],
+															"additionalProperties": false
+														}
+													]
+												}
+											},
+											"required": [
+												"type",
+												"serverUrl",
+												"rulesRef"
+											],
+											"additionalProperties": false
+										}
+									]
+								},
+								{
+									"type": "null"
+								}
+							]
+						}
+					},
+					"required": [
+						"layer"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"setBaseLayerResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onAvatarChangedRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"position": {
+							"title": "Coordinate",
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"orientation": {
+							"type": "number"
+						},
+						"visualState": {}
+					},
+					"required": [
+						"position",
+						"orientation",
+						"visualState"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onAvatarChangedResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"requestSelectionRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"op": {
+							"title": "SelectionOperation",
+							"enum": [
+								"replace",
+								"add",
+								"remove",
+								"clear"
+							]
+						},
+						"keys": {
+							"type": "array",
+							"items": {
+								"title": "HostKey",
+								"type": "object",
+								"properties": {
+									"mainDataSourceId": {
+										"type": "string"
+									},
+									"backingLayerId": {
+										"type": "string"
+									},
+									"recordId": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"mainDataSourceId",
+									"backingLayerId",
+									"recordId"
+								],
+								"additionalProperties": false
+							}
+						},
+						"baseRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"op",
+						"keys",
+						"baseRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"requestSelectionResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"accepted",
+								"rejected"
+							]
+						},
+						"selectionRevision": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"status",
+						"selectionRevision"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"requestViewpointRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"center": {
+							"title": "Coordinate",
+							"type": "array",
+							"items": {
+								"type": "number"
+							},
+							"minItems": 2,
+							"maxItems": 2
+						},
+						"scale": {
+							"anyOf": [
+								{
+									"type": "number"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"rotation": {
+							"anyOf": [
+								{
+									"type": "number"
+								},
+								{
+									"type": "null"
+								}
+							]
+						}
+					},
+					"required": [
+						"center",
+						"scale",
+						"rotation"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"requestViewpointResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"requestHostFocusRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"target": {
+							"enum": [
+								"map"
+							]
+						}
+					},
+					"required": [
+						"target"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"requestHostFocusResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "FocusResult",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"focused",
+								"blocked"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onFocusChangedRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"within": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"within"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onFocusChangedResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onActivationRequiredRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"kind": {
+							"enum": [
+								"audio",
+								"device"
+							]
+						}
+					},
+					"required": [
+						"kind"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onActivationRequiredResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onFeatureEnteredRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "FeatureReference",
+					"type": "object",
+					"properties": {
+						"key": {
+							"title": "HostKey",
+							"type": "object",
+							"properties": {
+								"mainDataSourceId": {
+									"type": "string"
+								},
+								"backingLayerId": {
+									"type": "string"
+								},
+								"recordId": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"mainDataSourceId",
+								"backingLayerId",
+								"recordId"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"key"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onFeatureEnteredResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onFeatureExitedRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "FeatureReference",
+					"type": "object",
+					"properties": {
+						"key": {
+							"title": "HostKey",
+							"type": "object",
+							"properties": {
+								"mainDataSourceId": {
+									"type": "string"
+								},
+								"backingLayerId": {
+									"type": "string"
+								},
+								"recordId": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"mainDataSourceId",
+								"backingLayerId",
+								"recordId"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"key"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onFeatureExitedResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onRuntimeStatusRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"transportReady",
+								"loading",
+								"ready",
+								"suspended",
+								"destroyed"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onRuntimeStatusResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onRuntimeErrorRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "RuntimeFailure",
+					"type": "object",
+					"properties": {
+						"code": {
+							"title": "ErrorCode",
+							"enum": [
+								"stale",
+								"sessionReset",
+								"timeout",
+								"tooLarge",
+								"incompatibleVersion",
+								"runtimeUnreachable",
+								"notInUniverse",
+								"activationRequired",
+								"hostError"
+							]
+						},
+						"message": {
+							"type": "string"
+						},
+						"detail": {}
+					},
+					"required": [
+						"code",
+						"message",
+						"detail"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onRuntimeErrorResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onStyleChangedRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"statistic": {
+							"anyOf": [
+								{
+									"type": "object",
+									"properties": {
+										"field": {
+											"type": "string"
+										},
+										"label": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"field",
+										"label"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"styleMode": {
+							"enum": [
+								"colors",
+								"patterns",
+								"both",
+								"none"
+							]
+						},
+						"labels": {
+							"type": "boolean"
+						},
+						"floor": {
+							"anyOf": [
+								{
+									"type": "number"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"hiddenSources": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					},
+					"required": [
+						"statistic",
+						"styleMode",
+						"labels",
+						"floor",
+						"hiddenSources"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onStyleChangedResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onRuntimeErrorClearedRequest": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"type": "object",
+					"properties": {
+						"code": {
+							"title": "ErrorCode",
+							"enum": [
+								"stale",
+								"sessionReset",
+								"timeout",
+								"tooLarge",
+								"incompatibleVersion",
+								"runtimeUnreachable",
+								"notInUniverse",
+								"activationRequired",
+								"hostError"
+							]
+						},
+						"message": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"code",
+						"message"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		},
+		"onRuntimeErrorClearedResult": {
+			"type": "object",
+			"properties": {
+				"sessionId": {
+					"type": "string"
+				},
+				"hostViewGeneration": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"sequence": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"payload": {
+					"title": "Applied",
+					"type": "object",
+					"properties": {
+						"status": {
+							"enum": [
+								"applied"
+							]
+						}
+					},
+					"required": [
+						"status"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"sessionId",
+				"hostViewGeneration",
+				"sequence",
+				"payload"
+			],
+			"additionalProperties": false
+		}
+	}
+}

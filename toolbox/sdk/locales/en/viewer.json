@@ -1,0 +1,1449 @@
+{
+	"lazyLayers": {
+		"loading": "Loading {{name}}.",
+		"loaded": "Loaded {{name}}.",
+		"failed": "Could not load {{name}}. Try again.",
+		"status": {
+			"not-loaded": "Not loaded",
+			"loading": "Loading",
+			"loaded": "Loaded",
+			"failed": "Failed"
+		},
+		"retry": "Try again"
+	},
+	"audio": {
+		"synthesizerLoadError": "Unable to load the synthesizer. Please try again."
+	},
+	"avatar": {
+		"emptySpace": "Empty Space",
+		"nothingAround": "There is nothing around",
+		"errors": {
+			"turningDisabled": "Turning is currently disabled. {{reason}}",
+			"movementDisabled": "Movement is currently disabled. {{reason}}",
+			"unprojectableMove": "That move cannot be completed because this position is outside the area the map can project. You have not been moved."
+		}
+	},
+	"combobox": {
+		"multiselect": {
+			"selectedItems": "Selected: {{items}}"
+		},
+		"filter": {
+			"activeFiltersLabel": "Active Filters",
+			"uncategorizedLabel": "uncategorized",
+			"searchLabel": "Search object types",
+			"searchPrompt": "Type to search for object types...",
+			"noResults": "No results found."
+		}
+	},
+	"instructions": {
+		"configurePrompt": "New to Audiom? Set it up to suit how you read and navigate.",
+		"buttonLabel": "Instructions",
+		"disclosureAriaLabel": "Instructions",
+		"step1": {
+			"reviewCommands": "If you are sighted, explore the map like any other (click or tap on places to learn more). You can also start the audio map by pressing \"Enable Sounds and Skip to Map.\" To see the list of audio map commands, press the \"Commands List\" button below.",
+			"commandsButton": "Commands List"
+		},
+		"step2": {
+			"checkHeadphones": "Make sure your headphones are connected correctly by playing this short audio clip."
+		},
+		"step3": {
+			"useAudioMap": "The audio map needs to be focused for commands to work. Clicking outside the map, such as on message history, will shift focus away from the audio map. If this happens, press the \"Enable Sounds and Skip to Map\" button again. If using a screen reader, press backslash to use your own screen reader. Press the arrow keys to move. If the top function keys (like F2) don't work, press Open Command Menu under the map and choose a command.",
+			"touchInstructions": "Touchscreen instructions: The map can be used with touch-screen devices by pressing the on screen buttons. Press an arrow button once to move one step (double-tap with a screen reader), and press and hold any arrow button to move continuously in one direction. Press \"Menu\" for a full list of commands, and press \"Type Command\" for a text input to type a specific key command.",
+			"jumpButton": "Enable Sounds and Skip to Map"
+		}
+	},
+	"tools": {
+		"movement": {
+			"announceCoordinates": "Get Coordinates",
+			"openCoordinateDialog": "Go To Dialogue",
+			"announceExternalCoordinates": "Get Latitude And Longitude",
+			"activateFirstPersonView": "First-Person View",
+			"activateGridView": "Grid View",
+			"largerStep": "Larger Step",
+			"smallerStep": "Smaller Step",
+			"increaseStepSpeed": "Increase Step Speed",
+			"decreaseStepSpeed": "Decrease Step Speed",
+			"snapTurnLeft": "Snap Turn Left",
+			"snapTurnRight": "Snap Turn Right",
+			"turnLeft": "Turn Left",
+			"turnRight": "Turn Right",
+			"strafeLeft": "Sidestep Left",
+			"strafeRight": "Sidestep Right",
+			"encounterVolumeUp": "Increase Encounter Volume",
+			"encounterVolumeDown": "Decrease Encounter Volume",
+			"announceOrientation": "Get Direction",
+			"openOrientationDialog": "Set Orientation",
+			"recall": "Recall",
+			"rotate180": "Rotate 180 Degrees",
+			"nextForward": "Next Forward",
+			"nextRight": "Next Right",
+			"nextLeft": "Next Left",
+			"nextBackward": "Next Backward",
+			"tierUp": "Next Movement Tier",
+			"tierDown": "Previous Movement Tier",
+			"toggleUnits": "Toggle Units",
+			"bumpedInto": "Bumped into {{name}}",
+			"blockedByBorder": "Blocked by border",
+			"recalling": "Recalling...",
+			"gridMovementNotSupported": "Grid movement currently not supported while following roads. Please disable road following first.",
+			"gridModeActive": "Grid mode",
+			"firstPersonModeActive": "First-person mode",
+			"stepSizeSet": "{{distance}} each step",
+			"openingStepMoved": "Opening at {{distance}} each step; nothing on this map can be heard at {{authored}}.",
+			"layerHiddenBelow": "{{name}} is available at steps of {{max}} or smaller.",
+			"layerHiddenAbove": "{{name}} is available at steps of {{min}} or larger.",
+			"layerHiddenBetween": "{{name}} is available at steps between {{min}} and {{max}}.",
+			"layerBack": "{{name}} is back.",
+			"smallestStepReached": "Smallest step reached at {{distance}} each step. Press ctrl+minus to move to a smaller tier.",
+			"largestStepReached": "Largest step reached at {{distance}} each step. Press ctrl+plus to move to a larger tier.",
+			"cannotGoFaster": "Cannot go faster.",
+			"stepSpeedSet": "{{speed}} seconds per step.",
+			"cannotGoSlower": "Cannot go slower.",
+			"encounterVolumeSet": "Encounter volume set to {{volume}} percent",
+			"noObjectInDirection": "No object in that direction",
+			"locationWithCoords": "{{location}}: {{x}}E, {{y}}N",
+			"enteringFeatures": "Entering {{features}}. ",
+			"leavingFeatures": "Leaving {{features}}. ",
+			"coordinatesReport": "{{x}}E, {{y}}N",
+			"noLatLonAssociated": "No latitude and longitude associated with this location",
+			"latLonReport": "{{lat}} Latitude, {{long}} Longitude",
+			"orientationReport": "{{direction}}: {{degrees}} degrees",
+			"jumped": "Jumped {{distance}} {{direction}} to {{destination}}",
+			"tierChanged": "{{tier}} tier: {{distance}} each step",
+			"largestTierReached": "Largest movement tier reached",
+			"smallestTierReached": "Smallest movement tier reached",
+			"unitsChanged": "Units changed to {{units}}: {{distance}} each step",
+			"units": {
+				"inch_one": "{{value}} inch",
+				"inch_other": "{{value}} inches",
+				"foot_one": "{{value}} foot",
+				"foot_other": "{{value}} feet",
+				"mile_one": "{{value}} mile",
+				"mile_other": "{{value}} miles",
+				"centimeter_one": "{{value}} centimeter",
+				"centimeter_other": "{{value}} centimeters",
+				"meter_one": "{{value}} meter",
+				"meter_other": "{{value}} meters",
+				"kilometer_one": "{{value}} kilometer",
+				"kilometer_other": "{{value}} kilometers"
+			},
+			"unitSystem": {
+				"metric": "metric",
+				"imperial": "imperial"
+			}
+		},
+		"data": {
+			"openDataGrid": "Open Data Grid",
+			"reportSort": "Get Sort",
+			"playContextCue": "Play Context Cue Sound",
+			"speakContextCue": "Speak Context Cue",
+			"noDataToDisplay": "No data to display",
+			"openingDataView": "Opening data view",
+			"closingDataView": "Closing data View",
+			"tableFilterActive": "Table filter remains active. Matching rows: {{count}}.",
+			"viewingByStatistic": "Currently viewing by {{statistic}}. {{description}}",
+			"inFirstPersonView": "in first-person view",
+			"inGridView": "in grid view",
+			"reportSortComplete": "{{message}} ({{interaction}})",
+			"contextCueReport": "minimum: {{min}}, current: {{current}}, maximum: {{max}}",
+			"instrumentChanged": "Instrument changed to {{instrument}}"
+		},
+		"sonar": {
+			"toggleSonar": "Toggle Sonar",
+			"sonarScanDistanceUp": "Increase Sonar Range",
+			"sonarScanDistanceDown": "Decrease Sonar Range",
+			"sonarEnabled": "Sonar is now enabled",
+			"sonarDisabled": "Sonar is now disabled",
+			"scanDistanceSet": "Sonar range: {{distance}}"
+		},
+		"geolocation": {
+			"jumpToGPSLocation": "Jump to GPS Location",
+			"enableGeolocation": "Enable Geolocation",
+			"outsideMapBounds": "You are outside the bounds of this map.",
+			"permissionDenied": "Permission not granted, unable to add your current position to the map.",
+			"unavailable": "Geolocation currently unavailable, please try again later.",
+			"genericError": "Could not get geolocation.",
+			"compassPermissionDenied": "Compass permission not granted. GPS tracking continues, but your facing direction will not follow the device.",
+			"compassUnavailable": "Compass unavailable. GPS tracking continues, but your facing direction will not follow the device."
+		},
+		"command": {
+			"openFeaturePicker": "Features Menu",
+			"openNearbyFeaturePicker": "Nearby Features",
+			"toggleBeacon": "Toggle Beacon",
+			"reviewRoute": "Review Route",
+			"focusNextRouteFeature": "Go to Next Route Step",
+			"toggleSpeech": "Toggle Screen Reader/TTS",
+			"stopSpeech": "Stop Speech",
+			"openSettings": "Settings",
+			"openFeatureCard": "Open Feature Card",
+			"selectForHost": "Select in Host App",
+			"selectForHostNoHost": "No host app to select in",
+			"selectForHostNothing": "Nothing here can be selected in the host app",
+			"selectForHostFailed": "The host app did not answer the selection",
+			"noFeaturesAvailable": "No features available.",
+			"noDestinationSet": "No destination set.",
+			"beaconEnabled": "Beacon enabled, tracking {{name}}",
+			"beaconDisabled": "Beacon disabled",
+			"arrivedAtDestination": "You have arrived at your destination.",
+			"notOnRoute": "You are not on a route.",
+			"onFinalRouteStep": "You are on the final step of the route.",
+			"toggleFullscreen": "Toggle fullscreen for the whole page",
+			"fullscreenEntered": "Entered fullscreen mode",
+			"fullscreenExited": "Exited fullscreen mode",
+			"fullscreenNotAvailable": "Fullscreen is not available"
+		},
+		"help": {
+			"keyboardHelp": "Keyboard Help",
+			"speakerTest": "Speaker Test",
+			"openingKeyboardHelp": "Tutorial And Keyboard Help"
+		},
+		"navigation": {
+			"nearbyScan": "Scan",
+			"orientFeatureSelection": "Orient To Feature",
+			"announceLineDirectionality": "Announce Line Directionality",
+			"followRoad": "Follow Road",
+			"followRoadLeft": "Follow Road To The Left",
+			"followRoadRight": "Follow Road To The Right",
+			"followRoadAhead": "Follow Road Ahead",
+			"aroundMe": "Announce Surroundings",
+			"announceDirections": "Announce Directions",
+			"changeBuildingLevel": "Change Building Level",
+			"showLayerSelector": "Show Layer Selector",
+			"toggleBorderMode": "Border Mode",
+			"filtersUpdated": "Filters updated",
+			"destinationFilteredOut": "Directions are no longer available because the destination has been filtered out.",
+			"landmarkNotFound": "Landmark {{landmark}} not found",
+			"landmarkSet": "Landmark {{landmark}} set at {{position}}",
+			"mapHasOneLevel": "Map has one level only.",
+			"mapHasOneSource": "Map has one data source only.",
+			"jumpToLandmarkLabel": "Jump to Landmark {{index}}",
+			"setLandmarkLabel": "Set Landmark {{index}}",
+			"turningLeftOnto": "Turning left onto {{name}}",
+			"turningRightOnto": "Turning right onto {{name}}",
+			"continuingStraightOnto": "Continuing straight onto {{name}}",
+			"orientToFeatureTitle": "Orient to Feature",
+			"noSurroundingFeatures": "No surrounding features.",
+			"noLineFeatures": "No line features at your current location.",
+			"selectLineForDirectionality": "Select a line to get directionality",
+			"cannotOrientToPoint": "Cannot orient to {{name}} which is a point.",
+			"orientingToDirection": "Orienting to {{direction}}",
+			"borderModeOff": "Border mode off",
+			"borderModeOn": "Border mode on for {{name}}",
+			"selectBorderModeObjectTitle": "Select Border Mode Object",
+			"noSurroundingObjects": "No surrounding objects.",
+			"noDirectionsSet": "No directions set, please first get directions to an item from the menu."
+		},
+		"shapeCreation": {
+			"dropPoint": "Drop Point",
+			"deleteUserObject": "Delete Object",
+			"onCompoundMenu": "Compound Menu",
+			"switchView": "Switch View",
+			"saveCustomLayer": "Save Custom Layer",
+			"onBuildShape": "Start Building Shape",
+			"saveMapWithAnnouncement": "Save Map",
+			"compoundMenuNotAvailable": "Compound menu not available. Please create a compound shape from the build menu.",
+			"nowCreatingShape": "Now creating shape. Press Shift+D to drop points",
+			"creatingCompoundShape": "Creating compound shape. Create new shapes, then choose save compound shape to save.",
+			"noPointsAdded": "No points added",
+			"doneCreatingShape": "Done creating shape.",
+			"enterShapeDetails": "Enter shape details for new {{shapeType}}.",
+			"shapeCreated": "Shape created.",
+			"notCreatingShape": "You are not currently creating a shape.",
+			"stillCreatingShape": "Save cancelled. Still creating shape.",
+			"compoundShapeNeedsPolygons": "Each shape in a compound must have at least 3 points.",
+			"pointAlreadyExists": "There is already a point there",
+			"pointAdded": "Point added.",
+			"pointRemoved": "Point {{point}} removed.",
+			"switchedToView": "Switched to {{view}} view",
+			"statusNotBuilding": "Not building shape",
+			"noObjectsInLayer": "No objects in this layer.",
+			"enterLayerDetails": "Enter layer details",
+			"nothingToDelete": "Nothing to delete.",
+			"savingMap": "Saving map...",
+			"mapSaved": "Map saved!",
+			"mapSaveFailed": "Saving the map failed. Your changes were not saved.",
+			"layerCreated": "Layer created",
+			"nothingToEdit": "There is no shape here to edit.",
+			"nowEditingShape": "Now editing {{name}}. Move points and save when done.",
+			"cannotEditShape": "This shape cannot be edited."
+		},
+		"audioOverview": {
+			"toggleAmbientSounds": "Toggle Ambient Sounds",
+			"ambientVolumeUp": "Increase Ambient Volume",
+			"ambientVolumeDown": "Decrease Ambient Volume",
+			"playingAmbientSounds": "Playing ambient sounds",
+			"stoppingAmbientSounds": "Stopping Ambient sounds"
+		}
+	},
+	"shapeTypes": {
+		"Polygon": "Polygon",
+		"LineString": "Line",
+		"Point": "Point",
+		"Compound": "Compound"
+	},
+	"distance": {
+		"meters_one": "{{count}} meter",
+		"meters_other": "{{count}} meters",
+		"unknown": "an unknown distance",
+		"description": {
+			"nearBy": "Near By",
+			"farOff": "Far off",
+			"veryFarOff": "very far off"
+		}
+	},
+	"orientationBriefing": {
+		"mapHeadingNamed": "{{name}}.",
+		"mapHeadingTyped": "{{type}}.",
+		"mapType": {
+			"standard": "Travel map",
+			"indoor": "Indoor map",
+			"heatmap": "Heatmap"
+		},
+		"meters_one": "{{count}} meter",
+		"meters_other": "{{count}} meters",
+		"dimensions": "Approximately {{eastWest}} east to west, {{northSouth}} north to south.",
+		"positionWithContext": "You are at {{context}}, facing {{direction}}.",
+		"facingOnly": "You are facing {{direction}}.",
+		"featureCountLoaded_one": "{{count}} feature loaded",
+		"featureCountLoaded_other": "{{count}} features loaded",
+		"featureCountWithStepSize": "{{features}}, {{distance}} per step.",
+		"censusItemNamed": "{{name}}",
+		"censusItem_one": "{{count}} {{type}}",
+		"censusItem_other": "{{count}} {{type}}",
+		"censusOther_one": "{{count}} other type",
+		"censusOther_other": "{{count}} other types",
+		"pointsOfInterest": "Points of interest: {{list}}.",
+		"backgroundSummary": "Mostly {{list}}.",
+		"levels_one": "{{count}} level.",
+		"levels_other": "{{count}} levels.",
+		"currentLevel": "Currently on {{level}}.",
+		"heatmapContext_one": "Showing {{statistic}} across {{count}} region.",
+		"heatmapContext_other": "Showing {{statistic}} across {{count}} regions.",
+		"landmarkBearing": "{{name}} to your {{direction}}.",
+		"landmarkBearingGrouped": "{{name}} to your {{list}}."
+	},
+	"directions": {
+		"relative": {
+			"directlyAhead": "directly ahead",
+			"aheadRight": "ahead and to the right",
+			"directlyRight": "directly to the right",
+			"behindRight": "behind and to the right",
+			"directlyBehind": "directly behind",
+			"behindLeft": "behind and to the left",
+			"directlyLeft": "directly left",
+			"aheadLeft": "ahead and to the left",
+			"unknown": "in an unknown direction"
+		},
+		"angles": {
+			"errorProcessing": "Error processing directions",
+			"short": {
+				"here": "{{name}} (here)",
+				"distanceAngle": "{{name}} ({{distance}} {{angle}})"
+			},
+			"long": {
+				"here": "{{name}} is right here",
+				"distanceAnglePoint": "{{name}} is {{distance}} {{angle}}. The nearest edge is at: {{point}}"
+			}
+		},
+		"cardinal": {
+			"north": "North",
+			"northeast": "Northeast",
+			"east": "East",
+			"southeast": "Southeast",
+			"south": "South",
+			"southwest": "Southwest",
+			"west": "West",
+			"northwest": "Northwest"
+		},
+		"sonar": {
+			"ahead": "ahead",
+			"right": "to the right",
+			"behind": "behind",
+			"left": "to the left",
+			"unknown": "unknown direction"
+		},
+		"steps": {
+			"rightHere": "{{name}} is right here.",
+			"prefix": "{{name}} is ",
+			"connector": "",
+			"and": " and ",
+			"lateral_one": "{{count}} step",
+			"lateral_other": "{{count}} steps",
+			"forwardBackward_one": "{{count}} step",
+			"forwardBackward_other": "{{count}} steps",
+			"right": "right",
+			"left": "left",
+			"up": "up",
+			"down": "down",
+			"unreachable": " Unreachable with current step size.",
+			"directionsReminder": " Press D to get updated directions."
+		}
+	},
+	"feature": {
+		"unnamed": "Unnamed",
+		"selection": {
+			"notInMap": "{{name}}, selected, not in the audio map",
+			"accepted": "Selection changed",
+			"rejected": "Selection not changed"
+		}
+	},
+	"level": {
+		"ground": "Ground",
+		"underground_one": "{{count}} floor underground",
+		"underground_other": "{{count}} floors underground",
+		"aboveGround": "{{floor}} floor"
+	},
+	"shapes": {
+		"errors": {
+			"pointExists": "Point already exists",
+			"pointDoesNotExist": "Point does not exist"
+		},
+		"pointLabel": "Point {{index}}",
+		"pointAdded": "Point added.",
+		"rectangleCreated": "Rectangle created.",
+		"rectangleComplete": "Rectangle complete. Save or cancel it from the build menu.",
+		"surfaceLabel": "Surface",
+		"compound": {
+			"noShapeAdded": "No shape added. Please add a shape from the build menu."
+		}
+	},
+	"featureSelector": {
+		"defaultTitle": "Select Feature",
+		"noFeatures": "No surrounding features.",
+		"selected": "Selected {{name}}"
+	},
+	"processLayers": {
+		"boundaryName": "Map Boundary",
+		"boundaryDescription": "Map Boundary"
+	},
+	"roadFollowing": {
+		"reasons": {
+			"intersection": "Intersection: choose a branch with alt+shift+left or right arrow, or continue with alt+shift+up arrow.",
+			"sharpTurn": "Sharp turn detected. Press alt+shift+left or right arrow to continue.",
+			"followingActive": "To re-enable, disable road following."
+		},
+		"intersectionFound": "Intersection found. Choose a branch with alt+shift+left or right arrow.",
+		"nextPointAt": "Next point at: {{x}}, {{y}}",
+		"sharpTurnDetected": "Sharp turn detected. Press alt+shift+left or right arrow to continue.",
+		"walkedOffLine": "Walked off of line. Exiting.",
+		"routeConcluded": "Route followed to conclusion. Exiting follow.",
+		"endOfRoad": "Reached end of road. Following stopped.",
+		"followingOff": "Road following off.",
+		"noFollowableRoad": "Road following not possible. No followable road found at current position.",
+		"switchedFollowing": "Switched to following {{name}}",
+		"nowFollowing": "Following {{name}}",
+		"noValidDirection": "No valid direction found for road following. Exiting.",
+		"noValidTrackingPoint": "Could not determine a valid tracking point. Exiting.",
+		"initialTrackingPoint": "Initial tracking point: {{x}}, {{y}}",
+		"turningOnto": "Turning onto {{name}}",
+		"noLeftBranch": "No left branch available.",
+		"noRightBranch": "No right branch available.",
+		"alignedToPath": "Aligned to path. Movement enabled.",
+		"leftRoadsFound": "Left roads found",
+		"noLeftRoads": "No left roads found",
+		"rightRoadsFound": "Right roads found",
+		"noRightRoads": "No right roads found",
+		"continuingAhead": "Continuing ahead on current road.",
+		"roadsAheadFound": "Roads ahead found",
+		"noRoadsAhead": "No roads ahead found",
+		"chooseLineTitle": "Choose a line to follow",
+		"sharpTurnPrompt": "The road turns {{direction}}. Press {{key}} to continue.",
+		"intersectionPrompt": "{{name}}. Press {{left}} or {{right}} to turn, or {{ahead}} to continue.",
+		"noOtherRoadsHere": "No other roads here. Continuing on {{name}}.",
+		"notEnabled": "Road following is not enabled.",
+		"noTurnPending": "No turn is needed. Keep walking along {{name}}."
+	},
+	"sidebar": {
+		"backTo": "Back to {{screen}}",
+		"ariaLabel": "Sidebar",
+		"toggleButtonHide": "Hide Menus",
+		"toggleButtonShow": "Show Menus",
+		"filters": {
+			"modeScan": "Just menus and scans",
+			"modeGlobal": "Entire map",
+			"modeTactile": "Tactile display only",
+			"filterModeLabel": "Filter Mode",
+			"applyButton": "Apply",
+			"cancelButton": "Cancel",
+			"dialogTitle": "Filter objects",
+			"selectAllLabel": "Select all filters",
+			"dataSelectionAll": "All values of {{column}}",
+			"dataSelectionTitle": "Data selection",
+			"dataSelectionHelp": "Choose which table rows count. The map adds up the chosen rows again for the whole map, so values, colors, sounds and the data table change together. Places with no chosen rows show 0, and points with no chosen rows leave the map.",
+			"dataSelectionNone": "Choose at least one value of {{column}}.",
+			"dataSelectionApplying": "Adding up the chosen rows.",
+			"dataSelectionApplied": "Data selection applied.",
+			"dataSelectionFailed": "The data selection could not be applied."
+		},
+		"featureCards": {
+			"ariaLabel": "Feature Cards",
+			"showMore": "Show {{count}} more features ({{remaining}} not shown)"
+		},
+		"featureCard": {
+			"ariaLabel": "Feature Card",
+			"nameLabel": "Name:",
+			"otherProperties": "Other Properties",
+			"noProperties": "No properties to display.",
+			"showFullValue": "Show full value",
+			"collapseValue": "Collapse value",
+			"errorDisplayingValue": "Error displaying value"
+		},
+		"settings": {
+			"audioSettingsTitle": "Audio Settings",
+			"visualSettingsTitle": "Visual Settings",
+			"soundVolumesLegend": "Sound Volumes",
+			"volumeGlobal": "Global",
+			"volumeTTS": "Text-to-speech",
+			"volumeUI": "User Interface",
+			"volumeAmbient": "Ambient",
+			"volumeEncounter": "Encounter",
+			"voiceChanged": "Voice changed to {{voiceName}}",
+			"chooseVoice": "Choose your voice",
+			"voiceSelectHint": "Press Alt+Down Arrow to view the options when using a screen reader",
+			"sonarSettingsLegend": "Sonar Settings",
+			"sonarScanDistanceLabel": "Sonar Range (steps)",
+			"lineWidthLabel": "Line Width",
+			"borderWidthLabel": "Border Width",
+			"fillOpacityLabel": "Fill Opacity",
+			"pixelsValue_one": "{{count}} pixel",
+			"pixelsValue_other": "{{count}} pixels",
+			"percentageValue": "{{value}}%",
+			"highlightFilteredFeatures": "Highlight filtered features on map"
+		},
+		"demo": {
+			"findLaserHarp": "You need to find the laser harp by pressing L then Enter. This is not the right item.",
+			"findNewOrleansMarriott": "You need to find the New Orleans Marriott by pressing N then Enter. This is not the right item."
+		},
+		"screens": {
+			"mainMenu": "Main menu",
+			"object": "Object",
+			"route": "Route",
+			"settings": "Settings"
+		}
+	},
+	"skipToMapViewer": {
+		"enableSoundsAndSkip": "Enable sounds and skip to map",
+		"skip": "Skip to map"
+	},
+	"legend": {
+		"movementMode": {
+			"title": "How you move",
+			"grid": "Grid: a message describing where you are after every move",
+			"firstPerson": "First person: sounds as you move, with messages when you enter or leave a feature"
+		},
+		"other": "other",
+		"heatmap": {
+			"title": "Legend",
+			"showLayer": "Show {{layer}}",
+			"openDataTable": "Open data table",
+			"colorWithAlpha": "{{colorName}} {{alpha}}%",
+			"patternStyle": "{{style}}",
+			"altSeparator": ", ",
+			"altTerminator": ".",
+			"continuousColors": "Continuous colors",
+			"continuousRange": "Continuous color scale for {{statistic}}: {{minimum}} to {{maximum}}.",
+			"colorScale": "Color scale",
+			"rangesMode": "Ranges",
+			"continuousMode": "Continuous",
+			"patternRanges": "Pattern ranges"
+		},
+		"travel": {
+			"levelsTitle": "Levels",
+			"sourcesTitle": "Data Sources",
+			"levelSpeech": "{{name}}",
+			"levelSelectedSpeech": "{{name}}, selected",
+			"layerVisibleSpeech": "{{name}}, visible",
+			"layerHiddenSpeech": "{{name}}, hidden",
+			"unboundSource": "{{name}}, not in the audio map"
+		},
+		"vectorStyle": {
+			"showIllustrated": "Show Illustrated",
+			"showPatterns": "Show Patterns",
+			"showColors": "Show Colors",
+			"viewAll": "View full legend",
+			"fullTitle": "Legend",
+			"fullDescription": "Complete list of rule types with their current color and pattern styles.",
+			"back": "Back to compact legend",
+			"modeTogglesAria": "Style mode toggles",
+			"modeTogglesDialogAria": "Style mode toggles dialog",
+			"colors": {
+				"black": "black",
+				"white": "white",
+				"gray": "gray",
+				"red": "red",
+				"orange": "orange",
+				"yellow": "yellow",
+				"green": "green",
+				"cyan": "cyan",
+				"blue": "blue",
+				"purple": "purple",
+				"pink": "pink",
+				"brown": "brown"
+			},
+			"patterns": {
+				"dots": "dotted pattern",
+				"squares": "square pattern",
+				"grid": "grid pattern",
+				"diagonal": "diagonal stripe pattern",
+				"cross": "crosshatch pattern",
+				"chevron": "chevron pattern",
+				"caret": "caret pattern",
+				"horizontal": "horizontal stripe pattern",
+				"vertical": "vertical stripe pattern",
+				"ring": "ring pattern"
+			},
+			"items": {
+				"water": {
+					"label": "Water",
+					"description": "Lakes, rivers and water-related units"
+				},
+				"map_units": {
+					"label": "Map Units",
+					"description": "Geological map units and formations"
+				},
+				"counties_territories": {
+					"label": "Counties/Territories",
+					"description": "Administrative and treaty boundaries"
+				},
+				"contacts_boundaries": {
+					"label": "Contacts/Boundaries",
+					"description": "Boundary and contact lines"
+				},
+				"walkways": {
+					"label": "Walkways",
+					"description": "Hallways, corridors and circulation zones"
+				},
+				"doors_openings": {
+					"label": "Doors/Openings",
+					"description": "Doors, entries and exits"
+				},
+				"rooms_office": {
+					"label": "Rooms/Office",
+					"description": "Rooms, offices and enclosed spaces"
+				},
+				"amenities": {
+					"label": "Amenities",
+					"description": "Restrooms, elevators, kiosks and facilities"
+				},
+				"green_areas": {
+					"label": "Green Areas",
+					"description": "Parks, grass, forests and recreation zones"
+				},
+				"road_network": {
+					"label": "Road Network",
+					"description": "Roads, sidewalks, paths and curbs"
+				},
+				"buildings_poi": {
+					"label": "Buildings/POI",
+					"description": "Buildings, stations, venues and facilities"
+				}
+			}
+		},
+		"displayType": {
+			"title": "Display type",
+			"popup": "Popup",
+			"tooltip": "Tooltip"
+		},
+		"soundSetting": {
+			"mute": "Mute sounds ({{label}})",
+			"enable": "Enable sounds ({{label}})"
+		},
+		"speechMode": {
+			"title": "Speech Mode",
+			"screenReader": "Screen reader",
+			"tts": "Text-to-speech"
+		},
+		"unitSystem": {
+			"title": "Unit System",
+			"metric": "Metric (meters, kilometers)",
+			"imperial": "Imperial (feet, miles)"
+		},
+		"turnAngle": {
+			"label": "Turn Angle",
+			"degrees": "{{count}}°"
+		},
+		"spacing": {
+			"increaseLabel": "Increase text spacing"
+		},
+		"borderWidth": {
+			"label": "Border Width",
+			"valueText": "{{value}}px"
+		},
+		"dimensionSelect": {
+			"statisticLabel": "Statistic"
+		},
+		"fillOpacity": {
+			"label": "Fill Opacity",
+			"valueText": "{{value}}%"
+		}
+	},
+	"keymapDialog": {
+		"title": "Tutorial and Keyboard Help",
+		"tutorialLink": "Read the Tutorial (link opens in new window)",
+		"stepSize": "The current step size is {{distance}}"
+	},
+	"tactileInput": {
+		"dots": "dots {{dots}}",
+		"allSix": "all six dots",
+		"then": " then ",
+		"hint": "On the DOT Pad, press {{keys}}.",
+		"menuHint": "On the DOT Pad, dot 5 moves down the list, dot 2 moves up, dot 6 opens the item, and a letter jumps to the next item starting with that letter.",
+		"movementHint": "On the DOT Pad, dot 2 is up, dot 5 is down, dot 3 is left, and dot 6 is right. Dots 1-4 jump forward to the next feature, dots 1-3 left, and dots 4-6 right.",
+		"welcome": "DOT Pad connected. This message is written on the pin area. Dot 5 turns to its next page, dot 2 to the previous page, and dot 3 closes it. On the map, dot 2 moves forward, dot 5 back, dot 3 left, and dot 6 right. Hold a key to keep moving. Braille letters run commands: s scans, m lists features, o faces the current feature. Press all six dots for the command menu. Dots 4-5-6 show the next part of any message on the text row, and dots 4-5 the previous part. Press the letter h, dots 1-2-5, for the full key list.",
+		"helpTitle": "DOT Pad keys",
+		"dotsColumn": "Dots",
+		"actions": {
+			"panLeft": "Pans the tactile display left",
+			"panRight": "Pans the tactile display right",
+			"commandMenu": "Opens the command menu, or closes every menu when one is open",
+			"nextChunk": "Shows the next part of the message on the text row",
+			"previousChunk": "Shows the previous part of the message on the text row",
+			"numberSign": "Number sign. Press a letter from a to j next to jump to bookmark 1 to 0",
+			"menuPrevious": "In a menu, moves to the previous item",
+			"menuNext": "In a menu, moves to the next item",
+			"menuActivate": "In a menu, opens the focused item",
+			"menuBack": "In a menu, goes back one level",
+			"menuCloseAll": "In a menu, closes every menu"
+		}
+	},
+	"keymapViewer": {
+		"keyColumn": "Key",
+		"descriptionColumn": "Description",
+		"jumpBookmark": "Jump to bookmark 1-0",
+		"setBookmark": "Set bookmark 1-0",
+		"keys": {
+			"Backslash": "Backslash",
+			"Space": "Space"
+		},
+		"modifiers": {
+			"Alt": "Alt/Option",
+			"Control": "Control",
+			"Meta": "Command",
+			"Shift": "Shift"
+		},
+		"states": {
+			"pressed": "pressed",
+			"released": "released"
+		}
+	},
+	"onboarding": {
+		"closeButton": "Close",
+		"welcomeTitle": "Welcome to Audiom!",
+		"descriptionNotDemo": "In Audiom, you can browse the map like any other map by clicking on points of interest for more information, or you can control your visual avatar like you are in a video game by pressing the avatar button to start the audio map and entering a valid keyboard command. If key commands stop working, re activate the avatar or \"Enable Sounds and Skip to Map\" button. If your function keys (such as F2) do not work, find the command by closing this dialogue, pressing the \"Open Command Menu\" that will show, and pressing the desired command in the menu.",
+		"descriptionDemo": "Press the \"Enable Sounds and Skip to Map\" button and press any key or command to begin! After you complete the demo, you can browse the map like any other map by clicking or tapping on points of interest for more information, or you can control your visual avatar like you are in a video game by pressing the avatar button to start the audio map and entering a valid command.",
+		"keyboardPrompt": "Try activating the \"Enable Sounds and Skip to Map\" button and pressing the arrow keys to get started! If key commands stop working, re press the \"Enable Sounds and Skip to Map\" button. If your function keys (like F2) do not work, find the command by closing this dialogue, pressing the \"Open Command Menu\" that will show, and pressing the desired command in the menu.",
+		"touchPrompt": "Try tapping on the \"Enable Sounds and Skip to Map\" button, then tapping on the arrow keys to get started! The demo is written for keyboard use, but all commands are in the \"menu\" and or the \"Type Command\" button.",
+		"tutorialButton": "View Interactive Tutorial",
+		"newWindowHint": "(Opens in new window)",
+		"openMainMenuButton": "Close",
+		"openCommandMenuButton": "Open Command Menu"
+	},
+	"loading": {
+		"text": "Loading Audiom...",
+		"resources": "Loading sounds and components…",
+		"map": "Preparing map data…",
+		"controls": "Setting up map controls…",
+		"stage": "Step {{current}} of {{total}}"
+	},
+	"globalSoundToggle": {
+		"mute": "Mute Global Sounds",
+		"enable": "Enable Global Sounds"
+	},
+	"themeToggle": {
+		"switchToLight": "Switch to light mode",
+		"switchToDark": "Switch to dark mode"
+	},
+	"mapViewer": {
+		"userActions": {
+			"endDemo": "End Demo Mode",
+			"openCommandMenu": "Open Command Menu",
+			"openMainMenu": "Open Main Menu",
+			"openMapsMenu": "Open Maps Menu",
+			"speechHistoryPreviousMessage": "Previous Speech Message",
+			"speechHistoryNextMessage": "Next Speech Message",
+			"speechHistoryFirstMessage": "First Speech Message",
+			"speechHistoryLastMessage": "Last Speech Message",
+			"toggleDebugDialog": "Toggle Feature Debug Dialog",
+			"replayOrientationBriefing": "Replay Orientation Briefing"
+		},
+		"commandMenuTitle": "Command Menu",
+		"mapHeading": "Audio Map",
+		"skipToVisualMap": "Skip to visual map",
+		"enterMapFullscreen": "Show map in fullscreen",
+		"exitMapFullscreen": "Exit map fullscreen",
+		"poweredBy": "Powered by",
+		"opensInNewWindow": "(opens in new window)",
+		"featureCountLoadedSingular": "{{count}} feature loaded",
+		"featureCountLoadedPlural": "{{count}} features loaded",
+		"featureCountWithStepSize": "{{features}}, {{distance}} per step",
+		"assetError": {
+			"baselayer": "The visual base layer could not be loaded. The map's audio features still work.",
+			"soundpack": "The selected sound pack could not be loaded. Default sounds are being used where possible.",
+			"audio": "The map's sounds could not be loaded, so the map is silent. Speech still works. To try again, turn sound off and back on.",
+			"basemapStyle": "The Esri map style could not be loaded, so the default style is shown. The map's audio features still work.",
+			"renderer": "Could not load the map controls. Try again. If the problem continues, reload the page."
+		},
+		"invalidNavigationFrame": "Invalid navigation frame. Use map or cameraBearing.",
+		"cameraBearingNeedsVisualMap": "Camera-relative navigation needs a visual map. This map uses directions relative to the map itself."
+	},
+	"createObject": {
+		"dialogTitle": "Create Object",
+		"nameLabel": "Object Name",
+		"descriptionLabel": "Description",
+		"passableLabel": "Passable",
+		"detectedShapeType": "Shape type: {{type}}",
+		"propertiesLabel": "Editable Properties",
+		"saveButton": "Save new object",
+		"validation": {
+			"nameRequired": "Object name is required."
+		}
+	},
+	"mainMenu": {
+		"allFeatures": "All Features",
+		"noFeaturesAvailable": "No features available",
+		"showingOnGoogleMaps": "Showing on Google Maps",
+		"downloadMap": "Download Map",
+		"showOnGoogleMaps": "Show on Google Maps (opens in new tab)",
+		"openInMapsApp": "Navigate in Maps App",
+		"openingInMapsApp": "Opening in maps app",
+		"layers": "Layers",
+		"levels": "Levels",
+		"displayOptions": {
+			"title": "Map display options",
+			"layoutGroup": "Screen layout",
+			"responsiveLayout": "Automatic layout",
+			"desktopLayout": "Desktop layout",
+			"mobileLayout": "Mobile layout",
+			"graphicGroup": "Graphic map display",
+			"mapDisplayGroup": "Map display",
+			"stylingGroup": "Visual styling",
+			"mapStyleLabel": "Color style",
+			"elementsGroup": "Map elements",
+			"hideGraphicMap": "Hide map display",
+			"showGraphicMap": "Show map display",
+			"outdoorStyle": "Outdoor",
+			"indoorStyle": "Indoor",
+			"illustrationLayer": "Illustration layer",
+			"patterns": "Patterns",
+			"colors": "Colors",
+			"pointMarkers": "Point markers",
+			"objectLabels": "Object labels",
+			"tactilePinView": "Tactile pin debug view",
+			"dotPad": {
+				"title": "DOT Pad",
+				"connectUsb": "Connect DOT Pad by USB",
+				"connectBle": "Connect DOT Pad by Bluetooth",
+				"disconnect": "Disconnect DOT Pad",
+				"cancel": "Cancel DOT Pad connection",
+				"disconnected": "DOT Pad disconnected.",
+				"connectingUsb": "Connecting to DOT Pad by USB.",
+				"connectingBle": "Connecting to DOT Pad by Bluetooth.",
+				"connectedX": "Connected to DOT Pad X. Refresh time: {{refreshTime}} milliseconds.",
+				"connectedGen1": "Connected to first-generation DOT Pad. Refresh time: {{refreshTime}} milliseconds.",
+				"error": "DOT Pad error: {{message}}",
+				"genOneUpdate": "Lift your hands while the DOT Pad updates.",
+				"zoomIn": "Zoom tactile view in",
+				"zoomOut": "Zoom tactile view out",
+				"tactileScale": "Tactile scale: {{distance}} per pin"
+			},
+			"tactileLegend": {
+				"avatar": "Avatar",
+				"heading": "Heading",
+				"blockedBoundary": "Blocked boundary",
+				"destination": "Destination",
+				"route": "Route"
+			},
+			"unavailable": "Unavailable",
+			"mapDisplayRequired": "Turn on map display to use this control.",
+			"mapDisplayControlledByUrl": "Map display is controlled by this link and cannot be turned on here.",
+			"illustrationBlocksStyles": "Hide the illustration layer to edit vector styling.",
+			"colorsRequired": "Turn on Colors to choose Indoor or Outdoor.",
+			"visualStyleRequired": "Choose Indoor or Outdoor to show object labels.",
+			"illustrationMissing": "This map has no illustration layer.",
+			"pointsMissing": "This map has no point objects.",
+			"labelsBlockedByIllustration": "Hide the illustration layer to show object labels."
+		},
+		"learnSounds": "Learn Sounds",
+		"language": "Language"
+	},
+	"learnSounds": {
+		"soundNotAvailable": "This sound is not available",
+		"categories": {
+			"uiSounds": "UI Sounds",
+			"navigationSounds": "Navigation Sounds",
+			"featureSounds": "Feature Sounds"
+		},
+		"ui": {
+			"menuOpen": "Menu Open - Plays when a menu opens",
+			"menuClose": "Menu Close - Plays when a menu closes",
+			"menuSelect": "Menu Select - Plays when selecting a menu item",
+			"subMenuOpen": "Submenu Open - Plays when a submenu opens",
+			"subMenuClose": "Submenu Close - Plays when a submenu closes",
+			"dialogOpen": "Dialog Open - Plays when a dialog opens",
+			"dialogClose": "Dialog Close - Plays when a dialog closes",
+			"success": "Success - Plays on successful actions",
+			"error": "Error - Plays when an error occurs",
+			"loading": "Loading - Plays while loading",
+			"loadingDone": "Loading Done - Plays when loading completes",
+			"emptyGrid": "Empty Grid - Plays when stepping on empty space",
+			"boundaryHit": "Boundary Hit - Plays when hitting a map boundary",
+			"volumeCue": "Volume Cue - Plays when adjusting volume",
+			"routeProgress": "Route Progress - Plays when advancing along a route",
+			"recall": "Recall - Plays when using the recall feature",
+			"miscDown": "Misc Down - General downward sound",
+			"miscUp": "Misc Up - General upward sound"
+		},
+		"navigation": {
+			"radar": "Radar Scan - Base sonar scan sound",
+			"radarDoor": "Radar Door - Indicates a door or entrance",
+			"radarWall": "Radar Wall - Indicates a wall ahead",
+			"followingStart": "Road Following Start - Begins road navigation",
+			"followingNext": "Road Following Next - Reached next waypoint",
+			"followingStop": "Road Following Stop - Road navigation ended",
+			"directionsProgress": "Directions Progress - Progress along directions"
+		},
+		"features": {
+			"noFeatureSounds": "No feature sounds on this map",
+			"playingShort": "Playing {{name}} sound",
+			"playingAmbient": "Playing {{name}} ambient sound"
+		}
+	},
+	"mapsMenu": {
+		"searchAddress": "Search for Address",
+		"covidHeatmap": "COVID-19 Heatmap",
+		"closingMenu": "Closing Menu"
+	},
+	"featureMenu": {
+		"goDisabledDemo": "Going to specific objects is disabled in the demo. Please choose directions instead",
+		"goDisabledBorder": "Please disable border mode first.",
+		"descriptionDisabledDemo": "Descriptions are disabled in the demo. Please pick directions instead",
+		"listenDisabledDemo": "Listening is disabled in the demo. Please choose directions instead",
+		"objectCardDisabledDemo": "The object card is disabled in the demo. Please choose directions instead",
+		"noAssociatedSound": "{{name}} has no associated sound",
+		"directions": "Directions",
+		"stoppedTracking": "Stopped tracking {{name}}",
+		"tracking": "Tracking {{name}}. Press 'R' or 'Toggle beacon' to stop.",
+		"arrivedAtDestination": "You have reached {{name}}",
+		"routeDisabledDemo": "Routing is disabled in the demo. Please pick directions instead.",
+		"calculatingRoute": "Calculating route...",
+		"routeCalculationFailed": "Route calculation failed",
+		"go": "Go",
+		"description": "Description",
+		"objectCard": "Object Card",
+		"listen": "Listen",
+		"untrack": "Untrack",
+		"track": "Track",
+		"routeTo": "Route To"
+	},
+	"speechLogToggle": {
+		"buttonLabel": "Message history"
+	},
+	"orientationDialog": {
+		"title": "Set Orientation",
+		"label": "Orientation (degrees)",
+		"helperText": "Enter a number from 0 to 360 (decimals allowed). 0 = North, 90 = East, 180 = South, 270 = West.",
+		"submitButton": "Set Orientation",
+		"validation": {
+			"required": "Orientation is required.",
+			"invalidFormat": "Orientation must be a valid number.",
+			"outOfRange": "Orientation must be between 0 and 360."
+		}
+	},
+	"coordinateDialog": {
+		"title": "Go To",
+		"actionToolbar": {
+			"go": "Go",
+			"listen": "Listen",
+			"description": "Description",
+			"directions": "Directions",
+			"noSound": "{{name}} has no associated sound.",
+			"noDescription": "{{name}} has no description available."
+		},
+		"searchTab": {
+			"tabName": "Search",
+			"comboboxLabel": "Object",
+			"comboboxDescription": "This map has more than 100 objects, search by object name to narrow down the results.",
+			"unnamedObject": "Unnamed",
+			"noResults": "No results found."
+		},
+		"coordinateTab": {
+			"tabName": "Coordinate",
+			"coordinatesLabel": "Coordinates (x, y)",
+			"coordinatesHelperText": "Enter coordinates in the format x,y.",
+			"coordinateSystemLabel": "Coordinate System",
+			"coordinateSystemInternal": "Internal",
+			"coordinateSystemExternal": "External",
+			"submitButton": "Submit",
+			"validation": {
+				"invalidOrOutOfBounds": "Coordinates are invalid or out of bounds.",
+				"required": "Coordinates are required.",
+				"invalidFormat": "Coordinates must be two numbers in the format ‘x, y’."
+			}
+		},
+		"addressTab": {
+			"tabName": "Address",
+			"comboboxLabel": "Address",
+			"prompt": "Type an address.",
+			"searching": "Searching…",
+			"noResults": "No addresses found.",
+			"unavailable": "Address search is unavailable.",
+			"go": "Go",
+			"poweredBy": "Powered by Esri",
+			"outOfBounds": "{{address}} is outside this map.",
+			"loading": "Loading {{address}}…",
+			"stillLoading": "{{address}} is still loading."
+		}
+	},
+	"audioMapControls": {
+		"startAudioMap": "Start Audio Map",
+		"audioMapOn": "Audio map is on",
+		"keyboardInstruction": "Use the keyboard to move around when the avatar is activated!",
+		"tutorialReady": "Tutorial ready. Press any key to begin."
+	},
+	"heatmapGrid": {
+		"columnHeaders": {
+			"name": "Name",
+			"totalCases": "Total Cases",
+			"casesPerOneMillion": "Cases Per One Million",
+			"casesToday": "Cases today",
+			"totalDeaths": "Total Deaths",
+			"deathsToday": "Deaths today",
+			"deathsPerOneMillion": "Deaths per One Million",
+			"totalTests": "Total Tests",
+			"testsPerOneMillion": "Tests Per One Million"
+		},
+		"messages": {
+			"exportingData": "Exporting data to csv",
+			"switchToNonTextColumn": "Please switch to a non-text column for audio cue",
+			"rangeInfo": "minimum: {{min}}, maximum: {{max}}",
+			"instrumentInfo": "Playing with {{instrument}}"
+		},
+		"speech": {
+			"columnHeader": "{{value}} column header row 1 column {{column}}",
+			"rowHeader": "{{value}} row header row {{row}} {{columnTitle}} column 1",
+			"dataCell": "{{value}} {{rowTitle}} row {{row}} {{columnTitle}} column {{column}}",
+			"noData": "no data",
+			"unknownRow": "unknown"
+		}
+	},
+	"engine": {
+		"speech": {
+			"usingScreenReader": "Using your screen reader",
+			"usingWebTTS": "Using web text-to-speech",
+			"ttsVolumeSet": "Text-to-speech volume set to {{volume}} percent."
+		}
+	},
+	"mapMenu": {
+		"disabledInTutorial": "This is disabled in the tutorial",
+		"commandCategories": {
+			"explore": "Explore",
+			"navigation": "Navigation",
+			"movement": "Turning and movement",
+			"adjustments": "Adjustments",
+			"audio": "Audio",
+			"bookmarks": "Bookmarks",
+			"building": "Map building",
+			"menus": "Menus and help"
+		},
+		"creationMenu": {
+			"freehand": "Freehand",
+			"rectangleCreator": "Rectangle Creator",
+			"compoundShape": "Compound Shape",
+			"editExisting": "Edit This Shape",
+			"alreadyBuildingCompound": "Already building compound shape."
+		},
+		"editMenu": {
+			"addRing": "Add Ring (freehand points)",
+			"editBoundary": "Edit Boundary",
+			"viewMode": "View: {{mode}}",
+			"save": "Save",
+			"cancel": "Cancel",
+			"noShapeCreated": "No shape created.",
+			"buildingCancelled": "Building cancelled."
+		},
+		"deleteMenu": {
+			"deletedObject": "Deleted object {{name}}"
+		},
+		"featureSelectionMenu": {
+			"defaultTitle": "Select Feature",
+			"defaultEmptyMessage": "No surrounding objects."
+		},
+		"featurePickerMenu": {
+			"filterDisabledDemo": "Filtering objects is disabled in the demo.",
+			"filterObjects": "Filter objects",
+			"objectTypes": "Object types"
+		},
+		"objectTypesMenu": {
+			"uncategorized": "Uncategorized",
+			"noTypes": "No object types available"
+		},
+		"routeFeatureMenu": {
+			"go": "Go",
+			"directions": "Directions"
+		},
+		"routeMenu": {
+			"completed": "Completed",
+			"noRouteFound": "No route found.",
+			"calculatingRoute": "Calculating route..."
+		},
+		"compoundMenu": {
+			"title": "Compound Shape Options",
+			"shapeWithIndex": "Shape {{index}}",
+			"saveCompoundShape": "Save Compound Shape",
+			"cancel": "Cancel"
+		}
+	},
+	"dialog": {
+		"closeButtonLabel": "Close"
+	},
+	"dataDialog": {
+		"defaultTitle": "Data Overview",
+		"csvExported": "CSV exported"
+	},
+	"debug": {
+		"title": "Debug Feature Grid",
+		"csvExported": "Feature data exported to CSV"
+	},
+	"toast": {
+		"actionAvailable": ". Action available: {{label}}."
+	},
+	"layerForm": {
+		"createLayer": "Create Layer",
+		"name": "Name",
+		"nameRequired": "Name is required.",
+		"description": "Description",
+		"descriptionRequired": "Description is required.",
+		"submit": "Submit"
+	},
+	"speechLog": {
+		"pauseSubtitles": "Pause subtitles",
+		"subtitles": "Map subtitles",
+		"title": "Message history",
+		"empty": "No messages logged yet.",
+		"messageLog": "Message history",
+		"activateHint": "Activate the audio map to see logged messages."
+	},
+	"keyValueCell": {
+		"noResults": "No results found.",
+		"edit": "Edit",
+		"key": "Key",
+		"value": "Value",
+		"addProperty": "Add new property"
+	},
+	"uiLocalization": {
+		"soundpack": {
+			"maximumUiVolume": "Maximum user interface volume.",
+			"maximumEncounterVolume": "Maximum encounter volume."
+		},
+		"tagSearch": {
+			"label": "Find users or organizations",
+			"placeholder": "User or organization",
+			"user": "User",
+			"organization": "Organization"
+		},
+		"mapDebug": {
+			"noFeatures": "No map features are available for debugging.",
+			"opening": "Opening the debug grid with {{count}} features.",
+			"closing": "Closing the debug grid.",
+			"navigatingTo": "Navigating to {{name}}."
+		},
+		"whereOperators": {
+			"equals": "equals (=)",
+			"notEquals": "does not equal (≠)",
+			"greaterThan": "greater than (>)",
+			"lessThan": "less than (<)",
+			"matchesPattern": "matches pattern (LIKE)"
+		},
+		"filterJson": {
+			"label": "Filter JSON",
+			"parseError": "JSON parse error: {{message}}"
+		},
+		"propertyTypes": {
+			"text": "Text",
+			"number": "Number",
+			"bool": "Boolean",
+			"color": "Color",
+			"expression": "Expression"
+		},
+		"rulesetList": {
+			"open": "Open",
+			"clone": "Clone",
+			"delete": "Delete",
+			"cloneFailed": "Clone failed: {{message}}",
+			"deleteFailed": "Delete failed: {{message}}"
+		},
+		"ruleEditor": {
+			"ruleAddedWithFilter": "New rule added with a preset filter. Filter editor opened."
+		},
+		"roadFollowing": {
+			"directionReport": "{{instruction}} {{direction}}: {{degrees}} degrees",
+			"turnKeys": {
+				"left": "alt+shift+left arrow",
+				"right": "alt+shift+right arrow",
+				"ahead": "alt+shift+up arrow"
+			},
+			"routeTurnPrompt": "Sharp turn detected. Press {{key}} to continue.",
+			"wrongTurn": "This turn is {{direction}}. Press {{key}} to continue.",
+			"routeFallback": "the route",
+			"continuingDirection": "Continuing {{direction}} along {{routeName}}.",
+			"noLeftTurn": "No left turn is required.",
+			"noRightTurn": "No right turn is required.",
+			"continuingOnRoad": "Continuing ahead on the current road."
+		},
+		"keymapCommands": {
+			"up": "Start moving forward",
+			"up_release": "Stop moving forward",
+			"down": "Start moving backward",
+			"down_release": "Stop moving backward",
+			"left": "Start moving or turning left",
+			"left_release": "Stop moving or turning left",
+			"right": "Start moving or turning right",
+			"right_release": "Stop moving or turning right",
+			"turnOrStrafeLeft": "In Grid mode, turn left. In First-person mode, start sidestepping left",
+			"turnOrStrafeRight": "In Grid mode, turn right. In First-person mode, start sidestepping right",
+			"strafeLeft_release": "Stop sidestepping left",
+			"strafeRight_release": "Stop sidestepping right",
+			"focusNextRouteFeature": "Move to the next route feature",
+			"resetDemo": "Reset the demo",
+			"replayOrientationBriefing": "Replays the full orientation briefing describing the map type, dimensions, and your starting position and facing"
+		}
+	},
+	"uiLocalizationMore": {
+		"common": {
+			"yes": "Yes",
+			"no": "No"
+		},
+		"rulesetHeaders": {
+			"name": "Name",
+			"slug": "Slug",
+			"id": "ID",
+			"ownerOrg": "Owner organization",
+			"orgFallback": "organization #{{id}}",
+			"visibility": "Visibility",
+			"updated": "Updated",
+			"actions": "Actions"
+		},
+		"featureDebug": {
+			"unknown": "Unknown",
+			"id": "ID",
+			"name": "Name",
+			"ruleType": "Rule type",
+			"geometry": "Geometry",
+			"level": "Level",
+			"displayable": "Displayable",
+			"hasAudio": "Has audio",
+			"sourceName": "Source name",
+			"exportCsv": "Export CSV",
+			"summary": "{{featureCount}} features · {{columnCount}} columns · Select a feature to navigate"
+		},
+		"filterEditor": {
+			"filterTabs": "Filter editor tabs",
+			"expressionTabs": "Expression editor tabs",
+			"filterInvalid": "Filter invalid",
+			"expressionInvalid": "Expression invalid",
+			"editFilter": "Edit filter —",
+			"editExpression": "Edit output.{{field}} expression —",
+			"visual": "Visual",
+			"pickFromDataset": "Pick from dataset",
+			"save": "Save",
+			"cancel": "Cancel"
+		},
+		"polygonErrors": {
+			"invalidJson": "Not valid JSON",
+			"emptyCollection": "FeatureCollection has no features",
+			"expectedPolygon": "Expected a GeoJSON Polygon, Feature, or FeatureCollection (got {{type}})",
+			"geometryMustBePolygon": "Geometry must be a Polygon",
+			"minimumPositions": "Polygon ring needs at least 4 positions (a closed triangle)",
+			"ringMustClose": "Polygon ring must be closed (first position must equal last)",
+			"hint": "Optional. Paste a GeoJSON Polygon, Feature, or FeatureCollection to restrict the OSM query to that area. Leave empty to use the map center and size."
+		},
+		"mapDefinitionValidation": {
+			"nameRequired": "Name is required",
+			"latitudeRequired": "Latitude is required",
+			"latitudeRange": "Latitude must be between -90 and 90",
+			"longitudeRequired": "Longitude is required",
+			"longitudeRange": "Longitude must be between -180 and 180",
+			"zoomRequired": "Zoom is required",
+			"sourceNameRequired": "Source name is required",
+			"sourceTypeRequired": "Source type is required",
+			"urlRequired": "URL is required"
+		},
+		"previewFixtures": {
+			"primaryRoad": "Primary road",
+			"secondaryRoad": "Secondary road",
+			"pedestrianCrossing": "Pedestrian crossing",
+			"building": "Building",
+			"park": "Park"
+		},
+		"movementTiers": {
+			"0": "Indoor/detail",
+			"1": "Room/building",
+			"2": "Block/neighborhood",
+			"3": "City/regional",
+			"4": "Country/continental"
+		},
+		"route": {
+			"destination": "destination",
+			"finalStep": "Step {{step}}: Continue {{direction}} to {{destination}} for {{distance}} meters.\n"
+		},
+		"mapPage": {
+			"saveErrorGeneric": "Failed to save map definition.",
+			"visibilityLabel": "Visibility",
+			"savingButton": "Saving...",
+			"saveDefinitionButton": "Save as map definition",
+			"saveErrorPrefix": "Failed to save map definition:",
+			"updateFailed": "Failed to update map definition",
+			"createFailed": "Failed to create map definition",
+			"sourcePreview": "Source preview"
+		},
+		"rulesPage": {
+			"rulesetFallback": "Ruleset"
+		}
+	},
+	"configWizard": {
+		"dialogTitle": "Configure Audiom",
+		"stepAnnouncement": "Step {{current}} of {{total}}, {{title}}",
+		"nextButton": "Next",
+		"backButton": "Back",
+		"finishButton": "Finish",
+		"cancelButton": "Cancel",
+		"openButton": "Configure Audiom…",
+		"prompt": {
+			"heading": "Set up Audiom the way you need it",
+			"description": "Answer one question about how you read and navigate, and Audiom will configure itself to match. It takes about a minute, and you can change any of it later.",
+			"returningHeading": "Change how Audiom works for you",
+			"returningDescription": "Audiom is already set up for you. You can run the wizard again whenever you like to change how it reads and navigates — your current settings stay until you finish.",
+			"rerunButton": "Run the setup wizard again…"
+		},
+		"completion": {
+			"title": "You are all set",
+			"thanks": "Audiom is now configured for how you read and navigate. Your settings have been saved.",
+			"reopen": "You can adjust any of these at any time: press Control plus comma, or choose Settings from the main menu.",
+			"rerun": "You can also run this wizard again from the main menu.",
+			"tutorialButton": "Start the interactive tutorial",
+			"closeButton": "Close"
+		},
+		"audienceStep": {
+			"title": "How do you use Audiom?",
+			"description": "Your answer sets up Audiom to suit you. You can change any of it later from the main menu.",
+			"types": {
+				"screenReader": {
+					"label": "I use a screen reader",
+					"description": "Choose this whether or not you use a braille display, as long as you still want sound. Audiom will send what it says to your screen reader, and you can adjust its sounds."
+				},
+				"braille": {
+					"label": "I use a braille display and do not want sound",
+					"description": "Audiom will send what it says to your screen reader and turn every sound down to silent."
+				},
+				"lowVision": {
+					"label": "I have low vision",
+					"description": "Audiom will speak with its own voice, and you can adjust how the map looks."
+				},
+				"sighted": {
+					"label": "I am sighted",
+					"description": "Audiom will speak with its own voice and keep its usual appearance."
+				}
+			}
+		},
+		"settingsStep": {
+			"title": {
+				"screenReader": "Speech, sound and movement",
+				"braille": "Movement",
+				"lowVision": "How the map looks",
+				"sighted": "Settings"
+			}
+		},
+		"settings": {
+			"showSpeechLog": "Show message history",
+			"previewVoice": "Hear this voice",
+			"voiceSample": "This is how Audiom will sound.",
+			"descriptions": {
+				"showSpeechLog": "Shows a running log of everything Audiom has said, so you can review messages you missed.",
+				"volumes": "How loud each kind of sound is. Global covers everything; the rest are speech, interface sounds, background ambience, and objects you encounter.",
+				"ttsConfig": "The voice Audiom uses when speaking with its own speech rather than your screen reader.",
+				"sonarConfig": "How many steps the sonar, toggled with Shift plus E, scans for objects. At 10, it reports objects up to 10 steps from your location.",
+				"interactionParadigm": "How moving around works, and what Audiom tells you as you go.",
+				"movementConfig": "Whether distances are announced in metres or feet.",
+				"turnAngle": "How far you turn when you press the left or right arrow in first-person mode.",
+				"popupDisplayType": "Whether feature information appears in a popup or a tooltip.",
+				"visualStyles": "How thick lines and borders are drawn, and how solid filled areas appear.",
+				"vectorStyleMode": "Whether features are told apart by colour, by pattern, or by both.",
+				"highlightFilteredFeatures": "Highlights features matching your current filter so they stand out.",
+				"textSpacingEnabled": "Increases the spacing between letters, words and lines to make text easier to read."
+			},
+			"vectorStyleMode": "How features are distinguished",
+			"styleColors": "Colours",
+			"stylePatterns": "Patterns",
+			"styleBoth": "Colours and patterns",
+			"styleNone": "Neither"
+		}
+	},
+	"regionalLayers": {
+		"zoomIn": "Zoom in to load features across the visible map.",
+		"noLoadedFeatures": "No loaded features nearby",
+		"loading": "Loading the nearby area for {{name}}. You can keep moving.",
+		"loaded": "Nearby data loaded for {{name}}.",
+		"failed": "Could not finish loading the nearby area for {{name}}.",
+		"esriKeyMissing": "Cannot load {{name}} because this site has no Esri API key.",
+		"not-loaded": "The area around you has not been searched for {{name}}.",
+		"loadedOnly": "Search and export include only the data currently loaded.",
+		"trackingUnloaded": "Stopped tracking {{name}} because it is outside the loaded area."
+	},
+	"sheetJoin": {
+		"targetRefused": "Could not add the columns of {{sheet}}: An {{target}} layer cannot take sheet columns.",
+		"joinAgainFailed": "Could not change the spreadsheet columns. Try the switch again.",
+		"unmatchedRows": "{{count}} rows in {{sheet}} matched no shape. Examples: {{examples}}.",
+		"featuresWithoutData": "{{count}} shapes have no row in {{sheet}}.",
+		"conflicts": "{{sheet}}: these columns kept the shape's own value, because the name was already in use: {{columns}}.",
+		"blankKeys": "{{count}} shapes have a blank key, so {{sheet}} cannot match them.",
+		"leadingZeroHint": "{{count}} more rows of {{sheet}} would match if leading zeros were ignored. Check that the sheet keeps its leading zeros.",
+		"joinFailed": "Could not add the columns of {{sheet}}: {{message}}",
+		"readFailed": "{{sheet}} could not be read here. The site may not let other websites read it, or it may be offline.",
+		"targetMissing": "{{sheet}} joins a layer that is not in this map, so its columns are not added.",
+		"urlSwitchFailed": "The link turns {{sheet}} on or off, but its layer could not be loaded again. The layer shows the saved setting. Use the switch to try again.",
+		"sheetBlankKeys": "{{count}} rows in {{sheet}} have a blank key and were skipped.",
+		"duplicateKeys": "{{count}} rows in {{sheet}} repeat a key that appears earlier. Only the first row of each key is used. Examples: {{examples}}. Keep one row per key; filter observations if needed."
+	},
+	"geoMapTag": {
+		"map": "Map",
+		"untitledMap": "Untitled Map"
+	},
+	"mapExport": {
+		"character": "Include character",
+		"images": "Images",
+		"geodata": "Geographic data",
+		"documents": "Documents and printing",
+		"editorOpen": "Open map in editor",
+		"editorOpenError": "Could not open the map in the editor. Allow new tabs and try again.",
+		"editorHelp": "Export visible layers in their current order and styles. SVG keeps editable shapes and a separate data-* attribute for each property. Selection bounds crop artwork; geographic formats keep whole intersecting features.",
+		"editorGeographic": "This map has a geographic reference. KML and KMZ preserve its longitude and latitude.",
+		"editorLocal": "This plan uses local coordinates without a verified geographic reference. KML and KMZ are unavailable.",
+		"format": "Format",
+		"area": "Area",
+		"selectionBounds": "Bounds of selected objects",
+		"includeLabels": "Include feature names",
+		"includeImages": "Include visible source image and image overlays",
+		"close": "Close",
+		"svg": "Export SVG",
+		"png": "Export PNG",
+		"jpeg": "Export JPEG",
+		"webp": "Export WebP",
+		"kml": "Export KML",
+		"kmz": "Export KMZ",
+		"vectorHelp": "SVG is an editable vector drawing of map features and labels with object properties. It omits the background map and uses simplified styling. PNG, JPEG, WebP and PDF preserve the rendered appearance.",
+		"geographicHelp": "KML and KMZ preserve geographic features and properties. They require a georeferenced map; KMZ is compressed KML.",
+		"title": "Export map",
+		"description": "Export the current layers, filters and floor. The entire map boundary is selected by default.",
+		"drawingHelp": "To choose an area, open drawing tools, choose Rectangle creator and place two opposite corners. Return here and select Drawing bounds. GeoJSON includes whole features intersecting the area.",
+		"entire": "Entire map",
+		"drawing": "Drawing bounds",
+		"draw": "Open drawing tools",
+		"cursor": "Include character",
+		"geojson": "Export GeoJSON",
+		"pdf": "Export PDF (map image)",
+		"print": "Print Map",
+		"preparing": "Preparing map…",
+		"ready": "Map export ready.",
+		"error": "Could not export the map. Check that map images have loaded and pop-ups are allowed, then try again."
+	}
+}
