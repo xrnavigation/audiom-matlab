@@ -26,7 +26,17 @@ before(async () => {
 	browser = await chromium.launch();
 	server = createServer(async (request, response) => {
 		const path = decodeURIComponent(new URL(request.url, sdkUrl).pathname);
+		if (path === '/figure.html') {
+			// The frame as uihtml makes it, between two controls of an app.
+			response.setHeader('content-type', 'text/html');
+			response.end(`<button id="before">Before</button>
+				<iframe title="HTML Control Area" tabindex="-1" src="matlab.html" width="560" height="420"></iframe>
+				<button id="after">After</button>`);
+			return;
+		}
 		try {
+			// uihtml refuses these names.
+			if (/\.(mp3|webp)$/.test(path)) throw new Error(`refused ${path}`);
 			const body = await readFile(resolve(SDK, `.${path}`));
 			response.setHeader('content-type', TYPES[extname(path)] ?? 'application/octet-stream');
 			response.end(body);
@@ -61,7 +71,7 @@ class Matlab {
 
 	/** Calls window.setup the way MATLAB does. */
 	async setup() {
-		await this.#page.exposeFunction('toMatlab', (name, json) => {
+		await this.#page.page().exposeFunction('toMatlab', (name, json) => {
 			assert.equal(name, 'audiom');
 			this.#receive(JSON.parse(json));
 		});
@@ -103,7 +113,7 @@ class Matlab {
 				}),
 			}).catch((error) => {
 				// Audiom still sends events while the test closes its page.
-				if (!this.#page.isClosed()) throw error;
+				if (!this.#page.page().isClosed()) throw error;
 			});
 		} else {
 			const { done, failed } = this.#calls.get(frame.id);
@@ -193,7 +203,10 @@ async function open(t) {
 	t.after(() => page.close());
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(String(error)));
-	return { page, errors, matlab: new Matlab(page) };
+	page.on('response', (response) => {
+		if (!response.ok()) errors.push(`${response.status()} ${response.url()}`);
+	});
+	return { page, errors, matlab: new Matlab(page.mainFrame()) };
 }
 
 test('setup before the module has run', { timeout: 120_000 }, async (t) => {
@@ -215,6 +228,77 @@ test('setup before the module has run', { timeout: 120_000 }, async (t) => {
 	await matlab.setup();
 	release();
 	await drive(matlab);
+	assert.deepEqual(errors, []);
+});
+
+test('sounds and pictures that uihtml refuses by name load', { timeout: 120_000 }, async (t) => {
+	const { page, errors } = await open(t);
+	await page.goto(`${sdkUrl}matlab.html`);
+	const loaded = await page.evaluate(async () => {
+		const sound = 'audio/accommodation_short.mp3';
+		const loads = (element, event, give) =>
+			new Promise((done) => {
+				element.addEventListener(event, () => done(event));
+				element.addEventListener('error', () => done('error'));
+				give(element);
+			});
+		const decode = async (response) => {
+			const bytes = await (await response).arrayBuffer();
+			const audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes);
+			return audio.duration > 0;
+		};
+		const picture = 'branding/Light-Background-Logo-XR-Navigation.webp';
+		return {
+			text: await decode(fetch(sound)),
+			url: await decode(fetch(new URL(sound, document.baseURI))),
+			request: await decode(fetch(new Request(sound))),
+			audio: await loads(new Audio(), 'loadedmetadata', (element) => {
+				element.src = sound;
+			}),
+			property: await loads(new Image(), 'load', (element) => {
+				element.src = picture;
+			}),
+			attribute: await loads(new Image(), 'load', (element) => {
+				element.setAttribute('src', picture);
+			}),
+		};
+	});
+	assert.deepEqual(loaded, {
+		text: true,
+		url: true,
+		request: true,
+		audio: 'loadedmetadata',
+		property: 'load',
+		attribute: 'load',
+	});
+	assert.deepEqual(errors, []);
+});
+
+test('Tab goes from the figure into Audiom and out again', { timeout: 120_000 }, async (t) => {
+	const { page, errors } = await open(t);
+	await page.goto(`${sdkUrl}figure.html`);
+	const frame = page.frames().find((each) => each.url().endsWith('matlab.html'));
+	const matlab = new Matlab(frame);
+	await matlab.setup();
+	await drive(matlab);
+	assert.equal(await page.locator('iframe').getAttribute('title'), 'Audiom');
+	/** Presses a key until the focus is on an element of the figure, and counts how often it was in Audiom. */
+	const tabTo = async (key, id) => {
+		let inside = 0;
+		for (let presses = 0; presses < 100; presses++) {
+			await page.keyboard.press(key);
+			const focus = await page.evaluate(() => {
+				const { id, tagName } = document.activeElement;
+				return id || tagName;
+			});
+			if (focus === id) return inside;
+			if (focus === 'IFRAME') inside++;
+		}
+		assert.fail(`100 presses of ${key} did not reach ${id}`);
+	};
+	await page.locator('#before').focus();
+	assert.ok((await tabTo('Tab', 'after')) > 0, 'Tab passed Audiom by');
+	assert.ok((await tabTo('Shift+Tab', 'before')) > 0, 'Shift+Tab passed Audiom by');
 	assert.deepEqual(errors, []);
 });
 

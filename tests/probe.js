@@ -44,7 +44,27 @@
 		}),
 	});
 
+	/** One mp3 file under several names, asked for by the names themselves. */
+	async function tryNames(names) {
+		for (const name of names) {
+			let said;
+			try {
+				const { status, response } = await request(`names/${name}`, 'arraybuffer');
+				said = `status ${status}, ${response.byteLength} bytes`;
+				if (status === 200) {
+					const decoder = new OfflineAudioContext(1, 1, 44100);
+					const { duration } = await decoder.decodeAudioData(response);
+					said += `, ${duration.toFixed(3)} seconds of sound`;
+				}
+			} catch (error) {
+				said = `${said}, ${error}`;
+			}
+			component.sendEventToMATLAB('probeNote', `the same mp3 bytes as ${name}: ${said}`);
+		}
+	}
+
 	async function readFiles(files) {
+		let seconds = 0;
 		const kinds = {};
 		const decoder = new OfflineAudioContext(1, 1, 44100);
 		const read = async ({ path, size }) => {
@@ -59,7 +79,11 @@
 					throw new Error(`status ${response.status}, ${bytes.byteLength} of ${size} bytes`);
 				kind.loaded++;
 				if (extension === 'json') JSON.parse(new TextDecoder().decode(bytes));
-				if (extension === 'mp3') await decoder.decodeAudioData(bytes);
+				if (extension === 'mp3') {
+					const { duration } = await decoder.decodeAudioData(bytes);
+					if (!(duration > 0)) throw new Error('no sound in it');
+					seconds += duration;
+				}
 				if (['json', 'mp3'].includes(extension)) kind.decoded++;
 			} catch (error) {
 				if (kind.problems.length < 5) kind.problems.push(`${path}: ${error}`);
@@ -77,6 +101,7 @@
 			if (['json', 'mp3'].includes(extension))
 				report(`decode ${extension}`, decoded === all, `${decoded} of ${all} files decoded${said}`);
 		}
+		component.sendEventToMATLAB('probeNote', `${seconds.toFixed(1)} seconds of sound decoded`);
 	}
 
 	const loads = (element, event, address) =>
@@ -87,20 +112,16 @@
 			);
 			element.src = address;
 		});
-	const request = (address) =>
+	const request = (address, type) =>
 		new Promise((resolve) => {
 			const xhr = new XMLHttpRequest();
-			xhr.addEventListener('loadend', () =>
-				resolve({
-					ok: xhr.responseText.length > 0,
-					detail: `status ${xhr.status}, ${xhr.responseText.length} characters`,
-				}),
-			);
+			xhr.addEventListener('loadend', () => resolve(xhr));
 			xhr.open('GET', address);
+			xhr.responseType = type;
 			xhr.send();
 		});
 
-	async function run(files) {
+	async function run({ files, names }) {
 		// Together, so that a check that never ends does not hide the others.
 		await Promise.all([
 			check('environment', environment),
@@ -109,8 +130,10 @@
 				const type = typeof module.startNativeBridge;
 				return { ok: type === 'function', detail: `startNativeBridge is a ${type}` };
 			}),
-			check('XMLHttpRequest of JSON', () => request('locales/en/viewer.json')),
 			check('img of SVG', () => loads(new Image(), 'load', 'icons/eye.svg')),
+			check('img of WebP', () =>
+				loads(new Image(), 'load', files.find(({ path }) => path.endsWith('.webp')).path),
+			),
 			check('audio element of mp3', () =>
 				loads(new Audio(), 'loadedmetadata', files.find(({ path }) => path.endsWith('.mp3')).path),
 			),
@@ -123,6 +146,7 @@
 				return { ok: localStorage.getItem('probe') === 'kept', detail: 'written and read' };
 			}),
 			readFiles(files),
+			tryNames(names),
 		]);
 		component.sendEventToMATLAB('probeDone', '');
 	}

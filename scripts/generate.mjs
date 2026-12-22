@@ -2,7 +2,7 @@
 // Regenerates the code and the SDK files from the pinned npm packages: npm run generate
 // To try another audiom-codegen: npm run generate -- path/to/generate.mjs
 import { spawnSync } from 'node:child_process';
-import { cp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,6 +29,11 @@ await rm(sdk, { recursive: true, force: true });
 await cp(resolve(installed('@xrnavigation/audiom-sdk'), 'dist'), sdk, {
 	recursive: true,
 });
+
+// uihtml refuses these by their names; matlab-page.js asks for them by the new ones.
+for (const path of await readdir(sdk, { recursive: true }))
+	if (/\.(mp3|webp)$/.test(path))
+		await rename(resolve(sdk, path), resolve(sdk, `${path}.png`));
 
 // matlab.html is native.html with the script that joins it to uihtml.
 const page = await readFile(resolve(sdk, 'native.html'), 'utf8');

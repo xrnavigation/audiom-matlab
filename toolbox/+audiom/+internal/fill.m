@@ -1,8 +1,11 @@
 function obj = fill(obj, options, required)
 % fill  Sets the properties of a contract object from the arguments of its constructor.
-found = isfield(options, required);
-if ~all(found)
-    error('audiom:invalid', '%s needs %s', class(obj), strjoin(required(~found), ', '))
+% isfield answers false, not nothing, when it is asked about no names.
+if ~isempty(required)
+    found = isfield(options, required);
+    if ~all(found)
+        error('audiom:invalid', '%s needs %s', class(obj), strjoin(required(~found), ', '))
+    end
 end
 for name = fieldnames(options).'
     obj.(name{1}) = options.(name{1});

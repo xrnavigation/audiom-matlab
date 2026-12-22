@@ -74,7 +74,7 @@ classdef UihtmlTest < matlab.unittest.TestCase
             writelines(withProbe, page)
         end
 
-        function json = fileList(~, folder)
+        function json = fileList(testCase, folder)
             % As dir names it, which on Windows can be longer than the path it is given.
             top = dir(folder);
             folder = top(1).folder;
@@ -84,9 +84,23 @@ classdef UihtmlTest < matlab.unittest.TestCase
             for i = 1:numel(files)
                 path = fullfile(files(i).folder, files(i).name);
                 path = strrep(path(numel(folder) + 2:end), '\', '/');
+                % By the names Audiom asks for.
+                path = regexprep(path, '\.(mp3|webp)\.png$', '.$1');
                 list{i} = struct('path', path, 'size', files(i).bytes);
             end
-            json = jsonencode(list);
+            json = jsonencode(struct('files', {list}, 'names', {testCase.giveNames(folder)}));
+        end
+
+        function names = giveNames(~, folder)
+            % Copies one sound to several names, to see which of them uihtml refuses.
+            extensions = {'mp3', 'webp', 'png', 'ico', 'wav', 'oga', 'ogg', 'webm', 'm4a', 'bin', 'txt'};
+            mkdir(folder, 'names')
+            names = cell(size(extensions));
+            for i = 1:numel(extensions)
+                names{i} = ['sound.' extensions{i}];
+                copyfile(fullfile(folder, 'audio', 'accommodation_short.mp3.png'), ...
+                    fullfile(folder, 'names', names{i}))
+            end
         end
 
         function texts = textsToEcho(~)
@@ -100,6 +114,8 @@ classdef UihtmlTest < matlab.unittest.TestCase
                 case 'probe'
                     data = jsondecode(event.HTMLEventData);
                     testCase.say(data.check, data.ok, data.detail)
+                case 'probeNote'
+                    fprintf('UIHTML     %s\n', event.HTMLEventData)
                 case 'probeProblem'
                     testCase.Problems{end + 1} = event.HTMLEventData;
                 case 'probeOrder'

@@ -7,7 +7,7 @@ The toolbox is being built and has no release yet. It needs MATLAB R2023b or lat
 ## What is here
 
 - `toolbox/+audiom/`: the classes of Audiom's messages, generated. `audiom.Runtime` has one method for each call, and `audiom.Host` one for each event.
-- `toolbox/sdk/`: the files of the Audiom browser SDK, and `matlab.html`, the page that `uihtml` opens.
+- `toolbox/sdk/`: the files of the Audiom browser SDK, and `matlab.html`, the page that `uihtml` opens. `uihtml` answers 404 for `.mp3` and `.webp` files, so these have `.png` added to their names, and `matlab.html` asks for them by those names.
 - `tests/`: the tests.
 
 ## Working on it
