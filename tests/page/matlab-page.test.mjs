@@ -173,6 +173,11 @@ class Matlab {
 		});
 	}
 
+	/** The payloads of all events of a name that have come and were not taken before. */
+	take(name) {
+		return this.#events.splice(0).filter((each) => each.name === name).map(({ payload }) => payload);
+	}
+
 	/** The first event of a name after the ones taken before, now or when it comes. */
 	async event(name) {
 		for (;;) {
@@ -219,8 +224,8 @@ async function drive(matlab) {
 	assert.ok(position[1] > opened.center[1], 'a step up moves north');
 }
 
-async function open(t) {
-	const page = await browser.newPage();
+async function open(t, options) {
+	const page = await browser.newPage(options);
 	t.after(() => page.close());
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(String(error)));
@@ -348,44 +353,139 @@ test('Tab goes from the figure into Audiom and out again', { timeout: 120_000 },
 	assert.deepEqual(errors, []);
 });
 
-test('Audiom has the focus again after the figure hid its frame', { timeout: 120_000 }, async (t) => {
-	const { page, errors } = await open(t);
+const R2023B = {
+	linux: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36',
+	windows:
+		'Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36',
+};
+const ON = 'Audio map is on';
+
+/** Audiom in a figure, with the focus on its map. */
+async function openFigure(t, userAgent) {
+	const { page, errors } = await open(t, { userAgent });
+	await page.addInitScript(() => {
+		window.told = [];
+		for (const type of ['focus', 'blur', 'focusin', 'focusout'])
+			addEventListener(type, ({ target }) => window.told.push(`${type} ${target.tagName ?? 'window'}`), true);
+		// No protocol for tools clears the focus as the browser around a page can. This is
+		// blur() as Chromium has it, before matlab.html puts its own around it: the page
+		// hears the same events, and nothing of who did it.
+		const { blur } = HTMLElement.prototype;
+		window.clearFocus = () => blur.call(document.activeElement);
+	});
 	await page.goto(`${sdkUrl}figure.html`);
 	const frame = page.frames().find((each) => each.url().endsWith('matlab.html'));
 	const matlab = new Matlab(frame);
 	await matlab.setup();
 	await drive(matlab);
 	await matlab.call('focusRuntime', { target: 'map' });
-	const name = () => frame.evaluate(() => document.activeElement.innerText.trim());
-	assert.equal(await name(), 'Audio map is on');
-	/** Hides the frame until the focus is lost, moves the focus or not, and shows the frame. */
-	const hide = async (focusBefore) => {
+	assert.equal((await matlab.event('onFocusChanged')).within, true);
+	/** Does something that takes the focus, and says what the page heard and where the focus is. */
+	const lose = async (act) => {
 		await frame.evaluate(() => {
-			window.lost = new Promise((done) => addEventListener('focusout', done, { once: true })).then(() => {});
+			window.told.length = 0;
 		});
-		await page.evaluate(() => {
-			document.querySelector('iframe').style.display = 'none';
-		});
-		await frame.evaluate(() => window.lost);
-		if (focusBefore) await page.locator('#before').focus();
-		await page.evaluate(async () => {
-			const each = document.querySelector('iframe');
-			const shown = new Promise((done) => {
-				new ResizeObserver(() => each.getClientRects().length && done()).observe(each);
+		await act();
+		// A message to the page itself comes after the one of matlab.html.
+		return frame.evaluate(async () => {
+			await new Promise((done) => {
+				const { port1, port2 } = new MessageChannel();
+				port1.onmessage = done;
+				port2.postMessage(null);
 			});
-			each.style.display = '';
-			await shown;
+			const { tagName, innerText } = document.activeElement;
+			return { told: window.told, focus: tagName === 'BODY' ? tagName : innerText.trim() };
 		});
 	};
+	return { page, frame, matlab, errors, lose };
+}
 
-	await hide(false);
-	await frame.waitForFunction(() => document.activeElement.innerText.trim() === 'Audio map is on');
+test('Audiom has the focus again after something outside the page took it', { timeout: 120_000 }, async (t) => {
+	const { page, frame, matlab, errors, lose } = await openFigure(t, R2023B.linux);
+	const clear = () => frame.evaluate(() => window.clearFocus());
+	const back = ['blur BUTTON', 'focusout BUTTON', 'focus BUTTON', 'focusin BUTTON'];
+	assert.deepEqual(await lose(clear), { told: back, focus: ON });
 	await page.keyboard.press('ArrowUp');
 	await matlab.event('onAvatarChanged');
-
-	await hide(true);
-	assert.equal(await page.evaluate(() => document.activeElement.id), 'before');
+	assert.deepEqual(await lose(clear), { told: back, focus: ON }, 'a key makes it ready again');
+	// Taken twice without a key between, it stays away.
+	assert.equal((await lose(clear)).focus, 'BODY');
 	assert.deepEqual(errors, []);
+});
+
+test('MATLAB hears that the focus came back', { timeout: 120_000 }, async (t) => {
+	const { frame, matlab, lose } = await openFigure(t, R2023B.linux);
+	assert.equal((await lose(() => frame.evaluate(() => window.clearFocus()))).focus, ON);
+	// Audiom tells a change of the focus in a task of its own, which this comes after.
+	await frame.evaluate(() => new Promise((done) => setTimeout(done, 0)));
+	await matlab.call('describePoint', { position: [0, 0] });
+	const last = matlab.take('onFocusChanged').at(-1);
+	assert.equal(last?.within ?? true, true);
+});
+
+test('Audiom does not take back a focus that the user or a script took', { timeout: 180_000 }, async (t) => {
+	const { page, frame, matlab, errors, lose } = await openFigure(t, R2023B.linux);
+	const again = async () => {
+		await matlab.call('focusRuntime', { target: 'map' });
+		assert.equal(await frame.evaluate(() => document.activeElement.innerText.trim()), ON);
+	};
+	const box = await page.locator('iframe').boundingBox();
+	const empty = await frame.evaluate(() => {
+		for (let y = 1; y < innerHeight; y += 4)
+			for (let x = 1; x < innerWidth; x += 4)
+				if (!document.elementFromPoint(x, y)?.closest('[tabindex], a, button, input, select, textarea, summary'))
+					return { x, y };
+	});
+	assert.ok(empty, 'the page has no empty part');
+	const press = await lose(() => page.mouse.click(box.x + empty.x, box.y + empty.y));
+	assert.equal(press.focus, 'BODY', 'a click on an empty part');
+	await again();
+	const script = await lose(() => frame.evaluate(() => document.activeElement.blur()));
+	assert.equal(script.focus, 'BODY', 'blur() by a script');
+	await again();
+	const outer = await lose(() => page.locator('#before').focus());
+	assert.equal(outer.focus, 'BODY', 'a control of the figure');
+	assert.equal(await page.evaluate(() => document.activeElement.id), 'before');
+	await again();
+	for (let presses = 0; presses < 100; presses++) {
+		await page.keyboard.press('Tab');
+		if ((await page.evaluate(() => document.activeElement.tagName)) !== 'IFRAME') break;
+	}
+	assert.equal((await lose(async () => {})).focus, 'BODY', 'Tab out of the frame');
+	assert.equal(await page.evaluate(() => document.activeElement.id), 'after');
+	assert.deepEqual(errors, []);
+});
+
+test('Audiom has the focus when the user comes back to the window', { timeout: 120_000 }, async (t) => {
+	const { page, frame, matlab, lose } = await openFigure(t, R2023B.linux);
+	// Playwright tells every page that its window has the focus, whatever becomes of it.
+	const devtools = await page.context().newCDPSession(page);
+	await devtools.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+	const { windowId } = await devtools.send('Browser.getWindowForTarget');
+	const show = (windowState) =>
+		devtools.send('Browser.setWindowBounds', { windowId, bounds: { windowState } });
+	const away = await lose(() => show('minimized'));
+	assert.equal(await frame.evaluate(() => document.hasFocus()), false);
+	assert.deepEqual(away, {
+		told: ['blur BUTTON', 'focusout BUTTON', 'blur window'],
+		focus: 'Start Audio Map',
+	});
+	const back = await lose(async () => {
+		await show('normal');
+		await page.bringToFront();
+	});
+	assert.deepEqual(back, {
+		told: ['focus window', 'focus BUTTON', 'focusin BUTTON'],
+		focus: ON,
+	});
+	await page.keyboard.press('ArrowUp');
+	await matlab.event('onAvatarChanged');
+});
+
+test('elsewhere than on Linux a lost focus stays lost', { timeout: 120_000 }, async (t) => {
+	const { frame, lose } = await openFigure(t, R2023B.windows);
+	const lost = await lose(() => frame.evaluate(() => window.clearFocus()));
+	assert.deepEqual(lost, { told: ['blur BUTTON', 'focusout BUTTON'], focus: 'BODY' });
 });
 
 test('the keys that the README names', { timeout: 120_000 }, async (t) => {

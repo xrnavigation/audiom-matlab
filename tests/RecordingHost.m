@@ -4,6 +4,7 @@ classdef RecordingHost < audiom.Host
         Avatars = {}
         Viewpoints = {}
         Errors = {}
+        Focus = {}
     end
     methods
         function result = onAvatarChanged(obj, request)
@@ -12,6 +13,10 @@ classdef RecordingHost < audiom.Host
         end
         function result = requestViewpoint(obj, request)
             obj.Viewpoints{end + 1} = request;
+            result = audiom.Applied();
+        end
+        function result = onFocusChanged(obj, request)
+            obj.Focus{end + 1} = request;
             result = audiom.Applied();
         end
         function result = onRuntimeError(obj, request)

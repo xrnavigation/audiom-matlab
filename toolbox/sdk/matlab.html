@@ -61,20 +61,72 @@
 					new MutationObserver(open).observe(frame, {
 						attributeFilter: ['title', 'tabindex'],
 					});
-					// Chromium takes the focus from an element once the frame is not displayed, and does
-					// not give it back. Do that when the frame is displayed again, unless the focus has
-					// gone elsewhere since.
-					addEventListener('focusout', ({ target }) => {
-						if (frame.getClientRects().length) return;
-						const figure = frame.ownerDocument;
-						const shown = new figure.defaultView.ResizeObserver(() => {
-							if (!frame.getClientRects().length) return;
-							shown.disconnect();
-							if (figure.activeElement === frame && document.activeElement === document.body)
+
+					// R2023b on Linux takes the focus from the button of Audiom about when the figure has
+					// settled, and leaves it on nothing. The page hears a blur that no script, key or press
+					// caused. Give the focus back then, once until the next key or press, so that this ends
+					// if it is taken again. Not elsewhere: a screen reader that moves to the document
+					// itself looks the same to the page.
+					if (/Linux/.test(navigator.userAgent)) {
+						let given = false;
+						// What is happening now that may take the focus away.
+						let blurring = 0;
+						let pressing = false;
+						const leaving = new Set();
+						const { blur } = HTMLElement.prototype;
+						HTMLElement.prototype.blur = function () {
+							blurring++;
+							try {
+								blur.call(this);
+							} finally {
+								blurring--;
+							}
+						};
+						addEventListener(
+							'mousedown',
+							() => {
+								given = false;
+								pressing = true;
+							},
+							true,
+						);
+						addEventListener('mouseup', () => (pressing = false), true);
+						addEventListener(
+							'keydown',
+							({ key }) => {
+								given = false;
+								if (key === 'Tab' || key === 'Escape') leaving.add(key);
+							},
+							true,
+						);
+						addEventListener('keyup', ({ key }) => leaving.delete(key), true);
+						// The keyup or mouseup may go to another window.
+						addEventListener('focus', ({ target }) => {
+							if (target !== window) return;
+							leaving.clear();
+							pressing = false;
+						}, true);
+						addEventListener('focusout', ({ target, relatedTarget }) => {
+							if (given || relatedTarget || blurring || pressing || leaving.size) return;
+							// A message arrives once this change of the focus is complete.
+							const { port1, port2 } = new MessageChannel();
+							port1.onmessage = () => {
+								port1.close();
+								if (
+									!document.hasFocus() ||
+									frame.ownerDocument.activeElement !== frame ||
+									document.activeElement !== document.body ||
+									!target.isConnected ||
+									!target.getClientRects().length ||
+									target.matches(':disabled')
+								)
+									return;
+								given = true;
 								target.focus({ preventScroll: true });
+							};
+							port2.postMessage(null);
 						});
-						shown.observe(frame);
-					});
+					}
 				}
 
 				// uihtml answers 404 for mp3 and webp files, but serves png files. npm run generate

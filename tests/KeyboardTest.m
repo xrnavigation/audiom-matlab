@@ -31,6 +31,42 @@ classdef KeyboardTest < matlab.unittest.TestCase
             testCase.verifyTrue(moved, 'the arrow key did not move the avatar')
         end
 
+        function everyKeyAfterShowMovesTheAvatar(testCase)
+            % In R2023b on Linux the focus went about half a second after the first of
+            % these keys. They go on for longer than that, each once the last has moved.
+            map = audiom.show(stations(), NameVariable="Station");
+            testCase.addTeardown(@() delete(ancestor(map.Component, 'figure')))
+            for press = 1:30
+                before = map.AvatarPosition(1);
+                pressKey("up")
+                moved = waitUntil(@() map.AvatarPosition(1) > before, 30);
+                if ~moved
+                    windowFacts(sprintf('when arrow key %d did not move the avatar', press))
+                end
+                testCase.assertTrue(moved, sprintf('arrow key %d did not move the avatar', press))
+            end
+        end
+
+        function aFocusTakenFromOutsideComesBack(testCase)
+            % Only R2023b on Linux takes it, so matlab.html gives it back only on Linux.
+            if ispc
+                return
+            end
+            [fig, ~, runtime, host] = testCase.open();
+            figure(fig)
+            testCase.assertEqual(runtime.focusRuntime(audiom.FocusRuntimeRequest(target="map")).wait().status, "focused")
+            pressKey("up")
+            testCase.assertTrue(waitUntil(@() ~isempty(host.Avatars), 30), 'the arrow key did not move the avatar')
+            testCase.Focus = {};
+            sendEventToHTMLSource(findall(fig, 'Type', 'uihtml'), 'probeClearFocus', '')
+            testCase.assertTrue(waitUntil(@() ~isempty(testCase.Focus), 30), 'the focus did not come back')
+            testCase.verifyTrue(logical(testCase.Focus{end}.inside))
+            count = numel(host.Avatars);
+            pressKey("up")
+            testCase.verifyTrue(waitUntil(@() numel(host.Avatars) > count, 30), 'the arrow key did not move the avatar')
+            testCase.verifyTrue(isempty(host.Focus) || host.Focus{end}.within, 'MATLAB was told that the focus is gone')
+        end
+
         function tabGoesIntoAudiomAndOut(testCase)
             [fig, before] = testCase.open();
             figure(fig)
@@ -73,7 +109,7 @@ classdef KeyboardTest < matlab.unittest.TestCase
         end
     end
     methods (Access = private)
-        function [fig, before, runtime] = open(testCase)
+        function [fig, before, runtime, host] = open(testCase)
             % Audiom in the page of probe.js, between two fields.
             testCase.Focus = {};
             testCase.Speech = {};
@@ -84,7 +120,8 @@ classdef KeyboardTest < matlab.unittest.TestCase
             component = uihtml(grid);
             uieditfield(grid, Value='After');
             channel = audiom.internal.Channel(component);
-            runtime = audiom.Runtime(@(json) channel.send(json), RecordingHost());
+            host = RecordingHost();
+            runtime = audiom.Runtime(@(json) channel.send(json), host);
             component.HTMLEventReceivedFcn = @receive;
             function receive(~, event)
                 if strcmp(event.HTMLEventName, 'audiom')
