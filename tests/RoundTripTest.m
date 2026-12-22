@@ -9,9 +9,9 @@ classdef RoundTripTest < matlab.unittest.TestCase
             testCase.addTeardown(@delete, fig)
             component = uihtml(fig, Position=[0 0 fig.Position(3:4)]);
             host = RecordingHost();
-            runtime = audiom.Runtime( ...
-                @(json) sendEventToHTMLSource(component, 'audiom', json), host);
-            component.HTMLEventReceivedFcn = @(~, event) testCase.receive(runtime, event);
+            channel = audiom.internal.Channel(component);
+            runtime = audiom.Runtime(@(json) channel.send(json), host);
+            component.HTMLEventReceivedFcn = @(~, event) testCase.receive(channel, runtime, event);
             component.HTMLSource = probedPage(testCase);
 
             runtime.start(locale="en").wait(180);
@@ -45,10 +45,10 @@ classdef RoundTripTest < matlab.unittest.TestCase
         end
     end
     methods (Access = private)
-        function receive(testCase, runtime, event)
+        function receive(testCase, channel, runtime, event)
             switch event.HTMLEventName
                 case 'audiom'
-                    runtime.receive(event.HTMLEventData)
+                    channel.receive(event, runtime)
                 case 'probeProblem'
                     testCase.Problems{end + 1} = event.HTMLEventData;
             end

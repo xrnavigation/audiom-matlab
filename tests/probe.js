@@ -76,13 +76,22 @@
 				}),
 			);
 		};
+		for (const type of ['focus', 'blur'])
+			window.parent.addEventListener(type, () =>
+				component?.sendEventToMATLAB(
+					'probeWindow',
+					`${type}, and its document ${window.parent.document.hasFocus() ? 'has' : 'does not have'} the focus`,
+				),
+			);
 		document.addEventListener('focusin', say);
 		window.parent.document.addEventListener('focusin', say);
 	}
 	// What Audiom gives the voices of the web view, and what they do with it.
 	if (window.speechSynthesis) {
-		const { speak: say } = SpeechSynthesis.prototype;
-		SpeechSynthesis.prototype.speak = function (words) {
+		// The web view of R2023b has no global of the name SpeechSynthesis.
+		const voice = Object.getPrototypeOf(window.speechSynthesis);
+		const { speak: say } = voice;
+		voice.speak = function (words) {
 			const activated = navigator.userActivation.hasBeenActive;
 			const tell = (what, reason = '') =>
 				component?.sendEventToMATLAB(

@@ -59,9 +59,14 @@ after(async () => {
 	await new Promise((done) => server.close(done));
 });
 
-/** MATLAB's side of the page: sends calls, answers events and keeps them. */
+/**
+ * MATLAB's side of the page: sends calls, answers events and keeps them. Every event
+ * arrives twice at both sides, as it can in MATLAB once it has replaced a page.
+ */
 class Matlab {
 	#page;
+	#sent = 0;
+	#received = 0;
 	#nextId = 0;
 	#sequence = 0;
 	#calls = new Map();
@@ -78,15 +83,21 @@ class Matlab {
 
 	/** Calls window.setup the way MATLAB does. */
 	async setup() {
-		await this.#page.page().exposeFunction('toMatlab', (name, json) => {
+		await this.#page.page().exposeFunction('toMatlab', (name, { page, number, json }) => {
 			assert.equal(name, 'audiom');
+			assert.match(page, /^\w+$/);
+			if (number <= this.#received) return;
+			assert.equal(number, ++this.#received);
 			this.#receive(JSON.parse(json));
 		});
 		await this.#page.evaluate(() => {
 			// MATLAB sends event data as JSON.
 			const crossed = (data) => JSON.parse(JSON.stringify(data));
 			window.setup({
-				sendEventToMATLAB: (name, data) => window.toMatlab(name, crossed(data)),
+				sendEventToMATLAB: (name, data) => {
+					window.toMatlab(name, crossed(data));
+					window.toMatlab(name, crossed(data));
+				},
 				addEventListener: (name, listener) => {
 					window.fromMatlab = (sent, data) =>
 						sent === name && listener({ Data: crossed(data) });
@@ -97,8 +108,11 @@ class Matlab {
 
 	#send(frame) {
 		return this.#page.evaluate(
-			(json) => window.fromMatlab('audiom', json),
-			JSON.stringify(frame),
+			(data) => {
+				window.fromMatlab('audiom', data);
+				window.fromMatlab('audiom', data);
+			},
+			{ number: ++this.#sent, json: JSON.stringify(frame) },
 		);
 	}
 
@@ -236,6 +250,24 @@ test('setup before the module has run', { timeout: 120_000 }, async (t) => {
 	release();
 	await drive(matlab);
 	assert.deepEqual(errors, []);
+});
+
+test('MATLAB does not hear of a layout that takes a frame more', { timeout: 60_000 }, async (t) => {
+	const { page } = await open(t);
+	await page.goto(`${sdkUrl}matlab.html`);
+	const heard = await page.evaluate(() => {
+		const messages = [];
+		window.addEventListener('error', ({ message }) => messages.push(message), true);
+		window.onerror = (message) => messages.push(message);
+		for (const message of [
+			'ResizeObserver loop limit exceeded',
+			'ResizeObserver loop completed with undelivered notifications.',
+			'Uncaught Error: broken',
+		])
+			window.dispatchEvent(new ErrorEvent('error', { message }));
+		return messages;
+	});
+	assert.deepEqual(heard, ['Uncaught Error: broken', 'Uncaught Error: broken']);
 });
 
 test('sounds and pictures that uihtml refuses by name load', { timeout: 120_000 }, async (t) => {

@@ -65,6 +65,11 @@
 			component = htmlComponent;
 			for (const line of pages.told.splice(0)) component.sendEventToMATLAB('page', line);
 			say('MATLAB calls setup');
+			component.addEventListener('breakPage', () =>
+				setTimeout(() => {
+					throw new Error('the test broke this page');
+				}, 0),
+			);
 			setup(htmlComponent);
 		},
 	});

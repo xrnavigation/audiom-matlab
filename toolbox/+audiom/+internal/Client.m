@@ -7,6 +7,9 @@ classdef (Abstract) Client < handle
     %
     %   Nothing is sent before the page says it is ready; calls made earlier wait for
     %   that. When the page is gone, call disconnect.
+    %
+    %   A web view can put another page in the place of this one by itself. Then every
+    %   unanswered call fails, unless RestoreFcn is set.
     properties (Abstract, Constant)
         % The codes of the contract's errors.
         ErrorCodes
@@ -14,6 +17,13 @@ classdef (Abstract) Client < handle
     properties (SetAccess = immutable)
         % The name of this session in every message.
         SessionId
+    end
+    properties
+        % Called as RestoreFcn() when another page has taken the place of the last one, to
+        % start it and give it what the last one had. Then the calls that were not answered
+        % are sent again. Two are not, as they could happen twice: a step of moveAvatar,
+        % and playHostHit. They fail with audiom:sessionReset.
+        RestoreFcn = []
     end
     properties (SetAccess = private)
         % The generation of the app's map view. Audiom refuses messages from an older one.
@@ -33,6 +43,8 @@ classdef (Abstract) Client < handle
         Held = {}
         % Counts the pages this client has lost, whose events no longer want an answer.
         LostPages = 0
+        % The first id the page of now can answer.
+        FirstId = 0
     end
     methods (Abstract, Access = protected)
         json = handleEvent(obj, event, payload)
@@ -70,7 +82,10 @@ classdef (Abstract) Client < handle
             switch class(frame)
                 case 'audiom.NativeFrameReady'
                     % The same client gets a second one when its page loads again.
-                    if obj.Ready
+                    if obj.Ready && ~isempty(obj.RestoreFcn)
+                        obj.restore()
+                        return
+                    elseif obj.Ready
                         obj.disconnect(MException('audiom:sessionReset', 'The Audiom page loaded again'))
                     end
                     obj.Ready = true;
@@ -101,10 +116,8 @@ classdef (Abstract) Client < handle
                 problem (1,1) MException = MException('audiom:sessionReset', 'The Audiom page is gone')
             end
             obj.Ready = false;
-            obj.LostPages = obj.LostPages + 1;
             obj.Held = {};
-            calls = values(obj.Waiting);
-            obj.Waiting = containers.Map('KeyType', 'double', 'ValueType', 'any');
+            calls = obj.losePage();
             for i = 1:numel(calls)
                 calls{i}.reply.reject(problem, [])
             end
@@ -113,24 +126,55 @@ classdef (Abstract) Client < handle
     methods (Access = protected)
         function reply = begin(obj, generation, makeFrame)
             obj.HostViewGeneration = generation;
-            reply = obj.request(makeFrame, @(message) []);
+            reply = obj.request(audiom.Reply(), makeFrame, @(message) [], 'start');
         end
 
         function reply = call(obj, method, payload, read)
-            message = obj.stamp(payload);
-            reply = obj.request( ...
-                @(id) audiom.NativeFrameCall(id=id, method=method, message=message), ...
-                @(message) read(payloadOf(message)));
+            reply = obj.request(audiom.Reply(), ...
+                @(id) audiom.NativeFrameCall(id=id, method=method, message=obj.stamp(payload)), ...
+                @(message) read(payloadOf(message)), repeatable(method, payload));
         end
     end
     methods (Access = private)
-        function reply = request(obj, makeFrame, read)
+        function calls = losePage(obj)
+            % Forgets the page, and returns the calls it did not answer, the oldest first.
+            obj.LostPages = obj.LostPages + 1;
+            obj.FirstId = obj.NextId;
+            calls = values(obj.Waiting);
+            obj.Waiting = containers.Map('KeyType', 'double', 'ValueType', 'any');
+        end
+
+        function restore(obj)
+            calls = obj.losePage();
+            try
+                obj.RestoreFcn()
+            catch problem
+                for i = 1:numel(calls)
+                    calls{i}.reply.reject(problem, [])
+                end
+                rethrow(problem)
+            end
+            for i = 1:numel(calls)
+                call = calls{i};
+                switch call.again
+                    case 'start'
+                        % RestoreFcn started this page.
+                        call.reply.resolve([])
+                    case 'yes'
+                        obj.request(call.reply, call.make, call.read, call.again);
+                    otherwise
+                        call.reply.reject(MException('audiom:sessionReset', ['The Audiom page was ' ...
+                            'replaced during this call. It may have happened, so it was not sent again']), [])
+                end
+            end
+        end
+
+        function reply = request(obj, reply, makeFrame, read, again)
             id = obj.NextId;
             obj.NextId = id + 1;
             frame = makeFrame(id);
             text = frame.toJson();
-            reply = audiom.Reply();
-            obj.Waiting(id) = struct('reply', reply, 'read', read);
+            obj.Waiting(id) = struct('reply', reply, 'read', read, 'make', makeFrame, 'again', again);
             try
                 obj.post(text)
             catch problem
@@ -140,6 +184,10 @@ classdef (Abstract) Client < handle
         end
 
         function settle(obj, id, message, problem, failure)
+            if isnumeric(id) && id < obj.FirstId
+                % From a page that is gone, or of a call sent to it.
+                return
+            end
             if ~isnumeric(id) || ~isKey(obj.Waiting, id)
                 % Never answered: two sides answering each other's errors would not stop.
                 if isempty(problem)
@@ -238,6 +286,15 @@ classdef (Abstract) Client < handle
             end
         end
     end
+end
+
+function again = repeatable(method, payload)
+% Whether a call does the same when it is done twice: 'yes' or 'no'.
+again = 'yes';
+isStep = strcmp(method, 'moveAvatar') && contains(payload, '"type":"step"');
+if isStep || strcmp(method, 'playHostHit')
+    again = 'no';
+end
 end
 
 function payload = payloadOf(message)

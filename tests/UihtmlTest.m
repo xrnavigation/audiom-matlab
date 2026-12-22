@@ -23,7 +23,10 @@ classdef UihtmlTest < matlab.unittest.TestCase
             component.HTMLEventReceivedFcn = @(~, event) testCase.receive(event);
             component.HTMLSource = page;
 
-            waitUntil(@() testCase.PageReady, 180);
+            waitUntil(@() testCase.PageReady || ~isempty(testCase.Problems), 180);
+            if ~testCase.PageReady && ~isempty(testCase.Problems)
+                fprintf('UIHTML page problem: %s\n', testCase.Problems{:})
+            end
             testCase.say('setup ran', testCase.PageReady, '')
             testCase.assertTrue(testCase.PageReady, 'uihtml never called setup')
 
@@ -60,12 +63,7 @@ classdef UihtmlTest < matlab.unittest.TestCase
             focus(field)
             testCase.checkFrame(component, 'after another control had the focus')
             if ispc
-                try
-                    voices = actxserver('SAPI.SpVoice').GetVoices('', '');
-                    fprintf('UIHTML     speech: Windows itself has %d voices\n', voices.Count)
-                catch problem
-                    fprintf('UIHTML     speech: no answer from Windows: %s\n', problem.message)
-                end
+                printVoices()
             end
             for i = 1:numel(testCase.Problems)
                 fprintf('UIHTML page problem: %s\n', testCase.Problems{i})
@@ -151,7 +149,7 @@ classdef UihtmlTest < matlab.unittest.TestCase
                     testCase.ProbeDone = true;
                 case 'audiom'
                     fprintf('UIHTML frame from Audiom, a %s: %s\n', ...
-                        class(event.HTMLEventData), string(event.HTMLEventData))
+                        class(event.HTMLEventData), jsonencode(event.HTMLEventData))
                     testCase.ModuleReady = true;
             end
         end

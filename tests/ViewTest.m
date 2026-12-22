@@ -1,5 +1,9 @@
 classdef ViewTest < matlab.unittest.TestCase
     % ViewTest  audiom.show and audiom.View with a real uihtml. Needs a display.
+    properties (Access = protected)
+        % Whether the test itself makes MATLAB replace the page.
+        ReplacesPage = false
+    end
     methods (Test)
         function showOpensAudiomWithTheData(testCase)
             map = testCase.show(stations(), NameVariable="Station");
@@ -110,38 +114,51 @@ classdef ViewTest < matlab.unittest.TestCase
             gx.ButtonDownFcn = @click;
             function click(axes, event)
                 clicked = axes.CurrentPoint(1, 1:2);
-                drop(axes, event)
+                drop(axes, event);
             end
             opened = map.AvatarPosition;
             drawnow
             clickOn(gx, 40, 40)
-            testCase.assertTrue(waitUntil(@() ~isempty(clicked), 60), 'the axes got no click')
+            testCase.assertTrue(waitUntil(@wasClicked, 60), 'the axes got no click')
+            function was = wasClicked
+                was = ~isempty(clicked);
+            end
             fprintf('The click was at %g, %g\n', clicked)
             testCase.verifyGreaterThan(clicked, opened, 'the click was up and to the right')
             testCase.verifyTrue(waitUntil(@() max(abs(map.AvatarPosition - clicked)) < 1e-6, 60))
         end
 
+        function aCallThatRunsWhenThePageIsReplacedIsAnswered(testCase)
+            testCase.ReplacesPage = true;
+            map = testCase.show(stations(), NameVariable="Station", IdVariable="Station");
+            isRestored = testCase.takeThePageAway(map);
+            % No page is there to answer them.
+            names = map.Runtime.describePoint(audiom.DescribePointRequest(position=[-122.143 47.6495]));
+            drop = map.Runtime.moveAvatar(audiom.MoveAvatarRequest( ...
+                move=audiom.MoveAvatarRequestMoveDrop(position=[-122.1429 47.6496])));
+            testCase.assertFalse(names.Done)
+            testCase.givePage(map)
+            data = stations();
+            data.Lat(1) = 47.6492;
+            map.update(data)
+
+            testCase.assertTrue(waitUntil(isRestored, 180), 'no other page came')
+            testCase.verifyEqual(names.wait(180).features(1).name, "Middle")
+            testCase.verifyEqual(drop.wait().status, "moved")
+            testCase.verifyEqual(testCase.namesAt(map, 47.6492, -122.1436), "South")
+            testCase.verifyTrue(waitUntil(@() max(abs(map.AvatarPosition - [47.6496 -122.1429])) < 1e-6, 60))
+        end
+
         function aPageThatLoadsAgainGetsEverythingBack(testCase)
+            testCase.ReplacesPage = true;
             map = testCase.show(stations(), NameVariable="Station", IdVariable="Station");
             testCase.assertTrue(map.moveTo(47.6496, -122.1429))
             testCase.assertTrue(waitUntil(@() abs(map.AvatarPosition(1) - 47.6496) < 1e-6, 60))
             map.select(1)
-            % How the documentation of uihtml loads a page again.
-            page = map.Component.HTMLSource;
-            map.Component.HTMLSource = '';
-            drawnow
-            map.Component.HTMLSource = page;
-
-            testCase.assertTrue(waitUntil(@hasTheData, 180), 'the data did not come back')
-            function has = hasTheData
-                % A call to the page that went fails when the next one is ready.
-                try
-                    has = isequal(testCase.namesAt(map, 47.6495, -122.143), "Middle");
-                catch problem
-                    testCase.assertEqual(problem.identifier, 'audiom:sessionReset')
-                    has = false;
-                end
-            end
+            isRestored = testCase.takeThePageAway(map);
+            testCase.givePage(map)
+            testCase.assertTrue(waitUntil(isRestored, 180), 'no other page came')
+            testCase.verifyEqual(testCase.namesAt(map, 47.6495, -122.143), "Middle")
             testCase.verifyTrue(waitUntil(@() max(abs(map.AvatarPosition - [47.6496 -122.1429])) < 1e-6, 60))
             testCase.verifyEqual(map.SelectedRow, 1)
             map.update(stations())
@@ -191,6 +208,28 @@ classdef ViewTest < matlab.unittest.TestCase
                     delete(ancestor(map.Component, 'figure'))
                 end
             end
+        end
+
+        function isRestored = takeThePageAway(~, map)
+            % With givePage, how the documentation of uihtml loads a page again.
+            restore = map.Runtime.RestoreFcn;
+            done = false;
+            map.Runtime.RestoreFcn = @again;
+            isRestored = @tell;
+            map.Component.HTMLSource = '';
+            drawnow
+            function again
+                restore()
+                done = true;
+            end
+            function is = tell
+                is = done;
+            end
+        end
+
+        function givePage(~, map)
+            map.Component.HTMLSource = fullfile( ...
+                fileparts(fileparts(which('audiom.View'))), 'sdk', 'matlab.html');
         end
 
         function names = namesAt(~, map, latitude, longitude)

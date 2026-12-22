@@ -55,6 +55,59 @@ classdef RuntimeTest < matlab.unittest.TestCase
             testCase.verifyError(@() reply.wait(0), 'audiom:sessionReset')
         end
 
+        function theCallsGoToThePageThatTakesItsPlace(testCase)
+            runtime = testCase.Runtime;
+            sent = testCase.Sent;
+            restored = 0;
+            runtime.RestoreFcn = @restore;
+            function restore
+                restored = restored + 1;
+                runtime.start();
+            end
+            runtime.receive('{"kind":"ready"}')
+            started = runtime.start();
+            drop = runtime.moveAvatar(audiom.MoveAvatarRequest( ...
+                move=audiom.MoveAvatarRequestMoveDrop(position=[1 2])));
+            step = runtime.moveAvatar(audiom.MoveAvatarRequest( ...
+                move=audiom.MoveAvatarRequestMoveStep(direction="up")));
+            testCase.verifyEqual(restored, 0)
+
+            runtime.receive('{"kind":"ready"}')
+            testCase.verifyEqual(restored, 1)
+            testCase.assertNumElements(sent.Texts, 5)
+            testCase.verifyClass(sent.read(4), 'audiom.NativeFrameStart')
+            again = sent.read(5);
+            testCase.verifyEqual(again.id, 4)
+            testCase.verifySubstring(sent.Texts{5}, '"position":[1,2]')
+            testCase.verifyTrue(started.Done)
+            testCase.verifyEmpty(started.Error)
+            testCase.verifyError(@() step.wait(0), 'audiom:sessionReset')
+
+            % What the last page still says, or says of the calls it got, is no news.
+            testCase.verifyWarningFree(@() runtime.receive(testCase.result(1, '{"status":"blocked"}')))
+            testCase.verifyFalse(drop.Done)
+            runtime.receive(testCase.result(4, '{"status":"moved"}'))
+            testCase.verifyEqual(drop.wait(0).status, "moved")
+        end
+
+        function theChannelLeavesOutWhatItHadBefore(testCase)
+            channel = audiom.internal.Channel([]);
+            testCase.Runtime.start();
+            give('one', 1, '{"kind":"ready"}')
+            give('one', 1, '{"kind":"ready"}')
+            testCase.verifyNumElements(testCase.Sent.Texts, 1)
+            call = testCase.Runtime.resumeAudio(audiom.ResumeAudioRequest());
+            % Another page, and a late event of the first.
+            give('two', 1, '{"kind":"ready"}')
+            give('one', 2, '{"kind":"ready"}')
+            testCase.verifyEqual(channel.Page, 'two')
+            testCase.verifyError(@() call.wait(0), 'audiom:sessionReset')
+            function give(page, number, json)
+                channel.receive(struct('HTMLEventName', 'audiom', 'HTMLEventData', ...
+                    struct('page', page, 'number', number, 'json', json)), testCase.Runtime)
+            end
+        end
+
         function anEventReachesTheHostAndIsAnswered(testCase)
             testCase.Runtime.receive('{"kind":"ready"}')
             testCase.Runtime.receive(testCase.event(7, 'onAvatarChanged', ...

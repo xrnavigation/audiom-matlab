@@ -22,11 +22,13 @@ classdef KeyboardTest < matlab.unittest.TestCase
             pressKey("v")
             selected = waitUntil(@() isequal(map.SelectedRow, 2), 30);
             if ~selected && isunix
-                % Tells a window without the focus from keys that do not arrive in it.
-                system('LD_LIBRARY_PATH= timeout 10 xdotool search --onlyvisible --name "^Audiom$" windowactivate --sync');
-                windowFacts('after the window manager gave the figure the focus')
-                pressKey("v")
-                fprintf('WINDOWS then V selects the row: %d\n', waitUntil(@() isequal(map.SelectedRow, 2), 30))
+                % Tells what the window needs before keys arrive in Audiom. The test has failed all the same.
+                for change = ["away and back" "click"]
+                    windowChange(change)
+                    pressKey("v")
+                    fprintf('WINDOWS after "%s", V selects the row: %d\n', change, ...
+                        waitUntil(@() isequal(map.SelectedRow, 2), 30))
+                end
             end
             testCase.verifyTrue(selected, 'V did not select the row')
             testCase.verifyEqual(chosen, 2)
@@ -39,7 +41,11 @@ classdef KeyboardTest < matlab.unittest.TestCase
             [fig, before] = testCase.open();
             figure(fig)
             focus(before)
-            testCase.assertTrue(waitUntil(@() testCase.isAt("Before"), 30), 'the first field has no focus')
+            there = waitUntil(@() testCase.isAt("Before"), 30);
+            if ~there
+                windowFacts('when the first field has no focus')
+            end
+            testCase.assertTrue(there, 'the first field has no focus')
             testCase.pressUntil("tab", "After")
             testCase.pressUntil("shiftTab", "Before")
         end
@@ -64,6 +70,7 @@ classdef KeyboardTest < matlab.unittest.TestCase
             pressKey("up")
             testCase.assertTrue(waitUntil(@() testCase.heard("given"), 30), 'Audiom gives the voice nothing to say')
             if ispc
+                printVoices()
                 testCase.verifyTrue(waitUntil(@() testCase.heard("start"), 60), 'no voice of Windows speaks')
             else
                 waitUntil(@() testCase.heard("start") || testCase.heard("error"), 30);
@@ -82,14 +89,18 @@ classdef KeyboardTest < matlab.unittest.TestCase
             before = uieditfield(grid, Value='Before');
             component = uihtml(grid);
             uieditfield(grid, Value='After');
-            runtime = audiom.Runtime( ...
-                @(json) sendEventToHTMLSource(component, 'audiom', json), RecordingHost());
+            channel = audiom.internal.Channel(component);
+            runtime = audiom.Runtime(@(json) channel.send(json), RecordingHost());
             component.HTMLEventReceivedFcn = @receive;
             function receive(~, event)
                 if strcmp(event.HTMLEventName, 'audiom')
-                    runtime.receive(event.HTMLEventData)
+                    channel.receive(event, runtime)
                 elseif strcmp(event.HTMLEventName, 'probeFocus')
                     testCase.Focus{end + 1} = jsondecode(event.HTMLEventData);
+                elseif strcmp(event.HTMLEventName, 'probeWindow')
+                    fprintf('WINDOWS the web view says: %s\n', event.HTMLEventData)
+                elseif strcmp(event.HTMLEventName, 'probeProblem')
+                    fprintf('PAGE problem: %s\n', event.HTMLEventData)
                 elseif strcmp(event.HTMLEventName, 'probeSpeech')
                     fprintf('SPEECH %s\n', event.HTMLEventData)
                     testCase.Speech{end + 1} = jsondecode(event.HTMLEventData);

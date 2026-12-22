@@ -28,10 +28,11 @@ classdef View < handle
         Options = struct()
         Rules
         Locale
-        % The page loaded again, and has nothing of what Audiom had.
-        Lost = false
-        Loaded = false
+        % The last revision sent, and the one of Source.
         StateRevision = 0
+        SourceRevision = 0
+        % Whether the focus is in Audiom.
+        HasFocus = false
         SelectionRevision = 0
         Axes = []
         Marker = []
@@ -46,9 +47,10 @@ classdef View < handle
                 parent = uigridlayout(parent, [1 1], Padding=[0 0 0 0]);
             end
             component = uihtml(parent);
-            runtime = audiom.Runtime( ...
-                @(json) sendEventToHTMLSource(component, 'audiom', json), audiom.internal.ViewHost(obj));
-            component.HTMLEventReceivedFcn = @(~, event) obj.receive(event.HTMLEventData);
+            channel = audiom.internal.Channel(component);
+            runtime = audiom.Runtime(@(json) channel.send(json), audiom.internal.ViewHost(obj));
+            runtime.RestoreFcn = @() obj.restore();
+            component.HTMLEventReceivedFcn = @(~, event) channel.receive(event, runtime);
             component.DeleteFcn = @(~, ~) runtime.disconnect();
             component.HTMLSource = fullfile( ...
                 fileparts(fileparts(mfilename('fullpath'))), 'sdk', 'matlab.html');
@@ -84,11 +86,18 @@ classdef View < handle
             if isfield(options, 'Rules')
                 source.rulesRef = audiom.RulesRefPushed(name="rules");
             end
-            obj.send(source, isfield(given, 'Rules'))
+            obj.Greeted.wait(180);
+            if isfield(given, 'Rules')
+                obj.sendRules()
+            end
+            obj.StateRevision = obj.StateRevision + 1;
+            revision = obj.StateRevision;
+            obj.sendSource(source, revision)
 
             selected = obj.idsOf(obj.SelectedRow);
             obj.Options = options;
             obj.Source = source;
+            obj.SourceRevision = revision;
             % The same records, wherever their rows are now.
             rows = obj.rowsOf(selected);
             if ~isempty(selected)
@@ -166,6 +175,10 @@ classdef View < handle
             end
         end
 
+        function focusChanged(obj, within)
+            obj.HasFocus = within;
+        end
+
         function lookAt(obj, center)
             if ~isempty(obj.Axes) && isvalid(obj.Axes)
                 obj.Axes.MapCenter = center;
@@ -213,20 +226,7 @@ classdef View < handle
             if ~isvalid(obj.Component)
                 error('audiom:closed', 'The figure with Audiom is closed. audiom.show opens another')
             end
-            obj.restore()
             runtime = obj.Runtime;
-        end
-
-        function receive(obj, text)
-            % The first frame of a page says that it is ready.
-            isPage = startsWith(text, '{"kind":"ready"');
-            again = isPage && obj.Loaded;
-            obj.Loaded = obj.Loaded || isPage;
-            obj.Runtime.receive(text)
-            if again
-                obj.Lost = true;
-                obj.restore()
-            end
         end
 
         function greet(obj)
@@ -236,33 +236,37 @@ classdef View < handle
                 contractVersion=obj.Runtime.ContractVersion, capabilities=strings(1, 0)));
         end
 
-        function send(obj, source, withRules)
-            obj.Greeted.wait(180);
-            if withRules
-                obj.Runtime.setRules(audiom.SetRulesRequest(name="rules", rules=obj.Rules)).wait();
-            end
-            obj.StateRevision = obj.StateRevision + 1;
+        function sendRules(obj)
+            obj.Runtime.setRules(audiom.SetRulesRequest(name="rules", rules=obj.Rules)).wait();
+        end
+
+        function sendSource(obj, source, revision)
             obj.Runtime.replaceSources(audiom.ReplaceSourcesRequest( ...
-                snapshot=audiom.SourceSnapshot(sources=source), ...
-                stateRevision=obj.StateRevision)).wait(300);
+                snapshot=audiom.SourceSnapshot(sources=source), stateRevision=revision)).wait(300);
         end
 
         function restore(obj)
-            % Gives a page that loaded again what Audiom had: data, selection and avatar.
-            if ~obj.Lost
-                return
-            end
-            obj.Lost = false;
+            % Gives a page that MATLAB put in the place of the last one what that one had:
+            % data, selection, avatar and focus. With their old revisions, so that a call
+            % which is sent again after this is newer.
             position = obj.AvatarPosition;
+            hadFocus = obj.HasFocus;
             obj.greet()
             if isempty(obj.Source)
                 return
             end
-            obj.send(obj.Source, isfield(obj.Options, 'Rules'))
+            obj.Greeted.wait(180);
+            if isfield(obj.Options, 'Rules')
+                obj.sendRules()
+            end
+            obj.sendSource(obj.Source, obj.SourceRevision)
             if ~isempty(obj.SelectedRow)
-                obj.choose(obj.SelectedRow).wait();
+                obj.sendSelection().wait();
             end
             obj.moveTo(position(1), position(2));
+            if hadFocus
+                obj.Runtime.focusRuntime(audiom.FocusRuntimeRequest(target="map")).wait();
+            end
         end
 
         function reply = choose(obj, rows)
@@ -272,6 +276,11 @@ classdef View < handle
             end
             obj.SelectedRow = rows;
             obj.SelectionRevision = obj.SelectionRevision + 1;
+            reply = obj.sendSelection();
+        end
+
+        function reply = sendSelection(obj)
+            rows = obj.SelectedRow;
             op = "clear";
             entries = cell(1, numel(rows));
             for i = 1:numel(rows)

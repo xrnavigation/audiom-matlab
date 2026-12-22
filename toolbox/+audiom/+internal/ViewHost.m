@@ -24,6 +24,11 @@ classdef ViewHost < audiom.Host
             result = obj.View.requested(request);
         end
 
+        function result = onFocusChanged(obj, request)
+            obj.View.focusChanged(request.within)
+            result = audiom.Applied();
+        end
+
         function result = onRuntimeError(~, request)
             warning('audiom:runtimeError', 'Audiom reports a problem: %s', request.message)
             result = audiom.Applied();

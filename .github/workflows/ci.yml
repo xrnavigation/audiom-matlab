@@ -87,6 +87,14 @@ jobs:
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("ViewTest"))
 
+      # Prints how many pages each way to open Audiom took, in the lines that begin with VARIANT.
+      - name: What makes MATLAB replace the page
+        if: ${{ !cancelled() }}
+        timeout-minutes: 25
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("ReplacedPageTest"))
+
       # Prints who loads the page, and what goes wrong in it, in the lines that begin with PAGE.
       - name: How often MATLAB loads the page
         if: ${{ !cancelled() }}

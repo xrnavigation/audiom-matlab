@@ -15,18 +15,37 @@
 		<script>
 			// Joins this page to MATLAB: frames cross as JSON text, in events named audiom.
 			(() => {
+				// Chromium reports a layout that takes one more frame to settle as an error of the
+				// page. MATLAB throws a page with an error away, and makes a new one. This listener is
+				// the first of the page, so MATLAB does not hear of it.
+				addEventListener(
+					'error',
+					(event) => {
+						if (/^ResizeObserver loop/.test(event.message)) event.stopImmediatePropagation();
+					},
+					true,
+				);
+
+				// Once MATLAB has replaced a page, it can deliver each event twice. So both sides
+				// number their events, and leave out a number they have had. See Channel.m.
 				let component;
 				const waiting = [];
-				const send = (json) => component.sendEventToMATLAB('audiom', json);
+				const page = Math.random().toString(36).slice(2);
+				let sent = 0;
+				let received = 0;
+				const send = (json) =>
+					component.sendEventToMATLAB('audiom', { page, number: ++sent, json });
 				window.audiomNative = {
 					post: (json) => (component ? send(json) : waiting.push(json)),
 				};
 				// MATLAB calls this once, before or after the module below has run.
 				window.setup = (htmlComponent) => {
 					component = htmlComponent;
-					component.addEventListener('audiom', (event) =>
-						window.audiomBridge.receive(event.Data),
-					);
+					component.addEventListener('audiom', ({ Data: { number, json } }) => {
+						if (number <= received) return;
+						received = number;
+						window.audiomBridge.receive(json);
+					});
 					waiting.splice(0).forEach(send);
 				};
 

@@ -7,7 +7,10 @@ folder = fullfile(temporary.Folder, 'sdk');
 copyfile(fullfile(fileparts(tests), 'toolbox', 'sdk'), folder)
 page = fullfile(folder, 'matlab.html');
 html = fileread(page);
-probe = ['<script>' fileread(fullfile(tests, 'probe.js')) '</script></head>'];
+% A fault of probe.js itself must not look like one of uihtml.
+probe = ['<script>try {' newline fileread(fullfile(tests, 'probe.js')) newline '} catch (fault) {' ...
+    'const { setup } = window; window.setup = (component) => { setup(component);' ...
+    'component.sendEventToMATLAB("probeProblem", `probe.js: ${fault.stack}`); }; }</script></head>'];
 withProbe = strrep(html, '</head>', probe);
 testCase.assertNotEqual(withProbe, html)
 writelines(withProbe, page)
