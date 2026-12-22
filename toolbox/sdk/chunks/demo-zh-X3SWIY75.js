@@ -1,2 +1,0 @@
-import"./chunk-OXBF2PUY.js";var p=[{type:"basic",input:"hello",prompt:"\u57FA\u672C\u63D0\u793A",required:"hello"},{type:"delay",input:"delay",prompt:"\u5EF6\u8FDF\u63D0\u793A",delay:10},{type:"location",input:"up",prompt:"\u4F4D\u7F6E\u63D0\u793A",targetLocation:"testLocation"},{type:"menu",input:"menuItem",prompt:"\u83DC\u5355\u63D0\u793A",menuItem:"menuItem"}];export{p as default};
-//# sourceMappingURL=demo-zh-X3SWIY75.js.map

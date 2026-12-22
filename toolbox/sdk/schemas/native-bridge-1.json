@@ -45,6 +45,9 @@
 				},
 				"hideWelcome": {
 					"type": "boolean"
+				},
+				"hideTouchControls": {
+					"type": "boolean"
 				}
 			},
 			"required": [

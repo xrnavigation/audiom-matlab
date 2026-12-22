@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 // Regenerates the code and the SDK files from the pinned npm packages: npm run generate
-// To try another audiom-codegen: npm run generate -- path/to/generate.mjs
 import { spawnSync } from 'node:child_process';
 import { cp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -19,7 +18,7 @@ async function pinnedCodegen() {
 }
 const codegen = spawnSync(
 	process.execPath,
-	[process.argv[2] ?? (await pinnedCodegen()), 'matlab', root],
+	[await pinnedCodegen(), 'matlab', root],
 	{ stdio: 'inherit' },
 );
 if (codegen.status !== 0) process.exit(codegen.status ?? 1);

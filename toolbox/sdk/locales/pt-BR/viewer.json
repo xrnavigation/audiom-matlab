@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "Sobre {{label}}",
+		"help": "Ajuda de {{label}}"
+	},
 	"lazyLayers": {
 		"loading": "Carregando {{name}}.",
 		"loaded": "{{name}} carregada.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Filtros Ativos",
+			"removeFilterLabel": "Remover filtro: {{name}}",
 			"uncategorizedLabel": "sem categoria",
 			"searchLabel": "Pesquisar tipos de objeto",
 			"searchPrompt": "Digite para pesquisar tipos de objeto...",
@@ -505,6 +510,17 @@
 			"errorDisplayingValue": "Erro ao exibir valor"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Escolha se as mensagens do mapa são lidas pelo leitor de tela ou pela voz de síntese de fala integrada.",
+				"volumeGlobal": "Ajuste o volume geral dos sons do mapa. O botão de som ativa ou desativa os sons do mapa.",
+				"volumeTTS": "Ajuste o volume da fala integrada. Isso não altera o volume do leitor de tela.",
+				"volumeUI": "Ajuste os sons das ações da interface, como abrir e fechar menus.",
+				"volumeAmbient": "Ajuste os sons de ambiente associados aos objetos do mapa.",
+				"volumeEncounter": "Ajuste os sons reproduzidos ao encontrar objetos enquanto se desloca pelo mapa.",
+				"lineWidth": "Ajuste a espessura dos objetos lineares em pixels. Isso substitui a espessura definida pelo autor do mapa.",
+				"borderWidth": "Ajuste a espessura das bordas até 1000 pixels. Bordas largas podem cobrir o preenchimento e objetos próximos. Isso substitui a espessura definida pelo autor do mapa.",
+				"fillOpacity": "Ajuste a opacidade das áreas preenchidas: 0% é transparente e 100% é opaco. Isso substitui a opacidade definida pelo autor do mapa."
+			},
 			"audioSettingsTitle": "Configurações de Áudio",
 			"visualSettingsTitle": "Configurações Visuais",
 			"soundVolumesLegend": "Volumes de Som",
@@ -574,6 +590,10 @@
 			"unboundSource": "{{name}}, não está no mapa de áudio"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Legenda do mapa interno",
+			"outdoorTitle": "Legenda do mapa externo",
+			"geologyTitle": "Legenda geológica",
+			"styleTitle": "Legenda do estilo do mapa",
 			"showIllustrated": "Mostrar ilustrado",
 			"showPatterns": "Mostrar padrões",
 			"showColors": "Mostrar cores",
@@ -1419,7 +1439,8 @@
 		"targetMissing": "{{sheet}} se une a uma camada que não está neste mapa, então suas colunas não são adicionadas.",
 		"urlSwitchFailed": "O link liga ou desliga {{sheet}}, mas não foi possível carregar a camada de novo. A camada mostra a configuração salva. Use o interruptor para tentar de novo.",
 		"sheetBlankKeys": "{{count}} linhas de {{sheet}} têm a chave em branco e foram ignoradas.",
-		"duplicateKeys": "{{count}} linhas de {{sheet}} repetem uma chave anterior. Apenas a primeira linha de cada chave é usada. Exemplos: {{examples}}. Mantenha uma linha por chave; filtre as observações se necessário."
+		"duplicateKeys": "{{count}} linhas de {{sheet}} repetem uma chave anterior. Apenas a primeira linha de cada chave é usada. Exemplos: {{examples}}. Mantenha uma linha por chave; filtre as observações se necessário.",
+		"datasourceMissing": "Falta a fonte de dados '{{source}}'. O restante do mapa não mudou."
 	},
 	"geoMapTag": {
 		"map": "Mapa",
@@ -1462,5 +1483,22 @@
 		"preparing": "Preparando mapa…",
 		"ready": "Exportação do mapa pronta.",
 		"error": "Não foi possível exportar o mapa. Verifique se as imagens foram carregadas e se os pop-ups estão permitidos e tente novamente."
+	},
+	"touchControls": {
+		"menu": "Menu",
+		"typeCommand": "Digitar comando",
+		"up": "Para cima",
+		"left": "Esquerda",
+		"right": "Direita",
+		"down": "Para baixo",
+		"strafeLeft": "Passo lateral à esquerda",
+		"strafeRight": "Passo lateral à direita",
+		"minimize": "Minimizar controles do mapa de áudio"
+	},
+	"keyboardInputDialog": {
+		"close": "Fechar",
+		"label": "Digitar comando",
+		"invalidCommand": "A tecla não corresponde a um comando válido.",
+		"submit": "Enviar"
 	}
 }

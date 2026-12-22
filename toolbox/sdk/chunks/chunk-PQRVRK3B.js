@@ -1,0 +1,3 @@
+import{a}from"./chunk-XBLVPQCM.js";import{a as e}from"./chunk-AU5IABP6.js";e();var r=a(`:where([data-audiom-instance]) .styles_label_12596aff04{display:block}:where([data-audiom-instance]) .styles_helper_12596aff04{display:block;font-size:.875rem;margin-bottom:.25rem}:where([data-audiom-instance]) .styles_input_12596aff04{width:100%}:where([data-audiom-instance]) .styles_errors_12596aff04{margin:0;font-size:.875rem;font-weight:500}
+`,"12596aff04",{label:"styles_label_12596aff04",helper:"styles_helper_12596aff04",input:"styles_input_12596aff04",errors:"styles_errors_12596aff04"});export{r as a};
+//# sourceMappingURL=chunk-PQRVRK3B.js.map

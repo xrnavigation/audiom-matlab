@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "À propos de {{label}}",
+		"help": "Aide {{label}}"
+	},
 	"lazyLayers": {
 		"loading": "Chargement de {{name}}.",
 		"loaded": "{{name}} chargé.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Filtres Actifs",
+			"removeFilterLabel": "Supprimer le filtre : {{name}}",
 			"uncategorizedLabel": "non catégorisé",
 			"searchLabel": "Rechercher des types d'objets",
 			"searchPrompt": "Commencez à taper pour rechercher des types d'objets...",
@@ -505,6 +510,17 @@
 			"errorDisplayingValue": "Erreur lors de l'affichage de la valeur"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Choisissez si les messages de la carte sont lus par votre lecteur d’écran ou par la synthèse vocale intégrée.",
+				"volumeGlobal": "Réglez le volume général des sons de la carte. Le bouton de son active ou désactive les sons de la carte.",
+				"volumeTTS": "Réglez le volume de la synthèse vocale intégrée. Cela ne modifie pas le volume de votre lecteur d’écran.",
+				"volumeUI": "Réglez les sons des actions de l’interface, comme l’ouverture et la fermeture des menus.",
+				"volumeAmbient": "Réglez les sons d’ambiance associés aux objets de la carte.",
+				"volumeEncounter": "Réglez les sons joués lorsque vous rencontrez des objets en vous déplaçant sur la carte.",
+				"lineWidth": "Réglez la largeur des objets linéaires en pixels. Cela remplace la largeur définie par l’auteur de la carte.",
+				"borderWidth": "Réglez la largeur des bordures jusqu’à 1000 pixels. Les bordures larges peuvent masquer le remplissage et les objets voisins. Cela remplace la largeur définie par l’auteur de la carte.",
+				"fillOpacity": "Réglez l’opacité des zones remplies : 0% est transparent et 100% est opaque. Cela remplace l’opacité définie par l’auteur de la carte."
+			},
 			"audioSettingsTitle": "Paramètres Audio",
 			"visualSettingsTitle": "Paramètres Visuels",
 			"soundVolumesLegend": "Volumes Sonores",
@@ -574,6 +590,10 @@
 			"unboundSource": "{{name}}, absent de la carte audio"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Légende de la carte intérieure",
+			"outdoorTitle": "Légende de la carte extérieure",
+			"geologyTitle": "Légende géologique",
+			"styleTitle": "Légende du style de carte",
 			"showIllustrated": "Afficher illustré",
 			"showPatterns": "Afficher les motifs",
 			"showColors": "Afficher les couleurs",
@@ -1419,7 +1439,8 @@
 		"targetMissing": "{{sheet}} se joint à une couche qui n'est pas dans cette carte, ses colonnes ne sont donc pas ajoutées.",
 		"urlSwitchFailed": "Le lien active ou désactive {{sheet}}, mais sa couche n'a pas pu être rechargée. La couche suit le réglage enregistré. Utilisez l'interrupteur pour réessayer.",
 		"sheetBlankKeys": "{{count}} lignes de {{sheet}} ont une clé vide et ont été ignorées.",
-		"duplicateKeys": "{{count}} lignes de {{sheet}} répètent une clé déjà vue. Seule la première ligne de chaque clé est utilisée. Exemples : {{examples}}. Conservez une seule ligne par clé ; filtrez les observations si nécessaire."
+		"duplicateKeys": "{{count}} lignes de {{sheet}} répètent une clé déjà vue. Seule la première ligne de chaque clé est utilisée. Exemples : {{examples}}. Conservez une seule ligne par clé ; filtrez les observations si nécessaire.",
+		"datasourceMissing": "La source de données « {{source}} » est absente. Le reste de la carte est inchangé."
 	},
 	"geoMapTag": {
 		"map": "Carte",
@@ -1462,5 +1483,22 @@
 		"preparing": "Préparation de la carte…",
 		"ready": "Export de la carte prêt.",
 		"error": "Impossible d’exporter la carte. Vérifiez le chargement des images et autorisez les fenêtres contextuelles, puis réessayez."
+	},
+	"touchControls": {
+		"menu": "Menu",
+		"typeCommand": "Saisir une commande",
+		"up": "Haut",
+		"left": "Gauche",
+		"right": "Droite",
+		"down": "Bas",
+		"strafeLeft": "Pas de côté à gauche",
+		"strafeRight": "Pas de côté à droite",
+		"minimize": "Réduire les commandes de la carte audio"
+	},
+	"keyboardInputDialog": {
+		"close": "Fermer",
+		"label": "Saisir une commande",
+		"invalidCommand": "La touche ne correspond pas à une commande valide.",
+		"submit": "Envoyer"
 	}
 }

@@ -160,6 +160,9 @@ the container and instance ID.
   Bundles not supplied by the host load from
   `<assetBase>/locales/<locale>/viewer.json`.
 - `hideWelcome`: hides the built-in welcome banner when true.
+- `hideTouchControls`: leaves out the arrow, Menu, GPS and Type Command buttons
+  that the viewer shows on a touch screen, when true. Use it when your
+  application has buttons of its own.
 - `query`: viewer options as strings, such as `{ displayMode: 'desktop' }`.
   This does not load data sources.
 - `requestViewpoint`: receives `{ position, heading }` initially and after avatar
@@ -380,7 +383,8 @@ returns a promise of an envelope. Unless stated otherwise the answer's payload i
   each move or turn, for a visual map that follows the avatar. `scale` and
   `rotation` are currently always `null`: keep your own.
 - `onFeatureEntered({ key })` and `onFeatureExited({ key })`: the record the avatar
-  moved into or out of.
+  is now in, or no longer in: after a move, when the map opens, and when new
+  records or another floor change what is under it.
 - `onFocusChanged({ within })`: keyboard focus entered or left the container.
 - `onActivationRequired({ kind })`: the browser is holding sound back. Call
   `resumeAudio({})` from a click or key press.

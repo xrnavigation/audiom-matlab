@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "Acerca de {{label}}",
+		"help": "Ayuda de {{label}}"
+	},
 	"lazyLayers": {
 		"loading": "Cargando {{name}}.",
 		"loaded": "{{name}} cargada.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Filtros Activos",
+			"removeFilterLabel": "Quitar filtro: {{name}}",
 			"uncategorizedLabel": "sin categorizar",
 			"searchLabel": "Buscar tipos de objetos",
 			"searchPrompt": "Escriba para buscar tipos de objetos...",
@@ -505,6 +510,17 @@
 			"errorDisplayingValue": "Error al mostrar el valor"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Elige si los mensajes del mapa se leen con tu lector de pantalla o con la voz de texto a voz integrada.",
+				"volumeGlobal": "Ajusta el volumen general de los sonidos del mapa. El botón de sonido activa o desactiva los sonidos del mapa.",
+				"volumeTTS": "Ajusta el volumen de la voz integrada. Esto no cambia el volumen de tu lector de pantalla.",
+				"volumeUI": "Ajusta los sonidos de las acciones de la interfaz, como abrir y cerrar menús.",
+				"volumeAmbient": "Ajusta los sonidos de ambiente asociados a los objetos del mapa.",
+				"volumeEncounter": "Ajusta los sonidos que se reproducen al encontrar objetos mientras te desplazas por el mapa.",
+				"lineWidth": "Ajusta el grosor de los objetos lineales en píxeles. Esto sustituye el grosor definido por el autor del mapa.",
+				"borderWidth": "Ajusta el grosor de los bordes hasta 1000 píxeles. Los bordes gruesos pueden cubrir el relleno y los objetos cercanos. Esto sustituye el grosor definido por el autor del mapa.",
+				"fillOpacity": "Ajusta la opacidad de las áreas rellenas: 0% es transparente y 100% es opaco. Esto sustituye la opacidad definida por el autor del mapa."
+			},
 			"audioSettingsTitle": "Configuración de Audio",
 			"visualSettingsTitle": "Configuración Visual",
 			"soundVolumesLegend": "Volúmenes de Sonido",
@@ -574,6 +590,10 @@
 			"unboundSource": "{{name}}, no está en el mapa de audio"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Leyenda de interiores",
+			"outdoorTitle": "Leyenda de exteriores",
+			"geologyTitle": "Leyenda geológica",
+			"styleTitle": "Leyenda del estilo del mapa",
 			"showIllustrated": "Mostrar ilustrado",
 			"showPatterns": "Mostrar patrones",
 			"showColors": "Mostrar colores",
@@ -1419,7 +1439,8 @@
 		"targetMissing": "{{sheet}} se une a una capa que no está en este mapa, por lo que sus columnas no se agregan.",
 		"urlSwitchFailed": "El enlace activa o desactiva {{sheet}}, pero no se pudo volver a cargar su capa. La capa muestra la configuración guardada. Use el interruptor para intentarlo de nuevo.",
 		"sheetBlankKeys": "{{count}} filas de {{sheet}} tienen la clave en blanco y se omitieron.",
-		"duplicateKeys": "{{count}} filas de {{sheet}} repiten una clave anterior. Solo se usa la primera fila de cada clave. Ejemplos: {{examples}}. Mantén una fila por clave; filtra las observaciones si es necesario."
+		"duplicateKeys": "{{count}} filas de {{sheet}} repiten una clave anterior. Solo se usa la primera fila de cada clave. Ejemplos: {{examples}}. Mantén una fila por clave; filtra las observaciones si es necesario.",
+		"datasourceMissing": "Falta la fuente de datos '{{source}}'. El resto del mapa no ha cambiado."
 	},
 	"geoMapTag": {
 		"map": "Mapa",
@@ -1462,5 +1483,22 @@
 		"preparing": "Preparando mapa…",
 		"ready": "Exportación del mapa lista.",
 		"error": "No se pudo exportar el mapa. Comprueba que las imágenes se hayan cargado y que las ventanas emergentes estén permitidas e inténtalo de nuevo."
+	},
+	"touchControls": {
+		"menu": "Menú",
+		"typeCommand": "Escribir comando",
+		"up": "Arriba",
+		"left": "Izquierda",
+		"right": "Derecha",
+		"down": "Abajo",
+		"strafeLeft": "Paso lateral a la izquierda",
+		"strafeRight": "Paso lateral a la derecha",
+		"minimize": "Minimizar controles del mapa de audio"
+	},
+	"keyboardInputDialog": {
+		"close": "Cerrar",
+		"label": "Escribe un comando",
+		"invalidCommand": "La tecla no coincide con un comando válido.",
+		"submit": "Enviar"
 	}
 }

@@ -161,8 +161,8 @@ class Matlab {
 		});
 	}
 
-	start() {
-		return this.#request({ kind: 'start', sessionId: 'test', locale: 'en' });
+	start(options) {
+		return this.#request({ kind: 'start', sessionId: 'test', locale: 'en', ...options });
 	}
 
 	call(method, payload) {
@@ -191,9 +191,9 @@ class Matlab {
 }
 
 /** Opens the demo park and takes a step up. */
-async function drive(matlab) {
+async function drive(matlab, options) {
 	await matlab.ready;
-	assert.equal(await matlab.start(), null);
+	assert.equal(await matlab.start(options), null);
 	const { contractVersion } = await matlab.call('hello', {
 		product: 'audiom-matlab tests',
 		version: '1',
@@ -541,6 +541,25 @@ test('the keys that the README names', { timeout: 120_000 }, async (t) => {
 	await page.keyboard.press('v');
 	assert.deepEqual((await matlab.event('requestSelection')).keys, [records[0].key]);
 	assert.deepEqual(errors, []);
+});
+
+test('the buttons for a touch screen, and without them', { timeout: 120_000 }, async (t) => {
+	const names = async (options) => {
+		const { page, errors, matlab } = await open(t, { hasTouch: true, isMobile: true });
+		await page.goto(`${sdkUrl}matlab.html`);
+		await matlab.setup();
+		await drive(matlab, options);
+		assert.deepEqual(errors, []);
+		const buttons = await page.getByRole('button').all();
+		const all = await Promise.all(
+			buttons.map(async (each) => (await each.getAttribute('aria-label')) ?? (await each.innerText()).trim()),
+		);
+		return all.filter((name) => /^(Up|Down|Left|Right|Menu|Jump to GPS Location|Type Command)\b/i.test(name));
+	};
+	const shown = await names({ hideTouchControls: false });
+	for (const name of ['Up', 'Down', 'Left', 'Right', 'Menu', 'Jump to GPS Location', 'Type Command'])
+		assert.ok(shown.some((each) => each.startsWith(name)), `${name} is not in ${shown}`);
+	assert.deepEqual(await names({ hideTouchControls: true }), []);
 });
 
 test('setup after the module has run', { timeout: 120_000 }, async (t) => {

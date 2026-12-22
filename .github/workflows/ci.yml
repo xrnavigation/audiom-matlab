@@ -10,6 +10,30 @@ permissions:
   contents: read
 
 jobs:
+  generated:
+    name: The committed files are what npm run generate writes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci --ignore-scripts
+        env:
+          # .npmrc reads GitHub Packages with this token.
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: |
+          npm run generate
+          git add --all --intent-to-add
+          git diff --exit-code --stat
+
   page:
     name: matlab.html in Chromium
     runs-on: ubuntu-latest
@@ -176,7 +200,7 @@ jobs:
   release:
     name: GitHub release
     if: github.ref_type == 'tag'
-    needs: [page, matlab, package, install]
+    needs: [generated, page, matlab, package, install]
     runs-on: ubuntu-latest
     permissions:
       contents: write

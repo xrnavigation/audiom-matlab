@@ -1,2 +1,0 @@
-import"./chunk-OXBF2PUY.js";var n=[{type:"basic",input:"hello",prompt:"Einfache Aufforderung",required:"hello"},{type:"delay",input:"delay",prompt:"Verz\xF6gerte Aufforderung",delay:10},{type:"location",input:"up",prompt:"Positionsaufforderung",targetLocation:"testLocation"},{type:"menu",input:"menuItem",prompt:"Men\xFCaufforderung",menuItem:"menuItem"}];export{n as default};
-//# sourceMappingURL=demo-de-KT7WKPIZ.js.map

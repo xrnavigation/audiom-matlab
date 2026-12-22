@@ -4,6 +4,8 @@ classdef View < handle
     %   panel, tab or grid layout of one. It fills the figure, panel or tab, and takes
     %   the next cell of a grid. Then send it data: view.update(T).
     %   view = audiom.View(parent, Locale="de") sets the language.
+    %   view = audiom.View(parent, HideTouchControls=true) leaves out the buttons that
+    %   Audiom shows on a touch screen: arrows, Menu, Jump to GPS Location, Type Command.
     %
     %   audiom.show opens a figure of its own and does all of this.
     properties
@@ -28,6 +30,7 @@ classdef View < handle
         Options = struct()
         Rules
         Locale
+        HideTouchControls
         % The last revision sent, and the one of Source.
         StateRevision = 0
         SourceRevision = 0
@@ -42,6 +45,7 @@ classdef View < handle
             arguments
                 parent (1,1)
                 options.Locale (1,1) string = "en"
+                options.HideTouchControls (1,1) logical = false
             end
             if ~isa(parent, 'matlab.ui.container.GridLayout')
                 parent = uigridlayout(parent, [1 1], Padding=[0 0 0 0]);
@@ -57,6 +61,7 @@ classdef View < handle
             obj.Component = component;
             obj.Runtime = runtime;
             obj.Locale = options.Locale;
+            obj.HideTouchControls = options.HideTouchControls;
             obj.greet()
         end
 
@@ -230,7 +235,7 @@ classdef View < handle
         end
 
         function greet(obj)
-            obj.Runtime.start(locale=obj.Locale);
+            obj.Runtime.start(locale=obj.Locale, hideTouchControls=obj.HideTouchControls);
             obj.Greeted = obj.Runtime.hello(audiom.HelloRequest( ...
                 product="audiom-matlab", version=string(version('-release')), ...
                 contractVersion=obj.Runtime.ContractVersion, capabilities=strings(1, 0)));

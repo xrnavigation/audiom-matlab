@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "关于 {{label}}",
+		"help": "{{label}} 帮助"
+	},
 	"lazyLayers": {
 		"loading": "正在加载{{name}}。",
 		"loaded": "已加载{{name}}。",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "活动筛选器",
+			"removeFilterLabel": "移除筛选条件：{{name}}",
 			"uncategorizedLabel": "未分类",
 			"searchLabel": "搜索对象类型",
 			"searchPrompt": "输入以搜索对象类型...",
@@ -485,6 +490,17 @@
 			"errorDisplayingValue": "显示值时出错"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "选择由屏幕阅读器还是内置语音合成朗读地图消息。",
+				"volumeGlobal": "调整地图声音的总音量。使用声音按钮开启或关闭地图声音。",
+				"volumeTTS": "调整内置语音的音量。这不会更改屏幕阅读器的音量。",
+				"volumeUI": "调整界面操作的声音，例如打开和关闭菜单。",
+				"volumeAmbient": "调整与地图要素关联的背景声音。",
+				"volumeEncounter": "调整在地图上移动时遇到要素所播放的声音。",
+				"lineWidth": "以像素为单位调整线要素的宽度。这会覆盖地图作者设置的线宽。",
+				"borderWidth": "调整要素边框的宽度，最大为1000像素。较宽的边框可能遮住填充和附近的要素。这会覆盖地图作者设置的边框宽度。",
+				"fillOpacity": "调整填充区域的不透明度：0%为透明，100%为不透明。这会覆盖地图作者设置的填充不透明度。"
+			},
 			"audioSettingsTitle": "音频设置",
 			"visualSettingsTitle": "视觉设置",
 			"soundVolumesLegend": "音量",
@@ -552,6 +568,10 @@
 			"unboundSource": "{{name}}，不在音频地图中"
 		},
 		"vectorStyle": {
+			"indoorTitle": "室内地图图例",
+			"outdoorTitle": "室外地图图例",
+			"geologyTitle": "地质地图图例",
+			"styleTitle": "地图样式图例",
 			"showIllustrated": "显示插图",
 			"showPatterns": "显示图案",
 			"showColors": "显示颜色",
@@ -1397,7 +1417,8 @@
 		"targetMissing": "{{sheet}} 连接的图层不在此地图中，因此不会添加其列。",
 		"urlSwitchFailed": "链接会打开或关闭 {{sheet}}，但无法重新加载其图层。图层显示已保存的设置。请使用开关重试。",
 		"sheetBlankKeys": "{{sheet}} 中有 {{count}} 行的键为空，已被跳过。",
-		"duplicateKeys": "{{sheet}} 中有 {{count}} 行重复了之前出现过的键。每个键只使用第一行。示例：{{examples}}。 每个键仅保留一行；必要时筛选观测记录。"
+		"duplicateKeys": "{{sheet}} 中有 {{count}} 行重复了之前出现过的键。每个键只使用第一行。示例：{{examples}}。 每个键仅保留一行；必要时筛选观测记录。",
+		"datasourceMissing": "数据源“{{source}}”缺失。地图的其余部分保持不变。"
 	},
 	"geoMapTag": {
 		"map": "地图",
@@ -1440,5 +1461,22 @@
 		"preparing": "正在准备地图…",
 		"ready": "地图导出已就绪。",
 		"error": "无法导出地图。请确认地图图像已加载且允许弹出窗口，然后重试。"
+	},
+	"touchControls": {
+		"menu": "菜单",
+		"typeCommand": "输入命令",
+		"up": "上",
+		"left": "左",
+		"right": "右",
+		"down": "下",
+		"strafeLeft": "向左侧移",
+		"strafeRight": "向右侧移",
+		"minimize": "最小化音频地图控件"
+	},
+	"keyboardInputDialog": {
+		"close": "关闭",
+		"label": "输入命令",
+		"invalidCommand": "按键与有效命令不匹配。",
+		"submit": "提交"
 	}
 }

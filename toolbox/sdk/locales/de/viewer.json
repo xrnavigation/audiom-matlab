@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "Über {{label}}",
+		"help": "Hilfe zu {{label}}"
+	},
 	"lazyLayers": {
 		"loading": "{{name}} wird geladen.",
 		"loaded": "{{name}} geladen.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Aktive Filter",
+			"removeFilterLabel": "Filter entfernen: {{name}}",
 			"uncategorizedLabel": "nicht kategorisiert",
 			"searchLabel": "Objekttypen suchen",
 			"searchPrompt": "Tippen Sie, um Objekttypen zu suchen...",
@@ -489,6 +494,17 @@
 			"errorDisplayingValue": "Fehler beim Anzeigen des Wertes"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Wählen Sie, ob Kartenmeldungen von Ihrem Screenreader oder der integrierten Sprachausgabe vorgelesen werden.",
+				"volumeGlobal": "Passen Sie die Gesamtlautstärke der Kartentöne an. Mit der Tontaste schalten Sie die Kartentöne ein oder aus.",
+				"volumeTTS": "Passen Sie die Lautstärke der integrierten Sprachausgabe an. Die Lautstärke Ihres Screenreaders bleibt unverändert.",
+				"volumeUI": "Passen Sie Töne für Bedienaktionen an, etwa beim Öffnen und Schließen von Menüs.",
+				"volumeAmbient": "Passen Sie die Hintergrundgeräusche an, die Kartenobjekten zugeordnet sind.",
+				"volumeEncounter": "Passen Sie die Töne an, die beim Bewegen an Kartenobjekten abgespielt werden.",
+				"lineWidth": "Passen Sie die Breite von Linienobjekten in Pixeln an. Dies überschreibt die vom Kartenautor festgelegte Linienbreite.",
+				"borderWidth": "Passen Sie die Randbreite von Objekten auf bis zu 1000 Pixel an. Breite Ränder können Füllungen und benachbarte Objekte verdecken. Dies überschreibt die vom Kartenautor festgelegte Randbreite.",
+				"fillOpacity": "Passen Sie die Deckkraft gefüllter Flächen an: 0% ist transparent und 100% ist undurchsichtig. Dies überschreibt die vom Kartenautor festgelegte Deckkraft."
+			},
 			"audioSettingsTitle": "Audioeinstellungen",
 			"visualSettingsTitle": "Visuelle Einstellungen",
 			"soundVolumesLegend": "Lautstärken",
@@ -557,6 +573,10 @@
 			"unboundSource": "{{name}}, nicht in der Audiokarte"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Legende für Innenbereiche",
+			"outdoorTitle": "Legende für Außenbereiche",
+			"geologyTitle": "Geologische Legende",
+			"styleTitle": "Legende zum Kartenstil",
 			"showIllustrated": "Illustrierte Ansicht anzeigen",
 			"showPatterns": "Muster anzeigen",
 			"showColors": "Farben anzeigen",
@@ -1402,7 +1422,8 @@
 		"targetMissing": "{{sheet}} verknüpft eine Ebene, die nicht in dieser Karte ist, daher werden seine Spalten nicht hinzugefügt.",
 		"urlSwitchFailed": "Der Link schaltet {{sheet}} ein oder aus, aber die Ebene konnte nicht neu geladen werden. Die Ebene zeigt die gespeicherte Einstellung. Verwenden Sie den Schalter, um es erneut zu versuchen.",
 		"sheetBlankKeys": "{{count}} Zeilen in {{sheet}} haben einen leeren Schlüssel und wurden übersprungen.",
-		"duplicateKeys": "{{count}} Zeilen in {{sheet}} wiederholen einen früheren Schlüssel. Nur die erste Zeile jedes Schlüssels wird verwendet. Beispiele: {{examples}}. Behalten Sie nur eine Zeile pro Schlüssel bei; filtern Sie bei Bedarf die Beobachtungen."
+		"duplicateKeys": "{{count}} Zeilen in {{sheet}} wiederholen einen früheren Schlüssel. Nur die erste Zeile jedes Schlüssels wird verwendet. Beispiele: {{examples}}. Behalten Sie nur eine Zeile pro Schlüssel bei; filtern Sie bei Bedarf die Beobachtungen.",
+		"datasourceMissing": "Die Datenquelle „{{source}}“ fehlt. Der Rest der Karte ist unverändert."
 	},
 	"geoMapTag": {
 		"map": "Karte",
@@ -1445,5 +1466,22 @@
 		"preparing": "Karte wird vorbereitet…",
 		"ready": "Kartenexport bereit.",
 		"error": "Die Karte konnte nicht exportiert werden. Prüfen Sie, ob Kartenbilder geladen und Pop-ups erlaubt sind, und versuchen Sie es erneut."
+	},
+	"touchControls": {
+		"menu": "Menü",
+		"typeCommand": "Befehl eingeben",
+		"up": "Nach oben",
+		"left": "Nach links",
+		"right": "Nach rechts",
+		"down": "Nach unten",
+		"strafeLeft": "Seitschritt nach links",
+		"strafeRight": "Seitschritt nach rechts",
+		"minimize": "Audiokarten-Steuerung minimieren"
+	},
+	"keyboardInputDialog": {
+		"close": "Schließen",
+		"label": "Befehl eingeben",
+		"invalidCommand": "Taste entspricht keinem gültigen Befehl.",
+		"submit": "Senden"
 	}
 }

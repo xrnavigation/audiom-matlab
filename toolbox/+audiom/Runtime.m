@@ -23,6 +23,7 @@ classdef Runtime < audiom.internal.Client
             %     rulesBase: text
             %     paintsStyles: true or false
             %     hideWelcome: true or false
+            %     hideTouchControls: true or false
             arguments
                 obj
                 options.hostViewGeneration
@@ -30,6 +31,7 @@ classdef Runtime < audiom.internal.Client
                 options.rulesBase
                 options.paintsStyles
                 options.hideWelcome
+                options.hideTouchControls
             end
             generation = 0;
             if isfield(options, 'hostViewGeneration')

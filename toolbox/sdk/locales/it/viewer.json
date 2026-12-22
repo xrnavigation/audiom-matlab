@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "Informazioni su {{label}}",
+		"help": "Aiuto {{label}}"
+	},
 	"lazyLayers": {
 		"loading": "Caricamento di {{name}}.",
 		"loaded": "{{name}} caricato.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Filtri attivi",
+			"removeFilterLabel": "Rimuovi filtro: {{name}}",
 			"uncategorizedLabel": "non categorizzato",
 			"searchLabel": "Cerca tipi di oggetti",
 			"searchPrompt": "Digita per cercare tipi di oggetti...",
@@ -505,6 +510,17 @@
 			"errorDisplayingValue": "Errore di visualizzazione"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Scegli se i messaggi della mappa vengono letti dal lettore di schermo o dalla sintesi vocale integrata.",
+				"volumeGlobal": "Regola il volume generale dei suoni della mappa. Il pulsante audio attiva o disattiva i suoni della mappa.",
+				"volumeTTS": "Regola il volume della sintesi vocale integrata. Il volume del lettore di schermo non viene modificato.",
+				"volumeUI": "Regola i suoni delle azioni dell’interfaccia, come l’apertura e la chiusura dei menu.",
+				"volumeAmbient": "Regola i suoni di sottofondo associati agli oggetti della mappa.",
+				"volumeEncounter": "Regola i suoni riprodotti quando incontri oggetti spostandoti sulla mappa.",
+				"lineWidth": "Regola lo spessore degli oggetti lineari in pixel. Sostituisce lo spessore impostato dall’autore della mappa.",
+				"borderWidth": "Regola lo spessore dei bordi fino a 1000 pixel. I bordi larghi possono coprire il riempimento e gli oggetti vicini. Sostituisce lo spessore impostato dall’autore della mappa.",
+				"fillOpacity": "Regola l’opacità delle aree riempite: 0% è trasparente e 100% è opaco. Sostituisce l’opacità impostata dall’autore della mappa."
+			},
 			"audioSettingsTitle": "Impostazioni Audio",
 			"visualSettingsTitle": "Impostazioni Visive",
 			"soundVolumesLegend": "Volumi Suono",
@@ -574,6 +590,10 @@
 			"unboundSource": "{{name}}, non presente nella mappa audio"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Legenda della mappa interna",
+			"outdoorTitle": "Legenda della mappa esterna",
+			"geologyTitle": "Legenda geologica",
+			"styleTitle": "Legenda dello stile della mappa",
 			"showIllustrated": "Mostra vista illustrata",
 			"showPatterns": "Mostra motivi",
 			"showColors": "Mostra colori",
@@ -1419,7 +1439,8 @@
 		"targetMissing": "{{sheet}} si unisce a un livello che non è in questa mappa, quindi le sue colonne non vengono aggiunte.",
 		"urlSwitchFailed": "Il link attiva o disattiva {{sheet}}, ma non è stato possibile ricaricare il suo livello. Il livello mostra l'impostazione salvata. Usa l'interruttore per riprovare.",
 		"sheetBlankKeys": "{{count}} righe di {{sheet}} hanno la chiave vuota e sono state saltate.",
-		"duplicateKeys": "{{count}} righe di {{sheet}} ripetono una chiave già comparsa. Viene usata solo la prima riga di ogni chiave. Esempi: {{examples}}. Mantieni una sola riga per chiave; filtra le osservazioni se necessario."
+		"duplicateKeys": "{{count}} righe di {{sheet}} ripetono una chiave già comparsa. Viene usata solo la prima riga di ogni chiave. Esempi: {{examples}}. Mantieni una sola riga per chiave; filtra le osservazioni se necessario.",
+		"datasourceMissing": "Manca la sorgente dati '{{source}}'. Il resto della mappa è invariato."
 	},
 	"geoMapTag": {
 		"map": "Mappa",
@@ -1462,5 +1483,22 @@
 		"preparing": "Preparazione della mappa…",
 		"ready": "Esportazione della mappa pronta.",
 		"error": "Impossibile esportare la mappa. Verifica che le immagini siano caricate e che le finestre popup siano consentite, quindi riprova."
+	},
+	"touchControls": {
+		"menu": "Menu",
+		"typeCommand": "Digita comando",
+		"up": "Su",
+		"left": "Sinistra",
+		"right": "Destra",
+		"down": "Giù",
+		"strafeLeft": "Passo laterale a sinistra",
+		"strafeRight": "Passo laterale a destra",
+		"minimize": "Riduci controlli mappa audio"
+	},
+	"keyboardInputDialog": {
+		"close": "Chiudi",
+		"label": "Digita un comando",
+		"invalidCommand": "Il tasto non corrisponde a un comando valido.",
+		"submit": "Invia"
 	}
 }

@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "Over {{label}}",
+		"help": "{{label}} hulp"
+	},
 	"lazyLayers": {
 		"loading": "{{name}} wordt geladen.",
 		"loaded": "{{name}} geladen.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Actieve Filters",
+			"removeFilterLabel": "Filter verwijderen: {{name}}",
 			"uncategorizedLabel": "ongecategoriseerd",
 			"searchLabel": "Zoek objecttypen",
 			"searchPrompt": "Typ om te zoeken naar objecttypen...",
@@ -489,6 +494,17 @@
 			"errorDisplayingValue": "Fout bij weergeven waarde"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Kies of kaartberichten worden voorgelezen door je schermlezer of door de ingebouwde spraakstem.",
+				"volumeGlobal": "Pas het algemene volume van kaartgeluiden aan. Met de geluidsknop zet je kaartgeluiden aan of uit.",
+				"volumeTTS": "Pas het volume van de ingebouwde spraak aan. Dit verandert het volume van je schermlezer niet.",
+				"volumeUI": "Pas geluiden voor interfaceacties aan, zoals het openen en sluiten van menu’s.",
+				"volumeAmbient": "Pas de achtergrondgeluiden aan die bij kaartobjecten horen.",
+				"volumeEncounter": "Pas de geluiden aan die worden afgespeeld wanneer je tijdens het bewegen kaartobjecten tegenkomt.",
+				"lineWidth": "Pas de breedte van lijnobjecten aan in pixels. Dit vervangt de lijndikte die de maker van de kaart heeft ingesteld.",
+				"borderWidth": "Pas de randbreedte van objecten aan tot 1000 pixels. Brede randen kunnen de vulling en naburige objecten bedekken. Dit vervangt de randbreedte die de maker van de kaart heeft ingesteld.",
+				"fillOpacity": "Pas de dekking van gevulde gebieden aan: 0% is transparant en 100% is ondoorzichtig. Dit vervangt de dekking die de maker van de kaart heeft ingesteld."
+			},
 			"audioSettingsTitle": "Audio-instellingen",
 			"visualSettingsTitle": "Visuele Instellingen",
 			"soundVolumesLegend": "Geluidsvolumes",
@@ -557,6 +573,10 @@
 			"unboundSource": "{{name}}, niet in de audiokaart"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Legenda binnenkaart",
+			"outdoorTitle": "Legenda buitenkaart",
+			"geologyTitle": "Geologische legenda",
+			"styleTitle": "Legenda van de kaartstijl",
 			"showIllustrated": "Toon geïllustreerd",
 			"showPatterns": "Toon patronen",
 			"showColors": "Toon kleuren",
@@ -1402,7 +1422,8 @@
 		"targetMissing": "{{sheet}} koppelt aan een laag die niet in deze kaart staat, dus de kolommen worden niet toegevoegd.",
 		"urlSwitchFailed": "De link zet {{sheet}} aan of uit, maar de laag kon niet opnieuw worden geladen. De laag toont de opgeslagen instelling. Gebruik de schakelaar om het opnieuw te proberen.",
 		"sheetBlankKeys": "{{count}} rijen in {{sheet}} hebben een lege sleutel en zijn overgeslagen.",
-		"duplicateKeys": "{{count}} rijen in {{sheet}} herhalen een eerdere sleutel. Alleen de eerste rij van elke sleutel wordt gebruikt. Voorbeelden: {{examples}}. Behoud één rij per sleutel; filter zo nodig de waarnemingen."
+		"duplicateKeys": "{{count}} rijen in {{sheet}} herhalen een eerdere sleutel. Alleen de eerste rij van elke sleutel wordt gebruikt. Voorbeelden: {{examples}}. Behoud één rij per sleutel; filter zo nodig de waarnemingen.",
+		"datasourceMissing": "De gegevensbron '{{source}}' ontbreekt. De rest van de kaart is ongewijzigd."
 	},
 	"geoMapTag": {
 		"map": "Kaart",
@@ -1445,5 +1466,22 @@
 		"preparing": "Kaart voorbereiden…",
 		"ready": "Kaartexport gereed.",
 		"error": "De kaart kon niet worden geëxporteerd. Controleer of kaartafbeeldingen zijn geladen en pop-ups zijn toegestaan en probeer het opnieuw."
+	},
+	"touchControls": {
+		"menu": "Menu",
+		"typeCommand": "Opdracht typen",
+		"up": "Omhoog",
+		"left": "Links",
+		"right": "Rechts",
+		"down": "Omlaag",
+		"strafeLeft": "Zijstap naar links",
+		"strafeRight": "Zijstap naar rechts",
+		"minimize": "Audiokaartbediening minimaliseren"
+	},
+	"keyboardInputDialog": {
+		"close": "Sluiten",
+		"label": "Opdracht typen",
+		"invalidCommand": "Toets komt niet overeen met een geldige opdracht.",
+		"submit": "Verzenden"
 	}
 }

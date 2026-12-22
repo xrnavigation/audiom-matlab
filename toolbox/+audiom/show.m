@@ -11,13 +11,20 @@ function map = show(data, varargin)
 %   Audiom ruleset. The other named arguments are those of audiom.source; NameVariable
 %   and IdVariable are the ones to know.
 %
+%   audiom.show(..., HideTouchControls=true) leaves out the buttons that Audiom shows on
+%   a touch screen: arrows, Menu, Jump to GPS Location, Type Command.
+%
 %   map is an audiom.View:
 %     map.SelectedRow is the row you selected with V in Audiom.
 %     map.update(T) sends a changed table again.
 %     map.focus() goes back to Audiom.
+% The one argument that is for the view and not for its data.
+at = find(cellfun(@(each) any(strcmpi(each, 'HideTouchControls'), 'all'), varargin));
+forView = varargin([at at + 1]);
+varargin([at at + 1]) = [];
 figure = uifigure(Name="Audiom");
 try
-    map = audiom.View(figure);
+    map = audiom.View(figure, forView{:});
     map.update(data, varargin{:})
     map.focus()
 catch problem

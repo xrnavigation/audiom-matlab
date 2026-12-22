@@ -53,16 +53,18 @@ The keys work while the focus is on the audio map.
 | H | Help, with all the other keys, and a tutorial |
 | Tab, Shift+Tab | Go through the buttons of Audiom, and out of it to the next control of the window |
 
+On a touch screen, Audiom also shows buttons: arrows, Menu, Jump to GPS Location and Type Command. `audiom.show(T, HideTouchControls=true)` leaves them out.
+
 ## Sound
 
-A web page may play sound only after a key press or a click in it, and Audiom is a web page inside the MATLAB window. You can ask for the sounds from MATLAB, and they start with the next key you press in Audiom:
+A web page may play sound only after a key press or a click in it, and Audiom is a web page inside the MATLAB window. You can ask for the sounds from MATLAB:
 
 ```matlab
 map = audiom.show([47.6491 47.6495 47.6499], [-122.1436 -122.143 -122.1424]);
 reply = map.Runtime.resumeAudio(audiom.ResumeAudioRequest());
 ```
 
-Do not call `reply.wait()` before that key press: it waits for the key, and gives up after 60 seconds.
+If you have not pressed a key in Audiom yet, the sounds start with the next key you press there. `reply.wait()` says so with the error `audiom:activationRequired`.
 
 ## Tables and arrays
 
@@ -159,7 +161,7 @@ view.AvatarPosition
 view.focus()
 ```
 
-`view.select([])` selects nothing. `moveTo` says false when Audiom cannot go to that place. `audiom.View(layout, Locale="de")` sets the language.
+`view.select([])` selects nothing. `moveTo` says false when Audiom cannot go to that place. `audiom.View(layout, Locale="de")` sets the language, and `audiom.View(layout, HideTouchControls=true)` leaves out the buttons for a touch screen.
 
 A map in geographic axes can follow Audiom. A marker shows where you are, and a click on the axes takes you there:
 

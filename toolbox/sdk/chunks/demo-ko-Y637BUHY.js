@@ -1,0 +1,2 @@
+import"./chunk-OXBF2PUY.js";var p=[{type:"basic",input:"hello",prompt:"\uAE30\uBCF8 \uD504\uB86C\uD504\uD2B8",required:"hello"},{type:"delay",input:"delay",prompt:"\uC9C0\uC5F0 \uD504\uB86C\uD504\uD2B8",delay:10},{type:"location",input:"up",prompt:"\uC704\uCE58 \uD504\uB86C\uD504\uD2B8",targetLocation:"testLocation"},{type:"menu",input:"menuItem",prompt:"\uBA54\uB274 \uD504\uB86C\uD504\uD2B8",menuItem:"menuItem"}];export{p as default};
+//# sourceMappingURL=demo-ko-Y637BUHY.js.map

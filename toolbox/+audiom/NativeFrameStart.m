@@ -8,6 +8,7 @@ classdef NativeFrameStart < audiom.NativeFrame
     %     rulesBase: text; optional
     %     paintsStyles: true or false; optional
     %     hideWelcome: true or false; optional
+    %     hideTouchControls: true or false; optional
     properties (Constant)
         kind = "start"
     end
@@ -19,6 +20,7 @@ classdef NativeFrameStart < audiom.NativeFrame
         rulesBase = audiom.Absent()
         paintsStyles = audiom.Absent()
         hideWelcome = audiom.Absent()
+        hideTouchControls = audiom.Absent()
     end
     methods
         function obj = NativeFrameStart(options)
@@ -30,6 +32,7 @@ classdef NativeFrameStart < audiom.NativeFrame
                 options.rulesBase
                 options.paintsStyles
                 options.hideWelcome
+                options.hideTouchControls
             end
             obj = audiom.internal.fill(obj, options, {'id', 'sessionId'});
         end
@@ -43,7 +46,8 @@ classdef NativeFrameStart < audiom.NativeFrame
                 audiom.internal.Writer.optional('locale', obj.locale, @(x) audiom.internal.Writer.text(x, 'NativeFrameStart.locale')), ...
                 audiom.internal.Writer.optional('rulesBase', obj.rulesBase, @(x) audiom.internal.Writer.text(x, 'NativeFrameStart.rulesBase')), ...
                 audiom.internal.Writer.optional('paintsStyles', obj.paintsStyles, @(x) audiom.internal.Writer.boolean(x, 'NativeFrameStart.paintsStyles')), ...
-                audiom.internal.Writer.optional('hideWelcome', obj.hideWelcome, @(x) audiom.internal.Writer.boolean(x, 'NativeFrameStart.hideWelcome'))});
+                audiom.internal.Writer.optional('hideWelcome', obj.hideWelcome, @(x) audiom.internal.Writer.boolean(x, 'NativeFrameStart.hideWelcome')), ...
+                audiom.internal.Writer.optional('hideTouchControls', obj.hideTouchControls, @(x) audiom.internal.Writer.boolean(x, 'NativeFrameStart.hideTouchControls'))});
         end
     end
     methods (Static)
@@ -56,7 +60,8 @@ classdef NativeFrameStart < audiom.NativeFrame
                 locale=audiom.internal.Reader.optional(data, 'locale', @(x) audiom.internal.Reader.text(x, 'NativeFrameStart.locale'), false), ...
                 rulesBase=audiom.internal.Reader.optional(data, 'rulesBase', @(x) audiom.internal.Reader.text(x, 'NativeFrameStart.rulesBase'), false), ...
                 paintsStyles=audiom.internal.Reader.optional(data, 'paintsStyles', @(x) audiom.internal.Reader.boolean(x, 'NativeFrameStart.paintsStyles'), false), ...
-                hideWelcome=audiom.internal.Reader.optional(data, 'hideWelcome', @(x) audiom.internal.Reader.boolean(x, 'NativeFrameStart.hideWelcome'), false));
+                hideWelcome=audiom.internal.Reader.optional(data, 'hideWelcome', @(x) audiom.internal.Reader.boolean(x, 'NativeFrameStart.hideWelcome'), false), ...
+                hideTouchControls=audiom.internal.Reader.optional(data, 'hideTouchControls', @(x) audiom.internal.Reader.boolean(x, 'NativeFrameStart.hideTouchControls'), false));
         end
     end
 end

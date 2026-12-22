@@ -1,0 +1,2 @@
+import{a as n}from"./chunk-AU5IABP6.js";n();var c="theme",o="audiom-embed-theme";function d(t){let r=Array.isArray(t)?t[0]:t;return r==="dark"||r==="light"||r==="auto"?r:void 0}function s(t,r=o,i){if(t&&t!=="auto")return t;if(typeof window>"u")return"light";try{let e=t==="auto"?null:window.localStorage.getItem(r);if(e==="dark"||e==="light")return e}catch{}return i||(window.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light")}export{c as a,d as b,s as c};
+//# sourceMappingURL=chunk-D5EBJUFC.js.map

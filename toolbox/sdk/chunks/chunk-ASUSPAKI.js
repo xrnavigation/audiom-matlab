@@ -1,0 +1,2 @@
+import{b as h,h as M,i as n,j as i,l as v}from"./chunk-DAAI55GV.js";import{a as d}from"./chunk-AU5IABP6.js";d();function R(g,l,u,a){a===void 0&&(a={});var e=v(g),c=i(e[0]),t=i(e[1]),s=i(u),r=M(l,a.units),o=Math.asin(Math.sin(t)*Math.cos(r)+Math.cos(t)*Math.sin(r)*Math.cos(s)),f=c+Math.atan2(Math.sin(s)*Math.sin(r)*Math.cos(t),Math.cos(r)-Math.sin(t)*Math.sin(o)),m=n(f),p=n(o);return h([m,p],a.properties)}export{R as a};
+//# sourceMappingURL=chunk-ASUSPAKI.js.map

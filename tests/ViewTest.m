@@ -192,6 +192,18 @@ classdef ViewTest < matlab.unittest.TestCase
             testCase.verifyTrue(map.moveTo(47.6496, -122.1429))
         end
 
+        function theButtonsForATouchScreenCanBeLeftOut(testCase)
+            testCase.verifyEqual(testCase.startOf(testCase.show(stations())), {"en", false})
+            map = testCase.show([47.6491 47.6495], [-122.1436 -122.143], HideTouchControls=true, Name="Stations");
+            testCase.verifyEqual(testCase.startOf(map), {"en", true})
+            testCase.verifyEqual(map.Source.name, "Stations")
+            fig = uifigure(Name='App');
+            testCase.addTeardown(@delete, fig)
+            view = audiom.View(fig, Locale="de", HideTouchControls=true);
+            view.update(stations())
+            testCase.verifyEqual(testCase.startOf(view), {"de", true})
+        end
+
         function moveToSaysWhenItCannot(testCase)
             map = testCase.show(stations());
             testCase.verifyFalse(map.moveTo(10, 10))
@@ -251,6 +263,33 @@ classdef ViewTest < matlab.unittest.TestCase
             end
             function is = tell
                 is = done;
+            end
+        end
+
+        function told = startOf(testCase, map)
+            % What the view starts Audiom with, as another page in the same place hears it.
+            told = {};
+            own = map.Component.HTMLEventReceivedFcn;
+            map.Component.HTMLEventReceivedFcn = @receive;
+            function receive(component, event)
+                if strcmp(event.HTMLEventName, 'started')
+                    data = event.HTMLEventData;
+                    told = {string(data.locale), data.hideTouchControls};
+                else
+                    own(component, event)
+                end
+            end
+            folder = testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            page = fullfile(folder, 'matlab.html');
+            copyfile(fileparts(map.Component.HTMLSource), folder)
+            changeFile(testCase, page, '</head>', ['<script>{ const { setup } = window; window.setup = (component) => {' ...
+                'component.addEventListener("audiom", ({ Data }) => { const frame = JSON.parse(Data.json);' ...
+                'if (frame.kind === "start") component.sendEventToMATLAB("started", frame); });' ...
+                'setup(component); }; }</script></head>'])
+            map.Component.HTMLSource = page;
+            testCase.assertTrue(waitUntil(@heard, 180), 'the other page was not started')
+            function is = heard
+                is = ~isempty(told);
             end
         end
 

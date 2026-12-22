@@ -1,4 +1,8 @@
 {
+	"infoPopover": {
+		"about": "About {{label}}",
+		"help": "{{label}} help"
+	},
 	"lazyLayers": {
 		"loading": "Loading {{name}}.",
 		"loaded": "Loaded {{name}}.",
@@ -29,6 +33,7 @@
 		},
 		"filter": {
 			"activeFiltersLabel": "Active Filters",
+			"removeFilterLabel": "Remove filter: {{name}}",
 			"uncategorizedLabel": "uncategorized",
 			"searchLabel": "Search object types",
 			"searchPrompt": "Type to search for object types...",
@@ -489,6 +494,17 @@
 			"errorDisplayingValue": "Error displaying value"
 		},
 		"settings": {
+			"help": {
+				"speechMode": "Choose whether map messages are read by your screen reader or by the built-in text-to-speech voice.",
+				"volumeGlobal": "Adjust the overall map sound volume. Use the sound button to turn map sounds on or off.",
+				"volumeTTS": "Adjust the volume of built-in speech. This does not change your screen reader volume.",
+				"volumeUI": "Adjust sounds for interface actions, such as opening and closing menus.",
+				"volumeAmbient": "Adjust the background sounds associated with map features.",
+				"volumeEncounter": "Adjust the sounds played when you encounter map features while moving.",
+				"lineWidth": "Adjust the width of line features in pixels. This overrides the map author’s line width.",
+				"borderWidth": "Adjust feature border width in pixels, up to 1000. Wide borders can cover a feature’s fill and nearby features. This overrides the map author’s border width.",
+				"fillOpacity": "Adjust the opacity of filled areas: 0% is transparent and 100% is opaque. This overrides the map author’s fill opacity."
+			},
 			"audioSettingsTitle": "Audio Settings",
 			"visualSettingsTitle": "Visual Settings",
 			"soundVolumesLegend": "Sound Volumes",
@@ -557,6 +573,10 @@
 			"unboundSource": "{{name}}, not in the audio map"
 		},
 		"vectorStyle": {
+			"indoorTitle": "Indoor legend",
+			"outdoorTitle": "Outdoor legend",
+			"geologyTitle": "Geology legend",
+			"styleTitle": "Map style legend",
 			"showIllustrated": "Show Illustrated",
 			"showPatterns": "Show Patterns",
 			"showColors": "Show Colors",
@@ -1402,7 +1422,8 @@
 		"targetMissing": "{{sheet}} joins a layer that is not in this map, so its columns are not added.",
 		"urlSwitchFailed": "The link turns {{sheet}} on or off, but its layer could not be loaded again. The layer shows the saved setting. Use the switch to try again.",
 		"sheetBlankKeys": "{{count}} rows in {{sheet}} have a blank key and were skipped.",
-		"duplicateKeys": "{{count}} rows in {{sheet}} repeat a key that appears earlier. Only the first row of each key is used. Examples: {{examples}}. Keep one row per key; filter observations if needed."
+		"duplicateKeys": "{{count}} rows in {{sheet}} repeat a key that appears earlier. Only the first row of each key is used. Examples: {{examples}}. Keep one row per key; filter observations if needed.",
+		"datasourceMissing": "Data source '{{source}}' is missing. The rest of the map is unchanged."
 	},
 	"geoMapTag": {
 		"map": "Map",
@@ -1445,5 +1466,22 @@
 		"preparing": "Preparing map…",
 		"ready": "Map export ready.",
 		"error": "Could not export the map. Check that map images have loaded and pop-ups are allowed, then try again."
+	},
+	"touchControls": {
+		"menu": "Menu",
+		"typeCommand": "Type Command",
+		"up": "Up",
+		"left": "Left",
+		"right": "Right",
+		"down": "Down",
+		"strafeLeft": "Sidestep left",
+		"strafeRight": "Sidestep right",
+		"minimize": "Minimize audio map controls"
+	},
+	"keyboardInputDialog": {
+		"close": "Close",
+		"label": "Type a command",
+		"invalidCommand": "Key does not match a valid command.",
+		"submit": "Submit"
 	}
 }

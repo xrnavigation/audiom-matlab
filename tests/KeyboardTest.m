@@ -86,18 +86,9 @@ classdef KeyboardTest < matlab.unittest.TestCase
             [fig, ~, runtime] = testCase.open();
             figure(fig)
             testCase.assertEqual(runtime.focusRuntime(audiom.FocusRuntimeRequest(target="map")).wait().status, "focused")
-            % Without a key press, a web view may keep this waiting for one.
             early = runtime.resumeAudio(audiom.ResumeAudioRequest());
-            runtime.describePoint(audiom.DescribePointRequest(position=[-122.143 47.6495])).wait();
-            fprintf('SPEECH before a key press: %d utterances, sound asked for, answered: %d\n', ...
-                numel(testCase.Speech), early.Done)
+            testCase.verifyError(@() early.wait(), 'audiom:activationRequired')
             pressKey("up")
-            try
-                early.wait();
-                fprintf('SPEECH the early call turned the sound on\n')
-            catch problem
-                fprintf('SPEECH the early call: %s, %s\n', problem.identifier, problem.message)
-            end
             testCase.verifyEqual(runtime.resumeAudio(audiom.ResumeAudioRequest()).wait().status, "applied")
             pressKey("up")
             testCase.assertTrue(waitUntil(@() testCase.heard("given"), 30), 'Audiom gives the voice nothing to say')
