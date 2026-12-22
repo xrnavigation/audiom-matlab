@@ -1,9 +1,5 @@
 classdef ViewTest < matlab.unittest.TestCase
     % ViewTest  audiom.show and audiom.View with a real uihtml. Needs a display.
-    properties (Access = protected)
-        % Whether the test itself makes MATLAB replace the page.
-        ReplacesPage = false
-    end
     methods (Test)
         function showOpensAudiomWithTheData(testCase)
             map = testCase.show(stations(), NameVariable="Station");
@@ -129,7 +125,6 @@ classdef ViewTest < matlab.unittest.TestCase
         end
 
         function aCallThatRunsWhenThePageIsReplacedIsAnswered(testCase)
-            testCase.ReplacesPage = true;
             map = testCase.show(stations(), NameVariable="Station", IdVariable="Station");
             isRestored = testCase.takeThePageAway(map);
             % No page is there to answer them.
@@ -150,7 +145,6 @@ classdef ViewTest < matlab.unittest.TestCase
         end
 
         function aPageThatLoadsAgainGetsEverythingBack(testCase)
-            testCase.ReplacesPage = true;
             map = testCase.show(stations(), NameVariable="Station", IdVariable="Station");
             testCase.assertTrue(map.moveTo(47.6496, -122.1429))
             testCase.assertTrue(waitUntil(@() abs(map.AvatarPosition(1) - 47.6496) < 1e-6, 60))
@@ -163,6 +157,35 @@ classdef ViewTest < matlab.unittest.TestCase
             testCase.verifyEqual(map.SelectedRow, 1)
             map.update(stations())
             testCase.verifyEqual(map.SelectedRow, 1)
+        end
+
+        function matlabReplacesAPageWithAnError(testCase)
+            map = testCase.show(stations(), NameVariable="Station");
+            restore = map.Runtime.RestoreFcn;
+            pages = 0;
+            map.Runtime.RestoreFcn = @again;
+            function again
+                restore()
+                pages = pages + 1;
+            end
+            % The same page, with an error to order.
+            folder = testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            page = fullfile(folder, 'matlab.html');
+            copyfile(fileparts(map.Component.HTMLSource), folder)
+            changeFile(testCase, page, '</head>', ['<script>{ const { setup } = window; window.setup = (component) => {' ...
+                'component.addEventListener("breakPage", () => setTimeout(() => { throw new Error("broken"); }, 0));' ...
+                'setup(component); }; }</script></head>'])
+            map.Component.HTMLSource = page;
+            testCase.assertTrue(waitUntil(@() pages == 1, 180), 'the page with the error did not come')
+            sendEventToHTMLSource(map.Component, 'breakPage', '')
+            % Audiom has to answer all the while.
+            replaced = waitUntil(@asked, 60);
+            function was = asked
+                testCase.assertEqual(testCase.namesAt(map, 47.6495, -122.143), "Middle")
+                was = pages > 1;
+            end
+            testCase.verifyTrue(replaced, 'an error of the page is not what makes MATLAB replace it')
+            testCase.verifyTrue(map.moveTo(47.6496, -122.1429))
         end
 
         function moveToSaysWhenItCannot(testCase)

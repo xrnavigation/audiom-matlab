@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Says which window has the focus, and what each window asks of the window manager.
-echo "window manager: $(pgrep -a openbox || echo none)"
-focused=$(xdotool getwindowfocus)
-echo "focus: window $focused \"$(xdotool getwindowname "$focused")\""
-xwininfo -root -tree | grep '"\|0x' | head -40
+echo "window manager: $(pgrep -a 'openbox|metacity|mutter|xfwm4' || echo none)"
+# Without -f xdotool names the window of the figure for one inside it.
+printf 'focus: 0x%x, which is in %s\n' "$(xdotool getwindowfocus -f)" "$(xdotool getwindowfocus getwindowname)"
+xwininfo -root -tree | grep 0x | grep -v ' 1x1+' | head -40
 xprop -root _NET_ACTIVE_WINDOW _NET_CLIENT_LIST_STACKING
 for window in $(xprop -root _NET_CLIENT_LIST | grep -o '0x[0-9a-f]*'); do
   echo "window $((window)) ($window)"

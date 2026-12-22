@@ -21,15 +21,6 @@ classdef KeyboardTest < matlab.unittest.TestCase
             windowFacts('after audiom.show')
             pressKey("v")
             selected = waitUntil(@() isequal(map.SelectedRow, 2), 30);
-            if ~selected && isunix
-                % Tells what the window needs before keys arrive in Audiom. The test has failed all the same.
-                for change = ["away and back" "click"]
-                    windowChange(change)
-                    pressKey("v")
-                    fprintf('WINDOWS after "%s", V selects the row: %d\n', change, ...
-                        waitUntil(@() isequal(map.SelectedRow, 2), 30))
-                end
-            end
             testCase.verifyTrue(selected, 'V did not select the row')
             testCase.verifyEqual(chosen, 2)
             pressKey("up")

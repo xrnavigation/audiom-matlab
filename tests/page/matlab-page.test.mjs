@@ -348,6 +348,52 @@ test('Tab goes from the figure into Audiom and out again', { timeout: 120_000 },
 	assert.deepEqual(errors, []);
 });
 
+test('the keys that the README names', { timeout: 120_000 }, async (t) => {
+	const { page, errors, matlab } = await open(t);
+	await page.addInitScript(() => {
+		window.given = [];
+		SpeechSynthesis.prototype.speak = ({ text }) => window.given.push(text);
+	});
+	await page.goto(`${sdkUrl}matlab.html`);
+	await matlab.setup();
+	await drive(matlab);
+	// One feature alone, so that V has nothing to ask.
+	const { source } = await import(new URL('../../toolbox/sdk/demo-park.js', import.meta.url));
+	const records = source.records.slice(0, 1);
+	await matlab.call('replaceSources', {
+		snapshot: { sources: [{ ...source, records, recordCount: 1 }] },
+		stateRevision: 2,
+	});
+	await matlab.call('focusRuntime', { target: 'map' });
+	const spoken = () => page.evaluate(() => window.given.filter((text) => text.trim()).length);
+	/** Presses an arrow key and waits until the avatar has moved. */
+	const step = async (key) => {
+		await page.keyboard.press(key);
+		await matlab.event('onAvatarChanged');
+	};
+	await step('ArrowUp');
+	assert.equal(await spoken(), 0, 'Audiom speaks before its sounds are on');
+
+	const name = () => page.evaluate(() => document.activeElement.innerText.trim());
+	for (let presses = 0; presses < 20 && (await name()) !== 'Enable sounds and skip to map'; presses++)
+		await page.keyboard.press('Shift+Tab');
+	assert.equal(await name(), 'Enable sounds and skip to map');
+	await page.keyboard.press('Enter');
+	await page.waitForFunction(() => document.activeElement.innerText.trim() === 'Audio map is on');
+	await step('ArrowDown');
+	await page.waitForFunction(() => window.given.some((text) => text.trim()));
+
+	await page.keyboard.press('\\');
+	await page.waitForFunction(() =>
+		[...document.querySelectorAll('[aria-live]')].some((each) =>
+			each.innerText.includes('Using your screen reader'),
+		),
+	);
+	await page.keyboard.press('v');
+	assert.deepEqual((await matlab.event('requestSelection')).keys, [records[0].key]);
+	assert.deepEqual(errors, []);
+});
+
 test('setup after the module has run', { timeout: 120_000 }, async (t) => {
 	const { page, errors, matlab } = await open(t);
 	await page.goto(`${sdkUrl}matlab.html`);
