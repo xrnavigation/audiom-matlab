@@ -1,5 +1,8 @@
 classdef RoundTripTest < matlab.unittest.TestCase
     % RoundTripTest  The generated client against matlab.html in a real uihtml.
+    properties (Access = private)
+        Problems = {}
+    end
     methods (Test)
         function aStepUpInTheDemoParkMovesTheAvatarNorth(testCase)
             fig = uifigure(Name='Audiom');
@@ -8,9 +11,8 @@ classdef RoundTripTest < matlab.unittest.TestCase
             host = RecordingHost();
             runtime = audiom.Runtime( ...
                 @(json) sendEventToHTMLSource(component, 'audiom', json), host);
-            component.HTMLEventReceivedFcn = @(~, event) runtime.receive(event.HTMLEventData);
-            root = fileparts(fileparts(mfilename('fullpath')));
-            component.HTMLSource = fullfile(root, 'toolbox', 'sdk', 'matlab.html');
+            component.HTMLEventReceivedFcn = @(~, event) testCase.receive(runtime, event);
+            component.HTMLSource = probedPage(testCase);
 
             runtime.start(locale="en").wait(180);
             hello = runtime.hello(audiom.HelloRequest( ...
@@ -32,17 +34,24 @@ classdef RoundTripTest < matlab.unittest.TestCase
             moved = runtime.moveAvatar(audiom.MoveAvatarRequest( ...
                 move=audiom.MoveAvatarRequestMoveStep(direction="up"))).wait();
             testCase.verifyEqual(moved.status, "moved")
-            started = tic;
-            while isempty(host.Avatars) && toc(started) < 60
-                drawnow
-                pause(0.01)
-            end
-            testCase.assertNotEmpty(host.Avatars, 'onAvatarChanged never came')
+            testCase.assertTrue(waitUntil(@() ~isempty(host.Avatars), 60), 'onAvatarChanged never came')
             testCase.verifyGreaterThan(host.Avatars{end}.position(2), opened(2))
             for i = 1:numel(host.Errors)
                 fprintf('Audiom reported %s: %s\n', host.Errors{i}.code, host.Errors{i}.message)
             end
             testCase.verifyEmpty(host.Errors)
+            % Every file the page asked for arrived.
+            testCase.verifyEmpty(testCase.Problems, sprintf('%s; ', testCase.Problems{:}))
+        end
+    end
+    methods (Access = private)
+        function receive(testCase, runtime, event)
+            switch event.HTMLEventName
+                case 'audiom'
+                    runtime.receive(event.HTMLEventData)
+                case 'probeProblem'
+                    testCase.Problems{end + 1} = event.HTMLEventData;
+            end
         end
     end
 end

@@ -1,0 +1,83 @@
+classdef KeyboardTest < matlab.unittest.TestCase
+    % KeyboardTest  Real key presses, sent to the window that has the focus.
+    %   Needs a display; on Linux also a window manager and xdotool.
+    properties (Access = private)
+        % Where the focus went, as probe.js tells it.
+        Focus = {}
+    end
+    methods (Test)
+        function showPutsTheFocusInAudiom(testCase)
+            map = audiom.show(stations(), NameVariable="Station");
+            testCase.addTeardown(@() delete(ancestor(map.Component, 'figure')))
+            chosen = [];
+            map.SelectionFcn = @remember;
+            function remember(~, rows)
+                chosen = rows;
+            end
+            opened = map.AvatarPosition;
+
+            pressKey("v")
+            testCase.verifyTrue(waitUntil(@() isequal(map.SelectedRow, 2), 30), 'V did not select the row')
+            testCase.verifyEqual(chosen, 2)
+            pressKey("up")
+            testCase.verifyTrue(waitUntil(@() map.AvatarPosition(1) > opened(1), 30), ...
+                'the arrow key did not move the avatar')
+        end
+
+        function tabGoesIntoAudiomAndOut(testCase)
+            fig = uifigure(Name='Audiom keyboard test');
+            testCase.addTeardown(@delete, fig)
+            grid = uigridlayout(fig, [3 1], RowHeight={30, '1x', 30});
+            before = uieditfield(grid, Value='Before');
+            component = uihtml(grid);
+            uieditfield(grid, Value='After');
+            runtime = audiom.Runtime( ...
+                @(json) sendEventToHTMLSource(component, 'audiom', json), RecordingHost());
+            component.HTMLEventReceivedFcn = @receive;
+            function receive(~, event)
+                if strcmp(event.HTMLEventName, 'audiom')
+                    runtime.receive(event.HTMLEventData)
+                elseif strcmp(event.HTMLEventName, 'probeFocus')
+                    testCase.Focus{end + 1} = jsondecode(event.HTMLEventData);
+                end
+            end
+            component.HTMLSource = probedPage(testCase);
+            runtime.start().wait(180);
+            runtime.replaceSources(audiom.ReplaceSourcesRequest(stateRevision=1, ...
+                snapshot=audiom.SourceSnapshot(sources=audiom.source(stations())))).wait(180);
+
+            figure(fig)
+            focus(before)
+            testCase.assertTrue(waitUntil(@() testCase.isAt("Before"), 30), 'the first field has no focus')
+            testCase.pressUntil("tab", "After")
+            testCase.pressUntil("shiftTab", "Before")
+        end
+    end
+    methods (Access = private)
+        function at = isAt(testCase, value)
+            at = ~isempty(testCase.Focus) && isequal(string(testCase.Focus{end}.value), value);
+        end
+
+        function pressUntil(testCase, key, value)
+            % Presses a key until the focus is in the field with this value.
+            testCase.Focus = {};
+            for press = 1:100
+                count = numel(testCase.Focus);
+                pressKey(key)
+                moved = waitUntil(@() numel(testCase.Focus) > count, 20);
+                if ~moved || testCase.isAt(value)
+                    break
+                end
+            end
+            inside = 0;
+            for i = 1:numel(testCase.Focus)
+                place = testCase.Focus{i};
+                inside = inside + place.inside;
+                fprintf('%s %d: inside Audiom %d, %s "%s" value "%s"\n', key, i, place.inside, ...
+                    place.element, string(place.label), string(place.value))
+            end
+            testCase.verifyTrue(testCase.isAt(value), sprintf('%s did not reach %s', key, value))
+            testCase.verifyGreaterThan(inside, 0, sprintf('%s passed Audiom by', key))
+        end
+    end
+end

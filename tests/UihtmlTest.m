@@ -10,18 +10,20 @@ classdef UihtmlTest < matlab.unittest.TestCase
         PageReady = false
         ModuleReady = false
         ProbeDone = false
+        Frames = {}
+        Resized = 0
     end
     methods (Test)
         function theWebViewRunsAudiom(testCase)
             fprintf('UIHTML MATLAB %s on %s\n', version, computer)
-            page = testCase.pageWithProbe();
+            page = probedPage(testCase);
             fig = uifigure(Name='Audiom probe');
             testCase.addTeardown(@delete, fig)
             component = uihtml(fig, Position=[0 0 fig.Position(3:4)]);
             component.HTMLEventReceivedFcn = @(~, event) testCase.receive(event);
             component.HTMLSource = page;
 
-            testCase.waitUntil(@() testCase.PageReady, 180);
+            waitUntil(@() testCase.PageReady, 180);
             testCase.say('setup ran', testCase.PageReady, '')
             testCase.assertTrue(testCase.PageReady, 'uihtml never called setup')
 
@@ -36,20 +38,40 @@ classdef UihtmlTest < matlab.unittest.TestCase
             end
             sendEventToHTMLSource(component, 'probeFiles', testCase.fileList(fileparts(page)))
 
-            testCase.waitUntil(@() testCase.ProbeDone, 600);
+            waitUntil(@() testCase.ProbeDone, 600);
             testCase.say('the probe finished', testCase.ProbeDone, '')
-            testCase.waitUntil(@() testCase.ModuleReady, 60);
+            waitUntil(@() testCase.ModuleReady, 60);
             testCase.say('the module script ran, and Audiom sent ready', testCase.ModuleReady, '')
             testCase.say('events to MATLAB keep their order', isequal(testCase.Numbers, 0:count - 1), ...
                 sprintf('%d of %d arrived', numel(testCase.Numbers), count))
-            testCase.waitUntil(@() numel(testCase.Echoes) >= numel(texts), 60);
+            waitUntil(@() numel(testCase.Echoes) >= numel(texts), 60);
             for i = 1:numel(texts)
                 testCase.sayEcho(texts, i)
+            end
+            testCase.checkFrame(component, 'once Audiom is ready')
+            % What gives MATLAB a reason to set the frame's attributes again.
+            count = testCase.Resized;
+            fig.Position(3:4) = fig.Position(3:4) + 60;
+            component.Position(3:4) = fig.Position(3:4);
+            testCase.say('the page got its new size', waitUntil(@() testCase.Resized > count, 60), '')
+            testCase.checkFrame(component, 'after the figure changed its size')
+            figure(fig)
+            field = uieditfield(fig);
+            focus(field)
+            testCase.checkFrame(component, 'after another control had the focus')
+            if ispc
+                try
+                    voices = actxserver('SAPI.SpVoice').GetVoices('', '');
+                    fprintf('UIHTML     speech: Windows itself has %d voices\n', voices.Count)
+                catch problem
+                    fprintf('UIHTML     speech: no answer from Windows: %s\n', problem.message)
+                end
             end
             for i = 1:numel(testCase.Problems)
                 fprintf('UIHTML page problem: %s\n', testCase.Problems{i})
             end
 
+            testCase.verifyEmpty(testCase.Problems, 'the page has problems')
             failed = {};
             for i = 1:numel(testCase.Checks)
                 if ~testCase.Checks{i}.ok
@@ -60,20 +82,6 @@ classdef UihtmlTest < matlab.unittest.TestCase
         end
     end
     methods (Access = private)
-        function page = pageWithProbe(testCase)
-            % uihtml reads only files beside the page and below it.
-            tests = fileparts(mfilename('fullpath'));
-            temporary = testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
-            folder = fullfile(temporary.Folder, 'sdk');
-            copyfile(fullfile(fileparts(tests), 'toolbox', 'sdk'), folder)
-            page = fullfile(folder, 'matlab.html');
-            html = fileread(page);
-            probe = ['<script>' fileread(fullfile(tests, 'probe.js')) '</script></head>'];
-            withProbe = strrep(html, '</head>', probe);
-            testCase.assertNotEqual(withProbe, html)
-            writelines(withProbe, page)
-        end
-
         function json = fileList(testCase, folder)
             % As dir names it, which on Windows can be longer than the path it is given.
             top = dir(folder);
@@ -89,6 +97,17 @@ classdef UihtmlTest < matlab.unittest.TestCase
                 list{i} = struct('path', path, 'size', files(i).bytes);
             end
             json = jsonencode(struct('files', {list}, 'names', {testCase.giveNames(folder)}));
+        end
+
+        function checkFrame(testCase, component, when)
+            count = numel(testCase.Frames);
+            drawnow
+            sendEventToHTMLSource(component, 'probeFrame', '')
+            waitUntil(@() numel(testCase.Frames) > count, 60);
+            testCase.assertGreaterThan(numel(testCase.Frames), count, 'the page does not answer')
+            frame = testCase.Frames{end};
+            good = isequal(frame.title, 'Audiom') && ~isequal(frame.tabindex, '-1');
+            testCase.say(['Tab can reach the frame ' when], good, jsonencode(frame))
         end
 
         function names = giveNames(~, folder)
@@ -124,6 +143,10 @@ classdef UihtmlTest < matlab.unittest.TestCase
                     testCase.Echoes{end + 1} = event.HTMLEventData;
                 case 'probeReady'
                     testCase.PageReady = true;
+                case 'probeFrame'
+                    testCase.Frames{end + 1} = jsondecode(event.HTMLEventData);
+                case 'probeResized'
+                    testCase.Resized = testCase.Resized + 1;
                 case 'probeDone'
                     testCase.ProbeDone = true;
                 case 'audiom'
@@ -149,15 +172,6 @@ classdef UihtmlTest < matlab.unittest.TestCase
             same = (ischar(echo) || isstring(echo)) && strcmp(echo, texts{i});
             testCase.say(check, same, sprintf('sent %d characters, got a %s of %d', ...
                 numel(texts{i}), class(echo), numel(echo)))
-        end
-
-        function waitUntil(~, condition, seconds)
-            started = tic;
-            while ~condition() && toc(started) < seconds
-                % Runs the callbacks that bring the events.
-                drawnow
-                pause(0.01)
-            end
         end
     end
 end

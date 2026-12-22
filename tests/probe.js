@@ -21,6 +21,81 @@
 	addEventListener('error', problem('error'));
 	addEventListener('unhandledrejection', problem('unhandled rejection'));
 	addEventListener('securitypolicyviolation', problem('content security policy'));
+	// A file that does not arrive: of an element, and of fetch.
+	addEventListener(
+		'error',
+		({ target }) => {
+			if (target !== window) problem('did not load')({ message: target.src ?? target.href });
+		},
+		true,
+	);
+	const { fetch } = window;
+	window.fetch = async (...given) => {
+		const address = String(given[0]?.url ?? given[0]);
+		try {
+			const response = await fetch(...given);
+			if (!response.ok) problem(`status ${response.status}`)({ message: address });
+			return response;
+		} catch (error) {
+			if (error.name !== 'AbortError') problem('did not load')({ message: address });
+			throw error;
+		}
+	};
+
+	const note = (text) => component?.sendEventToMATLAB('probeNote', text);
+	/** What holds the page in the figure, from the frame outwards. */
+	const holders = () => {
+		const tags = [];
+		for (let each = window.frameElement; each; each = each.parentElement)
+			tags.push(each.cloneNode(false).outerHTML.replace(/ style="[^"]*"/, ''));
+		return tags;
+	};
+	const frameNow = () =>
+		JSON.stringify({
+			title: window.frameElement?.getAttribute('title') ?? null,
+			tabindex: window.frameElement?.getAttribute('tabindex') ?? null,
+		});
+	if (window.frameElement) {
+		new MutationObserver((changes) => {
+			for (const { attributeName, oldValue } of changes)
+				note(`something changed the frame's ${attributeName}, which was ${oldValue}`);
+		}).observe(window.frameElement, {
+			attributeFilter: ['tabindex', 'title'],
+			attributeOldValue: true,
+		});
+		// Where the focus is, in the figure and in Audiom.
+		const say = ({ target }) => {
+			const inside = target.ownerDocument === document;
+			component?.sendEventToMATLAB(
+				'probeFocus',
+				JSON.stringify({
+					inside,
+					element: target.tagName,
+					value: String(target.value ?? ''),
+					label: target.getAttribute('aria-label') ?? target.id,
+				}),
+			);
+		};
+		document.addEventListener('focusin', say);
+		window.parent.document.addEventListener('focusin', say);
+	}
+	addEventListener('resize', () => component?.sendEventToMATLAB('probeResized', ''));
+
+	// Chromium fills the list of voices after the first request for it.
+	let voicesChanged = 0;
+	const voices = () => window.speechSynthesis?.getVoices().length ?? null;
+	window.speechSynthesis?.addEventListener('voiceschanged', () => voicesChanged++);
+	const atOnce = voices();
+	function speak() {
+		note(
+			`speech: ${atOnce} voices at once, ${voices()} now, voiceschanged ${voicesChanged} times`,
+		);
+		if (!window.speechSynthesis) return;
+		const words = new SpeechSynthesisUtterance('Audiom');
+		for (const type of ['start', 'end', 'error'])
+			words.addEventListener(type, (event) => note(`speech: ${type} ${event.error ?? ''}`));
+		window.speechSynthesis.speak(words);
+	}
 
 	function frame() {
 		if (window.top === window) return 'the page is the top window';
@@ -40,7 +115,6 @@
 			browser: navigator.userAgent,
 			frame: frame(),
 			focus: document.hasFocus(),
-			voices: window.speechSynthesis?.getVoices().length ?? 'no speech synthesis',
 		}),
 	});
 
@@ -59,7 +133,7 @@
 			} catch (error) {
 				said = `${said}, ${error}`;
 			}
-			component.sendEventToMATLAB('probeNote', `the same mp3 bytes as ${name}: ${said}`);
+			note(`the same mp3 bytes as ${name}: ${said}`);
 		}
 	}
 
@@ -101,7 +175,7 @@
 			if (['json', 'mp3'].includes(extension))
 				report(`decode ${extension}`, decoded === all, `${decoded} of ${all} files decoded${said}`);
 		}
-		component.sendEventToMATLAB('probeNote', `${seconds.toFixed(1)} seconds of sound decoded`);
+		note(`${seconds.toFixed(1)} seconds of sound decoded`);
 	}
 
 	const loads = (element, event, address) =>
@@ -148,6 +222,8 @@
 			readFiles(files),
 			tryNames(names),
 		]);
+		for (const tag of holders()) note(`holds the page: ${tag}`);
+		speak();
 		component.sendEventToMATLAB('probeDone', '');
 	}
 
@@ -165,6 +241,9 @@
 		});
 		component.addEventListener('probeEcho', (event) =>
 			component.sendEventToMATLAB('probeEcho', event.Data),
+		);
+		component.addEventListener('probeFrame', () =>
+			component.sendEventToMATLAB('probeFrame', frameNow()),
 		);
 		component.addEventListener('probeFiles', (event) => run(JSON.parse(event.Data)));
 		setup(htmlComponent);

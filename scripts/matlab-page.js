@@ -15,11 +15,18 @@
 		waiting.splice(0).forEach(send);
 	};
 
-	// MATLAB calls the frame "HTML Control Area", and keeps Tab out of it.
+	// MATLAB calls the frame "HTML Control Area", and keeps Tab out of it with a tabindex
+	// that it sets again after the page has loaded.
 	const frame = window.frameElement;
 	if (frame) {
-		frame.title = 'Audiom';
-		frame.removeAttribute('tabindex');
+		const open = () => {
+			if (frame.title !== 'Audiom') frame.title = 'Audiom';
+			if (frame.getAttribute('tabindex') === '-1') frame.removeAttribute('tabindex');
+		};
+		open();
+		new MutationObserver(open).observe(frame, {
+			attributeFilter: ['title', 'tabindex'],
+		});
 	}
 
 	// uihtml answers 404 for mp3 and webp files, but serves png files. npm run generate

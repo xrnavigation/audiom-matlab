@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 permissions:
@@ -28,38 +29,42 @@ jobs:
       - run: npm test
 
   matlab:
-    name: MATLAB ${{ matrix.release }} on ${{ matrix.os }}
+    name: MATLAB ${{ matrix.release }} on ${{ matrix.os }}${{ !matrix.products && ' without Mapping Toolbox' || '' }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
           # The newest Ubuntu that MathWorks lists dependencies of R2023b for.
-          - { release: R2023b, os: ubuntu-24.04 }
+          - { release: R2023b, os: ubuntu-24.04, products: Mapping_Toolbox }
           - { release: R2023b, os: windows-latest }
-          - { release: latest, os: ubuntu-latest }
-          - { release: latest, os: windows-latest }
+          - { release: latest, os: ubuntu-latest, products: Mapping_Toolbox }
+          - { release: latest, os: windows-latest, products: Mapping_Toolbox }
     steps:
       - uses: actions/checkout@v4
 
       - name: Start a display
         if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb
-          Xvfb :99 -screen 0 1280x1024x24 &
-          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+        run: bash scripts/display.sh
 
       - uses: matlab-actions/setup-matlab@v3
         with:
           release: ${{ matrix.release }}
+          products: ${{ matrix.products }}
 
       - name: Tests without a window
         timeout-minutes: 15
         uses: matlab-actions/run-command@v3
         with:
-          command: addpath("toolbox", "tests"); assertSuccess(runtests(["JsonTest", "RuntimeTest", "ContractExamplesTest"]))
+          command: addpath("toolbox", "tests"); assertSuccess(runtests(["JsonTest", "RuntimeTest", "ContractExamplesTest", "SourceTest"]))
+
+      - name: Geospatial tables and struct arrays
+        if: ${{ !cancelled() && matrix.products }}
+        timeout-minutes: 15
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("MappingToolboxTest"))
 
       - name: What uihtml does with the SDK files
         if: ${{ !cancelled() }}
@@ -74,3 +79,95 @@ jobs:
         uses: matlab-actions/run-command@v3
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("RoundTripTest"))
+
+      - name: audiom.show and audiom.View
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("ViewTest"))
+
+      - name: Real key presses
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
+
+  package:
+    name: Build Audiom.mltbx
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # The oldest release the toolbox supports must be able to install it.
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2023b
+
+      - name: Choose the version
+        id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version="${GITHUB_REF_NAME#v}"; else version=0.0.1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("scripts"); packageToolbox("${{ steps.version.outputs.version }}")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Audiom.mltbx
+          path: Audiom.mltbx
+          if-no-files-found: error
+
+  install:
+    name: Install Audiom.mltbx in MATLAB ${{ matrix.release }} on ${{ matrix.os }}
+    needs: package
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { release: R2023b, os: ubuntu-24.04 }
+          - { release: R2023b, os: windows-latest }
+          - { release: latest, os: ubuntu-latest }
+          - { release: latest, os: windows-latest }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Audiom.mltbx
+
+      - name: Start a display
+        if: runner.os == 'Linux'
+        run: bash scripts/display.sh
+
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: ${{ matrix.release }}
+
+      - name: Install it and run audiom.show from it
+        timeout-minutes: 15
+        uses: matlab-actions/run-command@v3
+        with:
+          command: disp(matlab.addons.install(fullfile(pwd, "Audiom.mltbx"))); addpath("tests"); assertSuccess(runtests("InstalledTest"))
+
+  release:
+    name: GitHub release
+    if: github.ref_type == 'tag'
+    needs: [page, matlab, package, install]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Audiom.mltbx
+
+      - run: gh release create "$GITHUB_REF_NAME" Audiom.mltbx --repo "$GITHUB_REPOSITORY" --verify-tag --title "Audiom for MATLAB ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ github.token }}

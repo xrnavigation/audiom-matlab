@@ -31,7 +31,14 @@ before(async () => {
 			response.setHeader('content-type', 'text/html');
 			response.end(`<button id="before">Before</button>
 				<iframe title="HTML Control Area" tabindex="-1" src="matlab.html" width="560" height="420"></iframe>
-				<button id="after">After</button>`);
+				<button id="after">After</button>
+				<script>
+					// MATLAB sets it again after the page has loaded, and whenever it lays out the figure.
+					const frame = document.querySelector('iframe');
+					const close = () => frame.setAttribute('tabindex', '-1');
+					frame.addEventListener('load', close);
+					addEventListener('resize', close);
+				</script>`);
 			return;
 		}
 		try {
@@ -281,7 +288,11 @@ test('Tab goes from the figure into Audiom and out again', { timeout: 120_000 },
 	const matlab = new Matlab(frame);
 	await matlab.setup();
 	await drive(matlab);
-	assert.equal(await page.locator('iframe').getAttribute('title'), 'Audiom');
+	const [title, tabindex] = await page
+		.locator('iframe')
+		.evaluate((each) => [each.title, each.getAttribute('tabindex')]);
+	assert.equal(title, 'Audiom');
+	assert.equal(tabindex, null);
 	/** Presses a key until the focus is on an element of the figure, and counts how often it was in Audiom. */
 	const tabTo = async (key, id) => {
 		let inside = 0;
@@ -298,6 +309,9 @@ test('Tab goes from the figure into Audiom and out again', { timeout: 120_000 },
 	};
 	await page.locator('#before').focus();
 	assert.ok((await tabTo('Tab', 'after')) > 0, 'Tab passed Audiom by');
+	const resized = page.evaluate(() => new Promise((done) => addEventListener('resize', done)).then(() => {}));
+	await page.setViewportSize({ width: 900, height: 700 });
+	await resized;
 	assert.ok((await tabTo('Shift+Tab', 'before')) > 0, 'Shift+Tab passed Audiom by');
 	assert.deepEqual(errors, []);
 });
