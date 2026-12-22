@@ -272,14 +272,18 @@
 		);
 		// Clears the focus as the browser around the page can: with the blur() of another
 		// page, as matlab.html watches its own.
-		component.addEventListener('probeClearFocus', () => {
+		component.addEventListener('probeClearFocus', function clear() {
+			// The web view may have taken it itself just now: then once it is back.
+			if (document.activeElement === document.body) {
+				document.addEventListener('focusin', clear, { once: true });
+				return;
+			}
 			const other = document.body.appendChild(document.createElement('iframe'));
 			const { blur } = other.contentWindow.HTMLElement.prototype;
 			other.remove();
-			// matlab.html gives the focus back once until the next key or press. This is one, in
-			// case the web view has just taken the focus itself.
-			for (const type of ['mousedown', 'mouseup']) dispatchEvent(new MouseEvent(type));
 			blur.call(document.activeElement);
+			// matlab.html gives it back in a later task, so this comes first.
+			component.sendEventToMATLAB('probeCleared', '');
 		});
 		component.addEventListener('probeFiles', (event) => run(JSON.parse(event.Data)));
 		setup(htmlComponent);

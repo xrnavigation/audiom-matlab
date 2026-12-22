@@ -4,6 +4,8 @@ classdef KeyboardTest < matlab.unittest.TestCase
     properties (Access = private)
         % Where the focus went, as probe.js tells it.
         Focus = {}
+        % Whether probe.js has taken the focus.
+        Cleared = false
         % What became of Audiom's words, as probe.js tells it.
         Speech = {}
     end
@@ -57,9 +59,9 @@ classdef KeyboardTest < matlab.unittest.TestCase
             testCase.assertEqual(runtime.focusRuntime(audiom.FocusRuntimeRequest(target="map")).wait().status, "focused")
             pressKey("up")
             testCase.assertTrue(waitUntil(@() ~isempty(host.Avatars), 30), 'the arrow key did not move the avatar')
-            testCase.Focus = {};
+            testCase.Cleared = false;
             sendEventToHTMLSource(findall(fig, 'Type', 'uihtml'), 'probeClearFocus', '')
-            testCase.assertTrue(waitUntil(@() ~isempty(testCase.Focus), 30), 'the focus did not come back')
+            testCase.assertTrue(waitUntil(@() testCase.Cleared && ~isempty(testCase.Focus), 30), 'the focus did not come back')
             testCase.verifyTrue(logical(testCase.Focus{end}.inside))
             count = numel(host.Avatars);
             pressKey("up")
@@ -128,6 +130,10 @@ classdef KeyboardTest < matlab.unittest.TestCase
                     channel.receive(event, runtime)
                 elseif strcmp(event.HTMLEventName, 'probeFocus')
                     testCase.Focus{end + 1} = jsondecode(event.HTMLEventData);
+                elseif strcmp(event.HTMLEventName, 'probeCleared')
+                    % What comes now is later than the loss.
+                    testCase.Focus = {};
+                    testCase.Cleared = true;
                 elseif strcmp(event.HTMLEventName, 'probeWindow')
                     fprintf('WINDOWS the web view says: %s\n', event.HTMLEventData)
                 elseif strcmp(event.HTMLEventName, 'probeProblem')

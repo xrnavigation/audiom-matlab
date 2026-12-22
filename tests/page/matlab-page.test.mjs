@@ -404,12 +404,21 @@ test('Audiom has the focus again after something outside the page took it', { ti
 	const { page, frame, matlab, errors, lose } = await openFigure(t, R2023B.linux);
 	const clear = () => frame.evaluate(() => window.clearFocus());
 	const back = ['blur BUTTON', 'focusout BUTTON', 'focus BUTTON', 'focusin BUTTON'];
-	assert.deepEqual(await lose(clear), { told: back, focus: ON });
+	const comesBack = async (times) => {
+		for (let time = 1; time <= times; time++)
+			assert.deepEqual(await lose(clear), { told: back, focus: ON }, `loss ${time}`);
+	};
+	await comesBack(3);
 	await page.keyboard.press('ArrowUp');
 	await matlab.event('onAvatarChanged');
-	assert.deepEqual(await lose(clear), { told: back, focus: ON }, 'a key makes it ready again');
-	// Taken twice without a key between, it stays away.
+	// Five times since the last key, and then it stays away.
+	await comesBack(5);
 	assert.equal((await lose(clear)).focus, 'BODY');
+	await matlab.call('focusRuntime', { target: 'map' });
+	assert.equal((await lose(clear)).focus, 'BODY', 'only a key or a press begins again');
+	await page.keyboard.press('ArrowUp');
+	await matlab.call('focusRuntime', { target: 'map' });
+	await comesBack(1);
 	assert.deepEqual(errors, []);
 });
 

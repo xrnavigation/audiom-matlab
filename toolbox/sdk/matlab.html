@@ -62,13 +62,15 @@
 						attributeFilter: ['title', 'tabindex'],
 					});
 
-					// R2023b on Linux takes the focus from the button of Audiom about when the figure has
-					// settled, and leaves it on nothing. The page hears a blur that no script, key or press
-					// caused. Give the focus back then, once until the next key or press, so that this ends
-					// if it is taken again. Not elsewhere: a screen reader that moves to the document
-					// itself looks the same to the page.
+					// R2023b on Linux takes the focus from the button of Audiom once or twice while the
+					// figure settles, and leaves it on nothing. The page hears a blur that no script, key or
+					// press caused. Give the focus back then. Not elsewhere: a screen reader that moves to
+					// the document itself looks the same to the page.
 					if (/Linux/.test(navigator.userAgent)) {
-						let given = false;
+						// Until the next key or press. Two were the most ever needed, and five still end
+						// soon if something takes the focus again each time.
+						const most = 5;
+						let given = 0;
 						// What is happening now that may take the focus away.
 						let blurring = 0;
 						let pressing = false;
@@ -85,7 +87,7 @@
 						addEventListener(
 							'mousedown',
 							() => {
-								given = false;
+								given = 0;
 								pressing = true;
 							},
 							true,
@@ -94,7 +96,7 @@
 						addEventListener(
 							'keydown',
 							({ key }) => {
-								given = false;
+								given = 0;
 								if (key === 'Tab' || key === 'Escape') leaving.add(key);
 							},
 							true,
@@ -107,7 +109,7 @@
 							pressing = false;
 						}, true);
 						addEventListener('focusout', ({ target, relatedTarget }) => {
-							if (given || relatedTarget || blurring || pressing || leaving.size) return;
+							if (given >= most || relatedTarget || blurring || pressing || leaving.size) return;
 							// A message arrives once this change of the focus is complete.
 							const { port1, port2 } = new MessageChannel();
 							port1.onmessage = () => {
@@ -121,7 +123,7 @@
 									target.matches(':disabled')
 								)
 									return;
-								given = true;
+								given++;
 								target.focus({ preventScroll: true });
 							};
 							port2.postMessage(null);
