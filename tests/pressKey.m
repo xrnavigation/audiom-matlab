@@ -18,7 +18,7 @@ if ispc
     shell.SendKeys(name, true);
 else
     % MATLAB's own libraries are not for other programs.
-    [status, output] = system(['LD_LIBRARY_PATH= xdotool key ' name]);
+    [status, output] = system(['LD_LIBRARY_PATH= timeout 20 xdotool key ' name]);
     assert(status == 0, 'xdotool: %s', output)
 end
 end

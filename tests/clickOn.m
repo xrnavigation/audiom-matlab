@@ -13,7 +13,7 @@ if ispc
         fullfile(fileparts(mfilename('fullpath')), 'click.ps1'), place);
 else
     % MATLAB's own libraries are not for other programs.
-    command = sprintf('LD_LIBRARY_PATH= xdotool mousemove %d %d click 1', place);
+    command = sprintf('LD_LIBRARY_PATH= timeout 20 xdotool mousemove %d %d click 1', place);
 end
 [status, output] = system(command);
 assert(status == 0, 'the click failed: %s', output)

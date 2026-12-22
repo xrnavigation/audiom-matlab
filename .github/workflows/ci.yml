@@ -111,29 +111,25 @@ jobs:
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
 
-  # Looks for what gives the figures of R2023b the keys on Linux. Read the lines that begin
-  # with KEYS; the tests that must pass are in the job above.
+  # Tells what becomes of the arrow key after V in R2023b on Linux. Read the lines that
+  # begin with KEYS; the tests that must pass are in the job above.
   keys:
-    name: Where keys go in R2023b with ${{ matrix.manager }}
+    name: What keys do in R2023b on Linux
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        manager: [openbox, metacity, mutter, xfwm4]
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - run: bash scripts/display.sh ${{ matrix.manager }}
+      - run: bash scripts/display.sh xfwm4
 
       - uses: matlab-actions/setup-matlab@v3
         with:
           release: R2023b
 
-      - timeout-minutes: 15
+      - timeout-minutes: 5
         uses: matlab-actions/run-command@v3
         with:
-          command: addpath("toolbox", "tests"); whereKeysGo()
+          command: addpath("toolbox", "tests"); keyTrace()
 
   package:
     name: Build Audiom.mltbx
