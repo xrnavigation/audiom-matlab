@@ -111,6 +111,34 @@ jobs:
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
 
+  # Tells how often R2023b on Linux takes the focus from Audiom, and when. Read the lines
+  # that begin with FOCUS and XFOCUS; the first number in each is the time in milliseconds.
+  # The tests that must pass are in the job above.
+  focus:
+    name: What takes the focus in R2023b on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: bash scripts/display.sh xfwm4
+
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2023b
+
+      - name: Watch the focus of X
+        run: nohup bash tests/focusTrace.sh > "$RUNNER_TEMP/xfocus.log" 2>&1 &
+
+      - timeout-minutes: 8
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); focusTrace()
+
+      - name: The focus of X
+        if: ${{ !cancelled() }}
+        run: cat "$RUNNER_TEMP/xfocus.log"
+
   package:
     name: Build Audiom.mltbx
     runs-on: ubuntu-24.04
