@@ -192,6 +192,7 @@ Positions in these requests are longitude first. A call that Audiom refuses thro
 - Longitudes run from -180 to 180. A row whose longitudes are all above 180, up to 360, is read as west of Greenwich: 230 is -130.
 - You move within the area that your data covers. If all points have the same latitude, there is no room to move up or down.
 - MATLAB can load the page inside the window again, after an error in it. The data, the selection, your place and the focus come back by themselves. The sounds are off then, until you turn them on again.
+- On Ubuntu, the keys were tested in R2023b with the window manager Xfwm4. With Openbox, Metacity and Mutter, windows of R2023b lost the keyboard, with Audiom in them or without, so the keys did not reach Audiom. The newest release was tested with Openbox, and the keys work there.
 - Struct arrays and geospatial tables need Mapping Toolbox. Everything else needs MATLAB alone.
 
 ## Working on the toolbox

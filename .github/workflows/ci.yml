@@ -111,16 +111,21 @@ jobs:
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
 
-  # Tells what becomes of the arrow key after V in R2023b on Linux. Read the lines that
-  # begin with KEYS; the tests that must pass are in the job above.
+  # Tells who takes the focus from Audiom in R2023b. Read the lines that begin with KEYS;
+  # the tests that must pass are in the job above.
   keys:
-    name: What keys do in R2023b on Linux
-    runs-on: ubuntu-24.04
+    name: What takes the focus in R2023b on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
     steps:
       - uses: actions/checkout@v4
 
-      - run: bash scripts/display.sh xfwm4
+      - if: runner.os == 'Linux'
+        run: bash scripts/display.sh xfwm4
 
       - uses: matlab-actions/setup-matlab@v3
         with:

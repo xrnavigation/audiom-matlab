@@ -348,6 +348,46 @@ test('Tab goes from the figure into Audiom and out again', { timeout: 120_000 },
 	assert.deepEqual(errors, []);
 });
 
+test('Audiom has the focus again after the figure hid its frame', { timeout: 120_000 }, async (t) => {
+	const { page, errors } = await open(t);
+	await page.goto(`${sdkUrl}figure.html`);
+	const frame = page.frames().find((each) => each.url().endsWith('matlab.html'));
+	const matlab = new Matlab(frame);
+	await matlab.setup();
+	await drive(matlab);
+	await matlab.call('focusRuntime', { target: 'map' });
+	const name = () => frame.evaluate(() => document.activeElement.innerText.trim());
+	assert.equal(await name(), 'Audio map is on');
+	/** Hides the frame until the focus is lost, moves the focus or not, and shows the frame. */
+	const hide = async (focusBefore) => {
+		await frame.evaluate(() => {
+			window.lost = new Promise((done) => addEventListener('focusout', done, { once: true })).then(() => {});
+		});
+		await page.evaluate(() => {
+			document.querySelector('iframe').style.display = 'none';
+		});
+		await frame.evaluate(() => window.lost);
+		if (focusBefore) await page.locator('#before').focus();
+		await page.evaluate(async () => {
+			const each = document.querySelector('iframe');
+			const shown = new Promise((done) => {
+				new ResizeObserver(() => each.getClientRects().length && done()).observe(each);
+			});
+			each.style.display = '';
+			await shown;
+		});
+	};
+
+	await hide(false);
+	await frame.waitForFunction(() => document.activeElement.innerText.trim() === 'Audio map is on');
+	await page.keyboard.press('ArrowUp');
+	await matlab.event('onAvatarChanged');
+
+	await hide(true);
+	assert.equal(await page.evaluate(() => document.activeElement.id), 'before');
+	assert.deepEqual(errors, []);
+});
+
 test('the keys that the README names', { timeout: 120_000 }, async (t) => {
 	const { page, errors, matlab } = await open(t);
 	await page.addInitScript(() => {

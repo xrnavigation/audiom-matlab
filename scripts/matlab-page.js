@@ -46,6 +46,20 @@
 		new MutationObserver(open).observe(frame, {
 			attributeFilter: ['title', 'tabindex'],
 		});
+		// Chromium takes the focus from an element once the frame is not displayed, and does
+		// not give it back. Do that when the frame is displayed again, unless the focus has
+		// gone elsewhere since.
+		addEventListener('focusout', ({ target }) => {
+			if (frame.getClientRects().length) return;
+			const figure = frame.ownerDocument;
+			const shown = new figure.defaultView.ResizeObserver(() => {
+				if (!frame.getClientRects().length) return;
+				shown.disconnect();
+				if (figure.activeElement === frame && document.activeElement === document.body)
+					target.focus({ preventScroll: true });
+			});
+			shown.observe(frame);
+		});
 	}
 
 	// uihtml answers 404 for mp3 and webp files, but serves png files. npm run generate
