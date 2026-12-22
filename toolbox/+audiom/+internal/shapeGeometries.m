@@ -31,12 +31,19 @@ if ~isempty(system) && ~isKnownDatum(system.Datum)
     return
 end
 
-coordinates = geotable2table(table(shapes(:), VariableNames="Shape"), ["First" "Second"]);
-first = coordinates.First;
-second = coordinates.Second;
-if ~iscell(first)
-    first = num2cell(first);
-    second = num2cell(second);
+first = cell(count, 1);
+second = cell(count, 1);
+for kind = unique(kinds).'
+    % geotable2table fails on an array of points and lines, or of any two kinds.
+    same = find(kinds == kind);
+    coordinates = geotable2table(table(reshape(shapes(same), [], 1), VariableNames="Shape"), ["First" "Second"]);
+    if iscell(coordinates.First)
+        first(same) = coordinates.First;
+        second(same) = coordinates.Second;
+    else
+        first(same) = num2cell(coordinates.First);
+        second(same) = num2cell(coordinates.Second);
+    end
 end
 if ~isempty(projection)
     for row = 1:count

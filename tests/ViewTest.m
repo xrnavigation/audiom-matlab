@@ -97,17 +97,55 @@ classdef ViewTest < matlab.unittest.TestCase
         end
 
         function aClickOnTheAxesDropsTheAvatar(testCase)
-            fig = uifigure(Name='Map');
+            % The two figures lie side by side, so that the click hits the axes.
+            fig = uifigure(Name='Map', Position=[20 80 460 360]);
             testCase.addTeardown(@delete, fig)
             gx = geoaxes(fig);
-            drawnow
-            clicked = gx.CurrentPoint(1, 1:2);
-            fprintf('CurrentPoint without a click: %g, %g\n', clicked)
-            testCase.assumeTrue(all(isfinite(clicked)) && abs(clicked(1)) < 80 && abs(clicked(2)) < 170)
-            map = testCase.show(clicked(1) + [-1 1], clicked(2) + [-1 0.5]);
+            geolimits(gx, [47 49], [-123 -121])
+            map = testCase.show([47 48 49], [-123 -122 -121]);
+            set(ancestor(map.Component, 'figure'), Position=[520 80 460 360])
             map.attach(gx)
-            gx.ButtonDownFcn(gx, [])
+            drop = gx.ButtonDownFcn;
+            clicked = [];
+            gx.ButtonDownFcn = @click;
+            function click(axes, event)
+                clicked = axes.CurrentPoint(1, 1:2);
+                drop(axes, event)
+            end
+            opened = map.AvatarPosition;
+            drawnow
+            clickOn(gx, 40, 40)
+            testCase.assertTrue(waitUntil(@() ~isempty(clicked), 60), 'the axes got no click')
+            fprintf('The click was at %g, %g\n', clicked)
+            testCase.verifyGreaterThan(clicked, opened, 'the click was up and to the right')
             testCase.verifyTrue(waitUntil(@() max(abs(map.AvatarPosition - clicked)) < 1e-6, 60))
+        end
+
+        function aPageThatLoadsAgainGetsEverythingBack(testCase)
+            map = testCase.show(stations(), NameVariable="Station", IdVariable="Station");
+            testCase.assertTrue(map.moveTo(47.6496, -122.1429))
+            testCase.assertTrue(waitUntil(@() abs(map.AvatarPosition(1) - 47.6496) < 1e-6, 60))
+            map.select(1)
+            % How the documentation of uihtml loads a page again.
+            page = map.Component.HTMLSource;
+            map.Component.HTMLSource = '';
+            drawnow
+            map.Component.HTMLSource = page;
+
+            testCase.assertTrue(waitUntil(@hasTheData, 180), 'the data did not come back')
+            function has = hasTheData
+                % A call to the page that went fails when the next one is ready.
+                try
+                    has = isequal(testCase.namesAt(map, 47.6495, -122.143), "Middle");
+                catch problem
+                    testCase.assertEqual(problem.identifier, 'audiom:sessionReset')
+                    has = false;
+                end
+            end
+            testCase.verifyTrue(waitUntil(@() max(abs(map.AvatarPosition - [47.6496 -122.1429])) < 1e-6, 60))
+            testCase.verifyEqual(map.SelectedRow, 1)
+            map.update(stations())
+            testCase.verifyEqual(map.SelectedRow, 1)
         end
 
         function moveToSaysWhenItCannot(testCase)

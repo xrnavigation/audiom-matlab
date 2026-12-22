@@ -87,10 +87,36 @@ jobs:
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("ViewTest"))
 
+      # Prints who loads the page, and what goes wrong in it, in the lines that begin with PAGE.
+      - name: How often MATLAB loads the page
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("PageLoadsTest"))
+
       - name: Real key presses
         if: ${{ !cancelled() }}
         timeout-minutes: 15
         uses: matlab-actions/run-command@v3
+        with:
+          command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
+
+  # Tells a fault of Ubuntu 24.04 from one of R2023b.
+  keyboard:
+    name: Key presses in MATLAB latest on ubuntu-24.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: bash scripts/display.sh
+
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: latest
+
+      - uses: matlab-actions/run-command@v3
         with:
           command: addpath("toolbox", "tests"); assertSuccess(runtests("KeyboardTest"))
 

@@ -5,6 +5,7 @@ function map = show(data, varargin)
 %   map = audiom.show(S) shows a struct array.
 %   map = audiom.show(latitudes, longitudes) shows two arrays.
 %   map = audiom.show(source) shows what audiom.source made.
+%   Longitudes above 180, up to 360, are read as west of Greenwich: 230 is -130.
 %
 %   audiom.show(..., Rules="rules.json") says how the records sound: the file holds an
 %   Audiom ruleset. The other named arguments are those of audiom.source; NameVariable

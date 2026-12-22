@@ -26,6 +26,11 @@ classdef View < handle
         % The reply to hello.
         Greeted
         Options = struct()
+        Rules
+        Locale
+        % The page loaded again, and has nothing of what Audiom had.
+        Lost = false
+        Loaded = false
         StateRevision = 0
         SelectionRevision = 0
         Axes = []
@@ -43,16 +48,14 @@ classdef View < handle
             component = uihtml(parent);
             runtime = audiom.Runtime( ...
                 @(json) sendEventToHTMLSource(component, 'audiom', json), audiom.internal.ViewHost(obj));
-            component.HTMLEventReceivedFcn = @(~, event) runtime.receive(event.HTMLEventData);
+            component.HTMLEventReceivedFcn = @(~, event) obj.receive(event.HTMLEventData);
             component.DeleteFcn = @(~, ~) runtime.disconnect();
             component.HTMLSource = fullfile( ...
                 fileparts(fileparts(mfilename('fullpath'))), 'sdk', 'matlab.html');
             obj.Component = component;
             obj.Runtime = runtime;
-            runtime.start(locale=options.Locale);
-            obj.Greeted = runtime.hello(audiom.HelloRequest( ...
-                product="audiom-matlab", version=string(version('-release')), ...
-                contractVersion=runtime.ContractVersion, capabilities=strings(1, 0)));
+            obj.Locale = options.Locale;
+            obj.greet()
         end
 
         function update(obj, data, varargin)
@@ -74,19 +77,14 @@ classdef View < handle
                 forSource = namedargs2cell(forSource);
                 source = audiom.source(data, forSource{:});
             end
-            runtime = obj.open();
-            obj.Greeted.wait(180);
+            obj.open();
             if isfield(given, 'Rules')
-                rules = audiom.JsonText(join(readlines(given.Rules, Encoding="UTF-8"), newline));
-                runtime.setRules(audiom.SetRulesRequest(name="rules", rules=rules)).wait();
+                obj.Rules = audiom.JsonText(join(readlines(given.Rules, Encoding="UTF-8"), newline));
             end
             if isfield(options, 'Rules')
                 source.rulesRef = audiom.RulesRefPushed(name="rules");
             end
-            obj.StateRevision = obj.StateRevision + 1;
-            runtime.replaceSources(audiom.ReplaceSourcesRequest( ...
-                snapshot=audiom.SourceSnapshot(sources=source), ...
-                stateRevision=obj.StateRevision)).wait(300);
+            obj.send(source, isfield(given, 'Rules'))
 
             selected = obj.idsOf(obj.SelectedRow);
             obj.Options = options;
@@ -151,7 +149,9 @@ classdef View < handle
                 hold(axes, 'off')
             end
             obj.Axes = axes;
-            axes.ButtonDownFcn = @(clicked, ~) obj.moveTo(clicked.CurrentPoint(1, 1), clicked.CurrentPoint(1, 2));
+            % Axes moved around the world have longitudes beyond 180.
+            axes.ButtonDownFcn = @(clicked, ~) obj.moveTo( ...
+                clicked.CurrentPoint(1, 1), mod(clicked.CurrentPoint(1, 2) + 180, 360) - 180);
             if ~isempty(obj.AvatarPosition)
                 obj.avatarAt(obj.AvatarPosition)
                 obj.lookAt(obj.AvatarPosition)
@@ -213,7 +213,56 @@ classdef View < handle
             if ~isvalid(obj.Component)
                 error('audiom:closed', 'The figure with Audiom is closed. audiom.show opens another')
             end
+            obj.restore()
             runtime = obj.Runtime;
+        end
+
+        function receive(obj, text)
+            % The first frame of a page says that it is ready.
+            isPage = startsWith(text, '{"kind":"ready"');
+            again = isPage && obj.Loaded;
+            obj.Loaded = obj.Loaded || isPage;
+            obj.Runtime.receive(text)
+            if again
+                obj.Lost = true;
+                obj.restore()
+            end
+        end
+
+        function greet(obj)
+            obj.Runtime.start(locale=obj.Locale);
+            obj.Greeted = obj.Runtime.hello(audiom.HelloRequest( ...
+                product="audiom-matlab", version=string(version('-release')), ...
+                contractVersion=obj.Runtime.ContractVersion, capabilities=strings(1, 0)));
+        end
+
+        function send(obj, source, withRules)
+            obj.Greeted.wait(180);
+            if withRules
+                obj.Runtime.setRules(audiom.SetRulesRequest(name="rules", rules=obj.Rules)).wait();
+            end
+            obj.StateRevision = obj.StateRevision + 1;
+            obj.Runtime.replaceSources(audiom.ReplaceSourcesRequest( ...
+                snapshot=audiom.SourceSnapshot(sources=source), ...
+                stateRevision=obj.StateRevision)).wait(300);
+        end
+
+        function restore(obj)
+            % Gives a page that loaded again what Audiom had: data, selection and avatar.
+            if ~obj.Lost
+                return
+            end
+            obj.Lost = false;
+            position = obj.AvatarPosition;
+            obj.greet()
+            if isempty(obj.Source)
+                return
+            end
+            obj.send(obj.Source, isfield(obj.Options, 'Rules'))
+            if ~isempty(obj.SelectedRow)
+                obj.choose(obj.SelectedRow).wait();
+            end
+            obj.moveTo(position(1), position(2));
         end
 
         function reply = choose(obj, rows)

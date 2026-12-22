@@ -79,6 +79,22 @@
 		document.addEventListener('focusin', say);
 		window.parent.document.addEventListener('focusin', say);
 	}
+	// What Audiom gives the voices of the web view, and what they do with it.
+	if (window.speechSynthesis) {
+		const { speak: say } = SpeechSynthesis.prototype;
+		SpeechSynthesis.prototype.speak = function (words) {
+			const activated = navigator.userActivation.hasBeenActive;
+			const tell = (what, reason = '') =>
+				component?.sendEventToMATLAB(
+					'probeSpeech',
+					JSON.stringify({ what, reason, activated, text: words.text }),
+				);
+			tell('given');
+			for (const type of ['start', 'end', 'error'])
+				words.addEventListener(type, ({ error }) => tell(type, error));
+			return say.call(this, words);
+		};
+	}
 	addEventListener('resize', () => component?.sendEventToMATLAB('probeResized', ''));
 
 	// Chromium fills the list of voices after the first request for it.

@@ -80,15 +80,20 @@ classdef MappingToolboxTest < matlab.unittest.TestCase
                 [-71.06 42.36; -71.35 42.46], AbsTol=1e-7)
         end
 
-        function aFileOfTheToolbox(testCase)
-            source = audiom.source(readgeotable("boston_roads.shp"), NameVariable="STREETNAME");
+        function aGeoJsonFile(testCase)
+            folder = testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            file = fullfile(folder, 'streets.geojson');
+            writelines(['{"type":"FeatureCollection","features":[' ...
+                '{"type":"Feature","properties":{"street":"Main"},"geometry":' ...
+                '{"type":"LineString","coordinates":[[-71.06,42.36],[-71.05,42.37]]}},' ...
+                '{"type":"Feature","properties":{"street":"High"},"geometry":' ...
+                '{"type":"LineString","coordinates":[[-71.04,42.35],[-71.03,42.34],[-71.02,42.35]]}}]}'], file)
+            source = audiom.source(readgeotable(file), NameVariable="street");
             testCase.verifyEqual(source.disposition, "bound")
             testCase.verifyEqual(source.geometryFamily, "line")
-            road = source.records{1}.geometry.coordinates;
-            if iscell(road)
-                road = road{1};
-            end
-            testCase.verifyEqual(mean(road), [-71.06 42.36], AbsTol=0.2)
+            testCase.verifyEqual(source.records{2}.geometry.coordinates, ...
+                [-71.04 42.35; -71.03 42.34; -71.02 42.35], AbsTol=1e-9)
+            testCase.verifyEqual(source.records{1}.attributes('name'), "Main")
         end
 
         function anotherDatumIsUnsupported(testCase)

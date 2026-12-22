@@ -4,6 +4,8 @@ classdef KeyboardTest < matlab.unittest.TestCase
     properties (Access = private)
         % Where the focus went, as probe.js tells it.
         Focus = {}
+        % What became of Audiom's words, as probe.js tells it.
+        Speech = {}
     end
     methods (Test)
         function showPutsTheFocusInAudiom(testCase)
@@ -16,8 +18,17 @@ classdef KeyboardTest < matlab.unittest.TestCase
             end
             opened = map.AvatarPosition;
 
+            windowFacts('after audiom.show')
             pressKey("v")
-            testCase.verifyTrue(waitUntil(@() isequal(map.SelectedRow, 2), 30), 'V did not select the row')
+            selected = waitUntil(@() isequal(map.SelectedRow, 2), 30);
+            if ~selected && isunix
+                % Tells a window without the focus from keys that do not arrive in it.
+                system('LD_LIBRARY_PATH= timeout 10 xdotool search --onlyvisible --name "^Audiom$" windowactivate --sync');
+                windowFacts('after the window manager gave the figure the focus')
+                pressKey("v")
+                fprintf('WINDOWS then V selects the row: %d\n', waitUntil(@() isequal(map.SelectedRow, 2), 30))
+            end
+            testCase.verifyTrue(selected, 'V did not select the row')
             testCase.verifyEqual(chosen, 2)
             pressKey("up")
             testCase.verifyTrue(waitUntil(@() map.AvatarPosition(1) > opened(1), 30), ...
@@ -25,6 +36,46 @@ classdef KeyboardTest < matlab.unittest.TestCase
         end
 
         function tabGoesIntoAudiomAndOut(testCase)
+            [fig, before] = testCase.open();
+            figure(fig)
+            focus(before)
+            testCase.assertTrue(waitUntil(@() testCase.isAt("Before"), 30), 'the first field has no focus')
+            testCase.pressUntil("tab", "After")
+            testCase.pressUntil("shiftTab", "Before")
+        end
+
+        function soundAndSpeechStartAfterAKeyPress(testCase)
+            [fig, ~, runtime] = testCase.open();
+            figure(fig)
+            testCase.assertEqual(runtime.focusRuntime(audiom.FocusRuntimeRequest(target="map")).wait().status, "focused")
+            % Without a key press, a web view may keep this waiting for one.
+            early = runtime.resumeAudio(audiom.ResumeAudioRequest());
+            runtime.describePoint(audiom.DescribePointRequest(position=[-122.143 47.6495])).wait();
+            fprintf('SPEECH before a key press: %d utterances, sound asked for, answered: %d\n', ...
+                numel(testCase.Speech), early.Done)
+            pressKey("up")
+            try
+                early.wait();
+                fprintf('SPEECH the early call turned the sound on\n')
+            catch problem
+                fprintf('SPEECH the early call: %s, %s\n', problem.identifier, problem.message)
+            end
+            testCase.verifyEqual(runtime.resumeAudio(audiom.ResumeAudioRequest()).wait().status, "applied")
+            pressKey("up")
+            testCase.assertTrue(waitUntil(@() testCase.heard("given"), 30), 'Audiom gives the voice nothing to say')
+            if ispc
+                testCase.verifyTrue(waitUntil(@() testCase.heard("start"), 60), 'no voice of Windows speaks')
+            else
+                waitUntil(@() testCase.heard("start") || testCase.heard("error"), 30);
+            end
+            testCase.verifyFalse(testCase.refusedAfterAKey(), 'the web view still wants a key press')
+        end
+    end
+    methods (Access = private)
+        function [fig, before, runtime] = open(testCase)
+            % Audiom in the page of probe.js, between two fields.
+            testCase.Focus = {};
+            testCase.Speech = {};
             fig = uifigure(Name='Audiom keyboard test');
             testCase.addTeardown(@delete, fig)
             grid = uigridlayout(fig, [3 1], RowHeight={30, '1x', 30});
@@ -39,21 +90,26 @@ classdef KeyboardTest < matlab.unittest.TestCase
                     runtime.receive(event.HTMLEventData)
                 elseif strcmp(event.HTMLEventName, 'probeFocus')
                     testCase.Focus{end + 1} = jsondecode(event.HTMLEventData);
+                elseif strcmp(event.HTMLEventName, 'probeSpeech')
+                    fprintf('SPEECH %s\n', event.HTMLEventData)
+                    testCase.Speech{end + 1} = jsondecode(event.HTMLEventData);
                 end
             end
             component.HTMLSource = probedPage(testCase);
             runtime.start().wait(180);
             runtime.replaceSources(audiom.ReplaceSourcesRequest(stateRevision=1, ...
                 snapshot=audiom.SourceSnapshot(sources=audiom.source(stations())))).wait(180);
-
-            figure(fig)
-            focus(before)
-            testCase.assertTrue(waitUntil(@() testCase.isAt("Before"), 30), 'the first field has no focus')
-            testCase.pressUntil("tab", "After")
-            testCase.pressUntil("shiftTab", "Before")
         end
-    end
-    methods (Access = private)
+
+        function was = heard(testCase, what)
+            % Whether an utterance with words in it came to this.
+            was = any(cellfun(@(each) strcmp(each.what, what) && ~isempty(each.text), testCase.Speech));
+        end
+
+        function was = refusedAfterAKey(testCase)
+            was = any(cellfun(@(each) each.activated && strcmp(each.reason, 'not-allowed'), testCase.Speech));
+        end
+
         function at = isAt(testCase, value)
             at = ~isempty(testCase.Focus) && isequal(string(testCase.Focus{end}.value), value);
         end

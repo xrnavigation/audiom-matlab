@@ -3,7 +3,7 @@
 # windows get the focus, and xdotool, which presses keys.
 set -euo pipefail
 sudo apt-get update
-sudo apt-get install -y xvfb openbox xdotool
+sudo apt-get install -y xvfb openbox xdotool x11-utils procps
 export DISPLAY=:99
 Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
 for _ in $(seq 100); do

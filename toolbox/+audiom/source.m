@@ -6,6 +6,9 @@ function result = source(data, varargin)
 %   and Y. It needs Mapping Toolbox.
 %   source = audiom.source(latitudes, longitudes) reads two arrays, in degrees.
 %
+%   Longitudes run from -180 to 180. A row whose longitudes are all above 180, up to
+%   360, is read as west of Greenwich: 230 is -130.
+%
 %   Named arguments, all optional:
 %     IdVariable: the variable that identifies each record. Without it, the row number does.
 %     NameVariable: the variable that names each record.
