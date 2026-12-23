@@ -83,12 +83,14 @@ classdef KeyboardTest < matlab.unittest.TestCase
         end
 
         function soundAndSpeechStartAfterAKeyPress(testCase)
-            [fig, ~, runtime] = testCase.open();
+            [fig, ~, runtime, host] = testCase.open();
             figure(fig)
             testCase.assertEqual(runtime.focusRuntime(audiom.FocusRuntimeRequest(target="map")).wait().status, "focused")
             early = runtime.resumeAudio(audiom.ResumeAudioRequest());
             testCase.verifyError(@() early.wait(), 'audiom:activationRequired')
             pressKey("up")
+            % Audiom refuses again if the call comes before the key.
+            testCase.assertTrue(waitUntil(@() ~isempty(host.Avatars), 30), 'the arrow key did not move the avatar')
             testCase.verifyEqual(runtime.resumeAudio(audiom.ResumeAudioRequest()).wait().status, "applied")
             pressKey("up")
             testCase.assertTrue(waitUntil(@() testCase.heard("given"), 30), 'Audiom gives the voice nothing to say')
