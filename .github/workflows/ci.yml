@@ -24,7 +24,16 @@ jobs:
         with:
           node-version: 22
 
-      - run: npm ci --ignore-scripts
+      # Only these two, without the packages they depend on: generating uses none of those,
+      # and this repository may not read one of them.
+      - name: Get the pinned Audiom packages
+        run: |
+          for name in audiom-runtime audiom-sdk; do
+            version=$(node -p "require('./package.json').devDependencies['@xrnavigation/$name']")
+            file=$(npm pack --silent --pack-destination "$RUNNER_TEMP" "@xrnavigation/$name@$version")
+            mkdir -p "node_modules/@xrnavigation/$name"
+            tar -xzf "$RUNNER_TEMP/$file" -C "node_modules/@xrnavigation/$name" --strip-components=1
+          done
         env:
           # .npmrc reads GitHub Packages with this token.
           NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
